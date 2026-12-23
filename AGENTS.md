@@ -61,14 +61,18 @@ Do **not** write to the Figma canvas unless the user explicitly asks.
 ## 5. Responsive rules
 
 - **Mobile first.** Base styles target small screens; enhance with `min-width` media queries.
-- **Breakpoints** (confirm against the Figma frame widths and update here if they differ):
+- **Design reference widths** (confirmed from the Figma file): mobile frames are **402px** wide and web frames are **1440px** wide. There are no tablet designs, so layouts between these widths must flow fluidly. Flag any tablet layout decision that the designs don't answer.
+- **Breakpoints:**
 
-| Token | Min width | Typical device |
-|---|---|---|
-| `--bp-sm` | 0 | Phones (design at 375px) |
-| `--bp-md` | 768px | Tablets / small landscape |
-| `--bp-lg` | 1024px | Small laptops |
-| `--bp-xl` | 1440px | Desktop (max content width) |
+| Token | Min width | Typical device | Figma reference |
+|---|---|---|---|
+| `--bp-sm` | 0 | Phones | Mobile frames (402px) |
+| `--bp-md` | 768px | Tablets / small landscape | None; adapt from mobile and web |
+| `--bp-lg` | 1024px | Small laptops | Web frames, scaled down |
+| `--bp-xl` | 1440px | Desktop (max content width) | Web frames (1440px) |
+
+- **Full-page vs viewport frames:** most web and mobile frames are full-page scrolls (e.g. Web/Noosa 1440 × 11700). The Torquay Prototype frames are 1440 × 900 viewport "scenes" (one section per frame). Build them as sections of one scrolling page unless told otherwise.
+- **Carousel frames:** very wide frames such as `Carousel / Experiences` (10592 × 2028) and `Carousel / Explore the region` (7584 × 2028) show every slide laid side by side. Build them as one swipeable scroll-snap carousel, not as a wide page.
 
 - Use CSS Grid and Flexbox; avoid fixed heights.
 - Use `clamp()` for fluid type and spacing between breakpoints.
