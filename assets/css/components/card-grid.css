@@ -1,0 +1,194 @@
+/**
+ * Card grid — heading + intro + see-all; image cards (Figma Section/Card grid).
+ * Desktop: 3-col grid. Mobile: horizontal scroll-snap (~280px cards).
+ */
+
+.card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+  padding-block: var(--space-m);
+  padding-inline: var(--page-gutter-sm);
+  background-color: var(--color-surface-page);
+  color: var(--color-text-primary);
+}
+
+.card-grid__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.card-grid__inner {
+  width: 100%;
+  max-width: 1224px;
+  margin-inline: auto;
+}
+
+.card-grid > .card-grid__header,
+.card-grid > .card-grid__list,
+.card-grid > .card-grid__track {
+  width: 100%;
+  max-width: 1224px;
+  margin-inline: auto;
+}
+
+.card-grid__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  align-items: flex-start;
+}
+
+.card-grid__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  box-sizing: border-box;
+  width: min(100%, var(--content-copy-max));
+  max-width: var(--content-copy-max);
+  margin-inline-end: auto;
+}
+
+/* Family from h2 in base.css (Suisse) */
+.card-grid__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.card-grid__body {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.card-grid__see-all {
+  /* Uses .text-link in markup; keep as flex anchor for layout */
+  flex-shrink: 0;
+}
+
+.card-grid__track,
+.card-grid__list {
+  display: flex;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.card-grid__card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  flex: 0 0 280px;
+  width: 280px;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.card-grid__card > .text-link {
+  margin-top: auto;
+}
+
+.card-grid__image {
+  width: 100%;
+  height: 294px;
+  overflow: hidden;
+  object-fit: cover;
+  display: block;
+}
+
+.card-grid__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-grid__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.card-grid__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+}
+
+.card-grid__card-title {
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h4-weight);
+  font-size: var(--text-h4-size);
+  line-height: var(--text-h4-line-height);
+  letter-spacing: var(--text-h4-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.card-grid__card-body {
+  font-family: var(--text-detail-family);
+  font-weight: var(--text-detail-weight);
+  font-size: var(--text-detail-size);
+  line-height: var(--text-detail-line-height);
+  letter-spacing: var(--text-detail-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    padding-block: 80px;
+    padding-inline: 40px 32px;
+  }
+
+  .card-grid__inner {
+    gap: 80px;
+  }
+
+  .card-grid__header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-m);
+    max-width: 1224px;
+    width: 100%;
+  }
+
+  .card-grid__intro {
+    max-width: var(--content-copy-max);
+  }
+
+  .card-grid__track,
+  .card-grid__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(var(--space-s) + var(--space-xxs));
+    row-gap: 40px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+    max-width: 1224px;
+  }
+
+  .card-grid__card {
+    flex: none;
+    width: auto;
+    height: 100%;
+  }
+}

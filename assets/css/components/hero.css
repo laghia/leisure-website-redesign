@@ -1,0 +1,397 @@
+/**
+ * Hero — Travel & Experiences only (Figma Type=Travel & Experiences).
+ * Full-bleed image, headline + body, bottom quick-link tiles.
+ */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.hero--travel {
+  min-height: 874px;
+  padding: 0 var(--page-gutter-sm) 60px;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__overlay,
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__overlay,
+.hero__media:has(.hero__gradient) {
+  background: none;
+}
+
+.hero__gradient--top {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page) 0%,
+    transparent 100%
+  );
+  height: 40%;
+  bottom: auto;
+}
+
+.hero__gradient--bottom {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-surface-page) 100%
+  );
+  height: 55%;
+  top: auto;
+}
+
+.hero__overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      color-mix(in srgb, var(--color-surface-page) 100%, transparent) 38%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface-page) 60%, transparent) 100%
+    );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 1 auto; /* fill hero height; copy + tiles sit at the bottom */
+  gap: var(--space-m); /* 32px — Figma Content gap */
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  align-self: stretch;
+}
+
+.hero__text,
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs); /* 8px title → body (Figma) */
+  box-sizing: border-box;
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+  margin-inline-end: auto;
+  align-self: flex-start;
+}
+
+/* Family from h1 in base.css (Suisse) */
+.hero__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.hero__body {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/*
+ * Mobile tiles — Figma 1161:21375: 1×6 stacked rows with divider lines
+ * (icon + label left, chevron right). Desktop keeps the 6-up card row.
+ */
+.hero__tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs); /* 12px */
+  box-sizing: border-box;
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+  align-self: flex-start; /* left-align when narrower than parent */
+  list-style: none;
+  margin: 0;
+  margin-inline-end: auto;
+  padding: 0;
+}
+
+.hero__tiles > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxs); /* 4px — Figma gap before divider */
+  width: 100%;
+}
+
+.hero__tiles > li:not(:last-child) {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-subtle) 40%, transparent);
+  padding-bottom: var(--space-xxxs);
+}
+
+.hero__tile {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xxs); /* 8px */
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xxs) 0; /* 8px vertical */
+  color: var(--color-text-primary);
+  text-decoration: none;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.hero__tile:hover,
+.hero__tile:focus,
+.hero__tile:focus-visible {
+  text-decoration: none;
+}
+
+.hero__tile-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Label + chevron group — full-width on mobile so chevron sits at the end */
+.hero__tile-meta {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.hero__tile-label {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  white-space: nowrap;
+}
+
+.hero__tile-chevron {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .hero--travel {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  /*
+   * Figma 1161:22026 — Web/Travel & Experiences hero (1440×900).
+   * Film starts at y=144 (below nav band); Top fade at y=139 / h=125.
+   * Nav is position:absolute so first paint stays 900px.
+   */
+  .hero--travel {
+    height: 900px;
+    min-height: 900px;
+    max-height: 900px;
+    padding: 0 calc(var(--space-m) * 3) 48px;
+  }
+
+  /*
+   * Film (1161:22027): h=666 starting at y=144 — not under the nav band.
+   * Top 144px stays solid midnight (page surface) behind the absolute nav.
+   */
+  /*
+   * Film (1161:22027): starts at y=144 — not under the nav band.
+   * Top 144px stays solid midnight (page surface) behind the absolute nav.
+   */
+  .hero__media img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 144px;
+    z-index: 0;
+    width: 100%;
+    height: calc(100% - 144px);
+    object-fit: cover;
+    object-position: center bottom; /* Figma object-bottom */
+  }
+
+  /*
+   * Top fade (1161:22079): solid midnight through the 144px nav band, then
+   * soften into the film. Figma’s 125px fade alone reads as a hard cut next to
+   * the mobile wash — hold solid to 144px, then fade ~200px into the image.
+   */
+  .hero__gradient--top {
+    inset: auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 344px; /* 144px solid + ~200px fade */
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      var(--color-surface-page) 144px,
+      transparent 100%
+    );
+  }
+
+  /* Film bottom wash: transparent 40% → midnight 75% @ 80% → midnight */
+  .hero__gradient--bottom {
+    inset: auto;
+    left: 0;
+    right: 0;
+    top: 144px;
+    bottom: 0;
+    height: auto;
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      color-mix(in srgb, var(--color-surface-page) 75%, transparent) 80%,
+      var(--color-surface-page) 100%
+    );
+  }
+
+  .hero__overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 40%,
+        color-mix(in srgb, var(--color-surface-page) 75%, transparent) 80%,
+        var(--color-surface-page) 100%
+      );
+  }
+
+  .hero__content {
+    gap: 48px;
+    width: 100%;
+    max-width: 1248px;
+    min-height: 0; /* flex child can shrink inside fixed hero */
+    height: 100%;
+  }
+
+  .hero__text,
+  .hero__copy {
+    gap: var(--space-s);
+    width: min(100%, var(--content-copy-max));
+    max-width: var(--content-copy-max);
+    flex-shrink: 0;
+  }
+
+  .hero__tiles {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    align-self: stretch;
+    gap: calc(var(--space-s) + var(--space-xxxs) + 1px); /* ~21.6px */
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero__tiles > li,
+  .hero__tiles > li:not(:last-child) {
+    flex: 1 1 0;
+    min-width: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    gap: 0;
+  }
+
+  /* Web tiles: icon above; label + chevron centered on one row (Figma 1161:21544) */
+  .hero__tile {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xxs); /* 8px */
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: calc(var(--space-s) + var(--space-xxs)) var(--space-xs);
+    text-align: center;
+  }
+
+  .hero__tile-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero__tile-meta {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: auto;
+  }
+
+  .hero__tile-label {
+    font-size: var(--text-body-1-size); /* 18px on desktop */
+    line-height: 1.4;
+  }
+
+  .hero__tile-chevron {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero--travel {
+    padding-inline: calc(var(--space-m) * 3);
+  }
+}
+
+/* Optional mobile horizontal scroll alternative via modifier */
+.hero__tiles--scroll {
+  display: flex;
+  grid-template-columns: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xxs);
+}
+
+.hero__tiles--scroll .hero__tile {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  .hero__tiles--scroll {
+    display: flex;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+
+  .hero__tiles--scroll .hero__tile {
+    flex: 1 1 0;
+  }
+}

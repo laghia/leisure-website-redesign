@@ -1,0 +1,96 @@
+/**
+ * Nav: mobile drawer + content-aware compact/expanded switch.
+ * Desktop links stay on one line; if they don’t fit, use mobile chrome (Figma 1161:21674).
+ * Drawer: Figma 1311:23898 (T&E Not Logged In).
+ */
+
+export function init(root = document) {
+  const navs = root.querySelectorAll("[data-nav]");
+  navs.forEach((nav) => {
+    const toggle = nav.querySelector("[data-nav-toggle]");
+    const drawer = nav.querySelector("[data-nav-drawer]");
+    const closeBtn = nav.querySelector("[data-nav-close]");
+    const linksRow = nav.querySelector(".nav__row--links");
+    const links = nav.querySelector(".nav__links");
+
+    const setOpen = (open) => {
+      if (!toggle || !drawer) return;
+      nav.classList.toggle("is-open", open);
+      drawer.classList.toggle("is-open", open);
+      drawer.toggleAttribute("data-open", open);
+      drawer.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.documentElement.classList.toggle("nav-drawer-open", open);
+
+      if (open) {
+        (closeBtn || drawer.querySelector("a, button"))?.focus();
+      }
+    };
+
+    if (toggle && drawer) {
+      setOpen(false);
+
+      toggle.addEventListener("pointerup", (event) => {
+        event.preventDefault();
+        setOpen(!drawer.classList.contains("is-open"));
+      });
+
+      closeBtn?.addEventListener("pointerup", (event) => {
+        event.preventDefault();
+        setOpen(false);
+        toggle.focus();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !drawer.classList.contains("is-open")) return;
+        setOpen(false);
+        toggle.focus();
+      });
+
+      // Close on tap outside the drawer panel (drawer is full-bleed, so only
+      // relevant if a future variant is inset — keep for safety).
+      document.addEventListener("pointerdown", (event) => {
+        if (!drawer.classList.contains("is-open")) return;
+        if (drawer.contains(event.target) || toggle.contains(event.target)) return;
+        setOpen(false);
+      });
+    }
+
+    if (!links || !linksRow) {
+      nav.classList.add("nav--ready");
+      return;
+    }
+
+    const syncLayout = () => {
+      // Probe desktop layout: nowrap links overflow when they don’t fit
+      nav.classList.add("nav--expanded");
+      void links.offsetWidth;
+
+      const fits = links.scrollWidth <= links.clientWidth + 1;
+      nav.classList.toggle("nav--expanded", fits);
+      nav.classList.add("nav--ready");
+
+      if (fits && drawer?.classList.contains("is-open")) {
+        setOpen(false);
+      }
+    };
+
+    const schedule = () => window.requestAnimationFrame(syncLayout);
+
+    syncLayout();
+
+    // Re-check after webfonts — widths change once Suisse/Poppins load
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(schedule).catch(() => {});
+    }
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(schedule);
+      observer.observe(nav);
+      const inner = nav.querySelector(".nav__inner");
+      if (inner) observer.observe(inner);
+    } else {
+      window.addEventListener("resize", schedule);
+    }
+  });
+}

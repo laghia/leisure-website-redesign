@@ -1,0 +1,367 @@
+/**
+ * Feature list — Figma Section/Feature list
+ * Mobile 1161:21377 — intro above; Media 718px (image 550 + fades + panel)
+ * Desktop 1161:21547 — full-bleed cropped image; intro left, panel right
+ */
+
+.feature-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+  overflow: hidden;
+}
+
+/* ——— Intro ——— */
+.feature-list__intro {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs); /* 8px mobile */
+  box-sizing: border-box;
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+  margin-inline: var(--page-gutter-sm) auto;
+  padding: 0;
+}
+
+/* Family from h2 in base.css (Suisse) */
+.feature-list__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.feature-list__title-desktop {
+  display: none;
+}
+
+.feature-list__body {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/*
+ * Media stage — Figma Media h=718
+ */
+.feature-list__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 718px;
+  padding: 0 var(--page-gutter-sm) 40px;
+  overflow: hidden;
+}
+
+.feature-list__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Image band — Figma Image h=550 at top of Media */
+.feature-list__media picture {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 550px;
+  overflow: hidden;
+}
+
+.feature-list__media picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.feature-list__image-scrim,
+.feature-list__fade-top,
+.feature-list__fade-bottom,
+.feature-list__scrim {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* On the 550px image: transparent → 60% midnight */
+.feature-list__image-scrim {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 550px;
+  background: linear-gradient(
+    to bottom,
+    transparent 37.354%,
+    color-mix(in srgb, var(--color-midnight) 60%, transparent) 83.854%
+  );
+}
+
+/* Bottom fade — Figma top 328 / h 272 → midnight at bottom */
+.feature-list__fade-bottom {
+  left: 0;
+  right: 0;
+  top: 328px;
+  height: 272px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-midnight) 100%
+  );
+}
+
+/* Scrim — Figma 1161:23752 (Media flips it → midnight at top) */
+.feature-list__scrim {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 274px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-midnight) 0%,
+    transparent 70%
+  );
+}
+
+.feature-list__fade-top {
+  display: none;
+}
+
+.feature-list__panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs)); /* 24px */
+  box-sizing: border-box;
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+  margin-inline-end: auto; /* left-align in the stage */
+  align-self: flex-start;
+}
+
+.feature-list__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+/* Family from h3 in base.css (Suisse) */
+.feature-list__panel-title {
+  font-weight: var(--text-h3-weight);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.feature-list__logo {
+  display: block;
+  width: 216px;
+  height: 48px;
+}
+
+.feature-list__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.feature-list__experience {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.feature-list__list-label {
+  font-family: var(--text-caption-family);
+  font-weight: var(--text-caption-weight);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  color: var(--color-text-primary);
+  opacity: 0.75;
+}
+
+.feature-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature-list__item {
+  font-family: var(--text-body-2-family);
+  font-weight: 400; /* Mobile/Detail Regular */
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  letter-spacing: var(--text-body-2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.feature-list__item + .feature-list__item {
+  padding-top: var(--space-xxs);
+  border-top: 1px solid color-mix(in srgb, var(--color-border-subtle) 40%, transparent);
+}
+
+.feature-list__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-s);
+}
+
+.feature-list__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .feature-list__intro {
+    margin-inline: var(--page-gutter-lg) auto;
+  }
+
+  .feature-list__stage {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .feature-list {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 900px;
+    height: auto;
+    padding: calc(var(--space-m) * 3);
+  }
+
+  .feature-list__stage {
+    display: contents;
+  }
+
+  .feature-list__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .feature-list__media picture {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Web T&E instance crop (1161:21547) — frames the phone lower-left */
+  .feature-list__media picture img {
+    inset: auto;
+    top: -38.3%;
+    left: -27.57%;
+    width: 140.09%;
+    height: 149.48%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .feature-list__image-scrim {
+    inset: 0;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      transparent 37.354%,
+      color-mix(in srgb, var(--color-midnight) 40%, transparent) 83.854%
+    );
+  }
+
+  .feature-list__fade-top {
+    display: block;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 464px;
+    max-height: 52%;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-midnight) 80%, transparent) 2.151%,
+      transparent 100%
+    );
+  }
+
+  .feature-list__fade-bottom,
+  .feature-list__scrim {
+    display: none;
+  }
+
+  .feature-list__intro {
+    z-index: 2;
+    gap: var(--space-s);
+    width: min(100%, 438px);
+    max-width: 438px;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .feature-list__title-mobile {
+    display: none;
+  }
+
+  .feature-list__title-desktop {
+    display: inline;
+  }
+
+  .feature-list__panel {
+    z-index: 2;
+    justify-content: flex-end;
+    align-self: stretch;
+    gap: 40px;
+    width: 344px;
+    max-width: 344px;
+    margin-inline-end: 0;
+    padding: 0;
+  }
+
+  .feature-list__item {
+    font-weight: var(--text-body-2-weight);
+    font-size: var(--text-body-2-size);
+  }
+
+  .feature-list__item + .feature-list__item {
+    padding-top: var(--space-s);
+  }
+
+  .feature-list__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--space-s) + var(--space-xxs));
+  }
+
+  .feature-list__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .feature-list {
+    padding: calc(var(--space-m) * 3);
+  }
+}

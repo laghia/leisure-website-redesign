@@ -1,0 +1,247 @@
+/**
+ * Design tokens from Figma Section components (node 1161:21554).
+ * Use these custom properties everywhere — do not hard-code hex or px in component CSS.
+ */
+
+:root {
+  /* ——— Colour: primitives ——— */
+  --color-deep-navy: #001657;
+  --color-off-white: #f6f5f1;
+  --color-warm-sand: #f3f2ec;
+  --color-gold: #d5b171;
+  --color-teal: #00828c;
+  --color-white: #ffffff;
+
+  /* ——— Colour: semantic (theme) ——— */
+  --color-midnight: #000a1e;
+  --color-surface-page: var(--color-midnight);
+  /* Text-on-image scrim (Figma Feature Fade + black overlay) */
+  --color-scrim-on-media: rgb(0 0 0 / 85%);
+  --color-scrim-midnight: color-mix(in srgb, var(--color-midnight) 40%, transparent);
+  --color-text-primary: #f3f2ec;
+  --color-text-secondary: #4b5577;
+  --color-text-on-media: #f3f2ec;
+  --color-text-inverse: #ffffff;
+  --color-accent-on-media: #d5b171;
+  --color-border-subtle: #ffffff;
+  --color-interactive-secondary: #ffffff;
+
+  /* ——— Spacing (Figma dimensions/spacing) ——— */
+  --space-xxxs: 4px;
+  --space-6: 6px; /* Mobile drawer link stack gap (Figma 1311:23904) */
+  --space-xxs: 8px;
+  --space-xxs-plus: 11px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-24: 24px; /* Mobile drawer gutter (Figma 1311:23898) */
+  --space-m: 32px;
+  --space-48: 48px; /* Mobile drawer header offset (Figma 1311:23900) */
+  --space-8: 8px; /* Spacing/8 alias; prefer --space-xxs */
+
+  /* ——— Radius / border ——— */
+  --radius-0: 0;
+  --radius-4: 4px;
+  --radius-64: 64px;
+  --radius-pill: 999px;
+  --border-width-2: 2px;
+
+  /* ——— Breakpoints (AGENTS.md §5) ——— */
+  --bp-sm: 0;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1440px;
+
+  /* ——— Layout ——— */
+  --content-max: 1440px;
+  /* Shared cap for section titles, descriptions, and single-column stacks */
+  --content-copy-max: 720px;
+  --content-stack-max: 720px;
+  --page-gutter-sm: var(--space-s);
+  --page-gutter-lg: var(--space-m);
+
+  /*
+   * Font stacks — match base.css @font-face names. Headings use a literal
+   * "Suisse Int'l" stack in base.css (not via these vars).
+   */
+  --font-display: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ——— Type scale: mobile-first (Mobile/*), overridden at --bp-lg ——— */
+
+  /*
+   * Letter-spacing: Figma values like -2 / -1 / -3 are PERCENT of font-size
+   * (Dev Mode: Web/H3 → -0.56px at 28px = -2%). Use em so tracking scales.
+   */
+
+  /* Display — Mobile/Display (Poppins Light) */
+  --text-display-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-display-weight: 300;
+  --text-display-size: 48px;
+  --text-display-line-height: 1.1;
+  --text-display-letter-spacing: -0.02em;
+
+  /* H1 — Mobile/H1 — family applied in base.css as "Suisse Int'l" */
+  --text-h1-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-h1-weight: 400;
+  --text-h1-size: 32px;
+  --text-h1-line-height: 1.2;
+  --text-h1-letter-spacing: -0.02em;
+
+  /* H2 — Mobile/H2 — family applied in base.css as "Suisse Int'l" */
+  --text-h2-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-h2-weight: 400;
+  --text-h2-size: 24px;
+  --text-h2-line-height: 1.2;
+  --text-h2-letter-spacing: -0.02em;
+
+  /* H3 — Mobile/H3 — family applied in base.css as "Suisse Int'l" */
+  --text-h3-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-h3-weight: 400;
+  --text-h3-size: 20px;
+  --text-h3-line-height: 1.25;
+  --text-h3-letter-spacing: -0.01em;
+
+  /* H4 — Mobile/H4 (Poppins Medium) */
+  --text-h4-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-h4-weight: 500;
+  --text-h4-size: 16px;
+  --text-h4-line-height: 1.3;
+  --text-h4-letter-spacing: 0;
+
+  /* Body 1 */
+  --text-body-1-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-body-1-weight: 300;
+  --text-body-1-size: 16px;
+  --text-body-1-line-height: 1.5;
+  --text-body-1-letter-spacing: 0;
+
+  /* Body 2 */
+  --text-body-2-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-body-2-weight: 300;
+  --text-body-2-size: 14px;
+  --text-body-2-line-height: 1.5;
+  --text-body-2-letter-spacing: 0;
+
+  /* Label */
+  --text-label-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-label-weight: 500;
+  --text-label-size: 16px;
+  --text-label-line-height: 1.4;
+  --text-label-letter-spacing: 0;
+
+  /* Button */
+  --text-button-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-button-weight: 500;
+  --text-button-size: 14px;
+  --text-button-line-height: 1.4;
+  --text-button-letter-spacing: 0;
+
+  /* Caption */
+  --text-caption-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-caption-weight: 400;
+  --text-caption-size: 12px;
+  --text-caption-line-height: 1.4;
+  --text-caption-letter-spacing: 0;
+
+  /* Tag */
+  --text-tag-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-tag-weight: 500;
+  --text-tag-size: 12px;
+  --text-tag-line-height: 1.4;
+  --text-tag-letter-spacing: 0;
+
+  /* Detail */
+  --text-detail-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-detail-weight: 400;
+  --text-detail-size: 14px;
+  --text-detail-line-height: 1.5;
+  --text-detail-letter-spacing: 0;
+
+  /* Link */
+  --text-link-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-link-weight: 400;
+  --text-link-size: 14px;
+  --text-link-line-height: 1.4;
+  --text-link-letter-spacing: 0;
+
+  /* Header (nav-style) */
+  --text-header-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-header-weight: 300;
+  --text-header-size: 24px;
+  --text-header-line-height: 1.3;
+  --text-header-letter-spacing: -0.01em;
+
+  /* Footer */
+  --text-footer-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-footer-weight: 500;
+  --text-footer-size: 14px;
+  --text-footer-line-height: 1.4;
+  --text-footer-letter-spacing: 0;
+}
+
+/* Web type scale (Web/*) from --bp-lg / 1024px */
+@media (min-width: 1024px) {
+  :root {
+    /* Web/Display */
+    --text-display-size: 112px;
+    --text-display-line-height: 1.15;
+    --text-display-letter-spacing: -0.03em;
+
+    /* Web/H1 */
+    --text-h1-size: 48px;
+    --text-h1-line-height: 1.2;
+    --text-h1-letter-spacing: -0.02em;
+
+    /* Web/H2 */
+    --text-h2-size: 32px;
+    --text-h2-line-height: 1.2;
+    --text-h2-letter-spacing: -0.02em;
+
+    /* Web/H3 — Suisse Int'l Regular 28 / 120% / -2% (−0.56px) */
+    --text-h3-size: 28px;
+    --text-h3-line-height: 1.2;
+    --text-h3-letter-spacing: -0.02em;
+
+    /* Web/H4 */
+    --text-h4-size: 24px;
+    --text-h4-line-height: 1.3;
+    --text-h4-letter-spacing: -0.01em;
+
+    /* Web/Body 1 */
+    --text-body-1-size: 18px;
+    --text-body-1-line-height: 1.5;
+
+    /* Web/Body 2 */
+    --text-body-2-size: 16px;
+    --text-body-2-line-height: 1.5;
+
+    /* Web/Label */
+    --text-label-size: 18px;
+    --text-label-line-height: 1.4;
+
+    /* Web/Button */
+    --text-button-size: 16px;
+    --text-button-line-height: 1.4;
+
+    /* Web/Caption */
+    --text-caption-size: 14px;
+    --text-caption-line-height: 1.4;
+
+    /* Web/Tag */
+    --text-tag-size: 14px;
+    --text-tag-line-height: 1.4;
+
+    /* Web/Detail */
+    --text-detail-size: 16px;
+    --text-detail-line-height: 1.5;
+
+    /* Web/Link */
+    --text-link-size: 16px;
+    --text-link-line-height: 1.2;
+    --text-link-letter-spacing: -0.02em;
+
+    /* Web/Footer */
+    --text-footer-size: 14px;
+    --text-footer-line-height: 1.4;
+  }
+}

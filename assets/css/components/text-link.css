@@ -1,0 +1,33 @@
+/**
+ * Text link — teal label + optional trailing icon (Figma Text link).
+ */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  color: var(--color-teal);
+  font-family: var(--text-link-family);
+  font-weight: var(--text-link-weight);
+  font-size: var(--text-link-size);
+  line-height: var(--text-link-line-height);
+  letter-spacing: var(--text-link-letter-spacing);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.text-link__icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.text-link--lg .text-link__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}

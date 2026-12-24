@@ -1,0 +1,135 @@
+# Figma map
+
+Source file: [Future-state explorations](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations)  
+File key: `UpGtgbdLsgJOFq4u1F4R2R`  
+Canvas: [↪ 18 December 2026](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-3768) (`1161:3768`)
+
+Mapped file is filled when a page or component is built. Annotation-only frames are not pages.
+
+---
+
+## Travel and experiences
+
+Section: [Travel and experiences](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21371) — 9241 × 16958
+
+| Frame | Size | Node link | Mapped file | Notes |
+|---|---|---|---|---|
+| Mobile/Travel & Experiences | 402 × 7066 | [1161:21372](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21372) | `travel-experiences.html` | Same page, mobile width |
+| Web/RACV Resorts | 1440 × 9000 | [1161:21384](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21384) | | Full-page web |
+| Mobile/RACV Resorts | 402 × 10049 | [1161:21396](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21396) | | Full-page mobile |
+| Group 1000011140 | 180 × 852 | [1161:21409](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21409) | — | Annotation |
+| Group 1000011141 | 180 × 852 | [1161:21413](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21413) | — | Annotation |
+| Group 1000011160 | 180 × 852 | [1161:21417](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21417) | — | Annotation |
+| Group 1000011154 | 180 × 1441 | [1161:21422](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21422) | — | Annotation |
+| Group 1000011161 | 180 × 852 | [1161:21427](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21427) | — | Annotation |
+| Group 1000011156 | 180 × 852 | [1161:21432](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21432) | — | Annotation |
+| Group 1000011155 | 180 × 852 | [1161:21437](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21437) | — | Annotation |
+| Group 1000011157 | 180 × 736 | [1161:21442](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21442) | — | Annotation |
+| Group 1000011158 | 180 × 852 | [1161:21447](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21447) | — | Annotation |
+| Group 1000011159 | 180 × 1752 | [1161:21452](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21452) | — | Annotation |
+| Group 1000011162 | 180 × 6252 | [1161:21461](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21461) | — | Annotation |
+| Web/RACV Resorts – sticky nav with book button | 1440 × 9000 | [1161:21490](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21490) | | Full-page web variant |
+| Web/Travel & Experiences | 1440 × 7789 | [1161:21502](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21502) | `travel-experiences.html` | Full-page web |
+
+---
+
+## Section components
+
+Section: [Section components](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21554) — 19369 × 13177  
+Token / component library source for `assets/css/tokens.css`.
+
+| Frame | Size | Node link | Mapped file | Notes |
+|---|---|---|---|---|
+| Cover | 2042 × 506 | [1161:21555](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21555) | — | Cover / index; not a page |
+| Group/01 Find your way | 2042 × 6531 | [1161:21573](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21573) | | Component source |
+| Group/02 Get to know us | 2042 × 12937 | [1161:22186](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-22186) | | Component source |
+| Group/03 Choose a stay | 2042 × 6687 | [1161:22609](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-22609) | | Component source |
+| Group/04 Eat & drink | 2042 × 6606 | [1161:23225](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-23225) | | Component source |
+| Group/05 Things to do | 2042 × 7251 | [1161:23503](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-23503) | | Component source |
+| Group/06 Find a deal | 2042 × 8654 | [1161:23855](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-23855) | | Component source |
+| Group/07 Take the next step | 2042 × 3814 | [1161:24470](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24470) | | Component source |
+
+### Shared component modules
+
+One CSS (and JS when interactive) module per Figma `Section/*`. Variants via BEM modifiers. Web/Mobile = responsive CSS, not separate files.
+
+| Figma section | Module | Variants | Mapped file | Phase |
+|---|---|---|---|---|
+| Button (atom) | `button.css` | primary / secondary | `assets/css/components/button.css` | T&E |
+| Tag (atom) | `tag.css` | teal / on-teal text | `assets/css/components/tag.css` | T&E |
+| Text link (atom) | `text-link.css` | — | `assets/css/components/text-link.css` | T&E |
+| Section/Nav | `nav.css` + `nav.js` | Travel Dark Web [1161:21553](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21553) (1440×144); Mobile compact via fit-switch; **Mobile drawer** T&E Not Logged In [1311:23898](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23898) (board [1311:23975](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23975)); Logged In [1311:23863](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23863) / Resort [1311:23826](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23826) later | `assets/css/components/nav.css`, `assets/js/components/nav.js`, `assets/icons/cross.svg` | T&E |
+| Section/Hero | `hero.css` | Resorts / Travel & Experiences / Dining & Bars / Restaurant | `assets/css/components/hero.css` (T&E only) | T&E (T&E type) |
+| Section/Editorial | `editorial.css` | Intro / Review / Certification / Dining | | later (+ Travel news map) |
+| Section/Story | `story.css` | Chef / Quote left / Quote right / Gallery | | later |
+| Section/Banner | `banner.css` | — | | later |
+| Section/Card grid | `card-grid.css` | — | `assets/css/components/card-grid.css` | T&E |
+| Section/Stay | `stay.css` | property content | | later |
+| Section/Rooms | `rooms.css` | Rooms / Cards | | later |
+| Section/Dining tiles | `dining-tiles.css` | — | | later |
+| Section/Venue | `venue.css` | Stacked / Split | | later |
+| Section/Menu | `menu.css` | — | | later |
+| Section/Experience | `experience.css` + carousel JS | Activities / Surroundings | | later |
+| Section/Facilities | `facilities.css` | — | | later |
+| Section/Feature list | `feature-list.css` | AI Planner T&E: [Web 1161:21547](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21547) / [Mobile 1161:21377](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21377); assets `ai-planner.png` + `ai-planner-mobile.png` | `assets/css/components/feature-list.css` | T&E |
+| Section/Golf | `golf.css` | — | | later |
+| Section/Events | `events.css` | — | | later |
+| Section/Featured offers | `featured-offers.css` + `carousel.js` | [1161:23874](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-23874) Default / Holidays / Carousel (light later). Holidays on T&E: [Web 1161:24041](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24041) / [Mobile 1161:24084](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24084). Arrows/dots only when track overflows. | `assets/css/components/featured-offers.css` | T&E |
+| Section/Latest offers | `latest-offers.css` | Default / Split | `assets/css/components/latest-offers.css` | T&E |
+| Section/Offer detail | `offer-detail.css` | — | | later |
+| Section/Holiday types | `holiday-types.css` | — | | later |
+| Section/CTA + Footer | `cta-footer.css` | Book / Newsletter / Gift | `assets/css/components/cta-footer.css` (Book) | T&E |
+| Section/One Spa (Travel news) | `latest-offers.css` (`.latest-offers--split`) | Latest offers Type=Split | `assets/css/components/latest-offers.css` | T&E — not a new component |
+
+### Travel & Experiences build order
+
+Page: `travel-experiences.html` — [Web 1161:21502](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21502) + [Mobile 1161:21372](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21372).
+
+1. Button → 2. Nav (Travel Dark) → 3. Hero (T&E) → 4. Card grid → 5. Feature list → 6. Latest offers → 7. Featured offers → 8. Travel news → 9. CTA + Footer → 10. Compose page.
+
+---
+
+## Resort
+
+Section: [Resort](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24727) — 21757 × 16958
+
+| Frame | Size | Node link | Mapped file | Notes |
+|---|---|---|---|---|
+| Web/Torquay | 1440 × 10800 | [1161:24730](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24730) | | Full-page web |
+| Web/Alt | 1440 × 900 | [1161:24744](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24744) | | Web |
+| Mobile/Torquay | 402 × 12108 | [1161:24807](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24807) | | Full-page mobile |
+| Web/Dining & Bars | 1440 × 5400 | [1161:24822](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24822) | | Full-page web |
+| Mobile/Dining & Bars | 402 × 6899 | [1161:24830](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24830) | | Full-page mobile |
+| Web/Number One | 1440 × 8671 | [1161:24840](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24840) | | Full-page web |
+| Mobile/Number One | 402 × 8186 | [1161:24851](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24851) | | Full-page mobile |
+| Web/Cobram | 1440 × 11700 | [1161:24863](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24863) | | Full-page web |
+| Web/Noosa | 1440 × 11700 | [1161:24878](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24878) | | Full-page web |
+| Mobile/Cobram | 402 × 13942 | [1161:24893](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24893) | | Full-page mobile |
+| Mobile/Noosa | 402 × 14069 | [1161:24909](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24909) | | Full-page mobile |
+| Mobile/Alt | 402 × 874 | [1161:24931](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24931) | | Mobile |
+
+---
+
+## Torquay Prototype
+
+Section: [Torquay Prototype](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24989) — 13270 × 13502  
+Scenes 01–12 are 1440 × 900 viewport frames; build as sections of one scrolling page unless told otherwise. Carousels are slide strips — build as scroll-snap carousels, not wide pages (AGENTS.md §5).
+
+| Frame | Size | Node link | Mapped file | Notes |
+|---|---|---|---|---|
+| 01 · RACV Torquay Resort | 1440 × 900 | [1161:24990](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24990) | | Viewport scene |
+| 02 · A different pace of life | 1440 × 900 | [1161:25458](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-25458) | | Viewport scene |
+| 03 · A day at Torquay — Experiences | 1440 × 900 | [1161:25926](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-25926) | | Viewport scene |
+| 04 · Where you’ll unwind | 1440 × 900 | [1161:26394](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-26394) | | Viewport scene |
+| 05 · A taste of the coast — Dining | 1440 × 900 | [1161:26862](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-26862) | | Viewport scene |
+| 06 · Golf & tennis | 1440 × 900 | [1161:27330](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-27330) | | Viewport scene |
+| 07 · One Spa | 1440 × 900 | [1161:27798](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-27798) | | Viewport scene |
+| 08 · Event spaces | 1440 × 900 | [1161:28266](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-28266) | | Viewport scene |
+| 09 · Long stay offers | 1440 × 900 | [1161:28734](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-28734) | | Viewport scene |
+| 10 · Explore the region | 1440 × 900 | [1161:29202](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-29202) | | Viewport scene |
+| 11 · A little more for you | 1440 × 900 | [1161:29670](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-29670) | | Viewport scene |
+| 12 · Ready when you are. | 1440 × 900 | [1161:30138](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-30138) | | Viewport scene |
+| Carousel / Experiences | 10592 × 2028 | [1161:30606](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-30606) | | Scroll-snap carousel source |
+| Carousel / Explore the region | 7584 × 2028 | [1161:31629](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-31629) | | Scroll-snap carousel source |
+| - | 402 × 874 | [1161:32410](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-32410) | | Unnamed mobile frame |
+| - | 402 × 874 | [1161:32816](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-32816) | | Unnamed mobile frame |
