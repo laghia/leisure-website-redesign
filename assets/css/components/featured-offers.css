@@ -252,7 +252,7 @@
   .featured-offers__inner {
     gap: var(--space-48); /* Figma 1161:24848 — header stack → pagination */
     width: 100%;
-    max-width: 1248px;
+    max-width: 1224px; /* Figma 1161:21392 / 1161:24041 cards row */
   }
 
   .featured-offers__cluster {
@@ -261,7 +261,7 @@
 
   .featured-offers--holidays .featured-offers__inner {
     gap: 60px;
-    max-width: 1248px; /* Match default offers — fill content column */
+    max-width: 1224px;
   }
 
   .featured-offers--holidays .featured-offers__cluster {
@@ -274,7 +274,7 @@
     align-items: center;
     column-gap: var(--space-s);
     width: 100%;
-    max-width: 1248px;
+    max-width: 1224px;
     margin-inline: auto;
     margin-inline-end: auto;
     padding-inline-end: 0;
@@ -299,32 +299,30 @@
   .featured-offers__list {
     gap: var(--space-24);
     width: 100%;
-    max-width: 1248px;
+    max-width: 1224px;
     margin-inline: auto;
   }
 
   .featured-offers__card {
-    /* Figma 1161:24848 Offer card — 392 × photo 294 */
-    flex: 0 0 392px;
-    width: 392px;
+    /*
+     * Figma cards use flex-grow (1 0 0) in a 1224 row → ~392 each.
+     * Use 1/3 of the track so 3 tiles always fill the list; extra cards
+     * keep the same basis and scroll (carousel).
+     */
+    flex: 0 0 calc((100% - (var(--space-24) * 2)) / 3);
+    width: calc((100% - (var(--space-24) * 2)) / 3);
     max-width: none;
     gap: var(--space-24);
   }
 
   .featured-offers__image {
-    height: 294px; /* Figma Photo */
+    height: 294px; /* Figma Default / 1161:21392 Photo */
   }
 
   .featured-offers--holidays .featured-offers__list,
   .featured-offers--holidays .featured-offers__header,
   .featured-offers--holidays .featured-offers__dots {
-    max-width: 1248px;
-  }
-
-  /* Same 392px cards as default offers so the row fills the cluster */
-  .featured-offers--holidays .featured-offers__card {
-    flex: 0 0 392px;
-    width: 392px;
+    max-width: 1224px;
   }
 
   .featured-offers--holidays .featured-offers__image {
@@ -348,7 +346,7 @@
 
   .featured-offers__dots {
     justify-content: center;
-    max-width: 1248px;
+    max-width: 1224px;
     width: 100%;
     margin-inline: auto;
   }
