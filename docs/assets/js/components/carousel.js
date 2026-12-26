@@ -44,7 +44,7 @@ export function init(root = document) {
         dot.type = "button";
         dot.className = dotClass;
         dot.setAttribute("data-carousel-dot", "");
-        dot.setAttribute("aria-label", `${label.replace(/leisure-website-redesign/s$/i, "")} ${i + 1}`);
+        dot.setAttribute("aria-label", `${label.replace(/s$/i, "")} ${i + 1}`);
         dotsNav.appendChild(dot);
       }
       dots = [...dotsNav.querySelectorAll("[data-carousel-dot]")];

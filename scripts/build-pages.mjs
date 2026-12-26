@@ -76,21 +76,12 @@ function copyTree(src, dest) {
 }
 
 function rewriteRootAbsolute(content, fileBase) {
-  // href="/x", src="/x", url(/x), content="0; url=/x"
-  const basePath = fileBase.replace(/^\/|\/$/g, '');
-  return content.replace(/(["'(=])\/(?!\/)/g, (full, prefix, offset, str) => {
-    const rest = str.slice(offset + full.length);
-    if (
-      rest.startsWith(`${basePath}/`) ||
-      rest === basePath ||
-      rest.startsWith(`${basePath}"`) ||
-      rest.startsWith(`${basePath}'`) ||
-      rest.startsWith(`${basePath})`)
-    ) {
-      return full;
-    }
-    return `${prefix}${fileBase}`;
-  });
+  // Only rewrite real site URLs — never SVG `"/>`, JS regex `(/…/)`, or `./` imports.
+  // Matches: "/assets/…", '/travel-experiences…', url(/assets/…), url=/travel-experiences.html
+  return content.replace(
+    /(["'(=])\/(assets\/|travel-experiences(?:\.html|\/)|index\.html)/g,
+    (_, prefix, pathStart) => `${prefix}${fileBase}${pathStart}`,
+  );
 }
 
 function walkFiles(dir, exts, out = []) {
@@ -149,7 +140,8 @@ copyFileSync(
   join(outDir, 'assets/js/site-access.js'),
 );
 
-const textExts = ['.html', '.css', '.js', '.svg', '.mjs'];
+// Rewrite HTML/CSS/JS string paths. Skip SVG — path data and `"/>` must stay intact.
+const textExts = ['.html', '.css', '.js', '.mjs'];
 for (const file of walkFiles(outDir, textExts)) {
   let content = readFileSync(file, 'utf-8');
   content = rewriteRootAbsolute(content, base);

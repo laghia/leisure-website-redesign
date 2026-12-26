@@ -53,4 +53,7 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+# Prototype hero/clips used by the site (and Pages deploy tree)
+!assets/videos/*.mp4
+!docs/assets/videos/*.mp4
 
