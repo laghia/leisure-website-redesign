@@ -188,24 +188,6 @@
   overflow: hidden;
 }
 
-.story__dots {
-  display: flex;
-  gap: var(--space-xxs);
-  justify-content: center;
-}
-
-.story__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: var(--radius-pill);
-  background-color: color-mix(in srgb, var(--color-teal) 40%, transparent);
-}
-
-.story__dot.is-active {
-  width: 40px;
-  background-color: var(--color-teal);
-}
-
 @media (min-width: 1024px) {
   .story--chef {
     flex-direction: row;
