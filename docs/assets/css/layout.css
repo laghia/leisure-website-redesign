@@ -1,0 +1,91 @@
+/**
+ * Containers, gutters, and breakpoint scaffolding.
+ * Mobile-first; enhance with min-width queries.
+ * Breakpoints: --bp-sm 0 | --bp-md 768px | --bp-lg 1024px | --bp-xl 1440px
+ * Depends on tokens.css.
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter-sm);
+}
+
+/* --bp-md: 768px — tablets / small landscape (no Figma tablet; fluid from mobile + web) */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+/* --bp-lg: 1024px — small laptops (web frames scaled down) */
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+/* --bp-xl: 1440px — desktop max content width (web frames) */
+@media (min-width: 1440px) {
+  .container {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+/**
+ * Resorts hub — Mobile/RACV Resorts stacks sections with 80px gaps
+ * (Figma 1161:21396). Web frames abut (1161:21384), so gap clears at --bp-lg.
+ */
+.page--resorts main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-80);
+}
+
+@media (min-width: 1024px) {
+  .page--resorts main {
+    gap: 0;
+  }
+}
+
+/**
+ * Minimal stack utility — vertical rhythm with token gap.
+ * Prefer component-specific layouts when building sections.
+ */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.stack--m {
+  gap: var(--space-m);
+}
+
+/**
+ * Hide native scrollbars on intentional carousels / scroll-snap tracks.
+ * Scrolling (touch, trackpad, buttons) still works.
+ */
+.u-hide-scrollbar,
+[data-carousel-track],
+.latest-offers__track,
+.card-grid__track,
+.card-grid__list,
+.featured-offers__list,
+.featured-offers__grid,
+.hero__tiles--scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Legacy Edge/IE */
+}
+
+.u-hide-scrollbar::-webkit-scrollbar,
+[data-carousel-track]::-webkit-scrollbar,
+.latest-offers__track::-webkit-scrollbar,
+.card-grid__track::-webkit-scrollbar,
+.card-grid__list::-webkit-scrollbar,
+.featured-offers__list::-webkit-scrollbar,
+.featured-offers__grid::-webkit-scrollbar,
+.hero__tiles--scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}

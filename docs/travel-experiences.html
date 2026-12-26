@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel &amp; Experiences | RACV</title>
+  <link rel="preload" href="/leisure-website-redesign/assets/fonts/SuisseIntl-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/leisure-website-redesign/assets/fonts/Poppins-Light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/tokens.css?v=20251224o">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/base.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/layout.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/button.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/text-link.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/tag.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/nav.css?v=20251226f">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/hero.css?v=20251226a">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/card-grid.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/feature-list.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/latest-offers.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/featured-offers.css?v=20251224d">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/cta-footer.css?v=20251224d">
+<script>window.__SITE_ACCESS__={"hash":"e79fb380c2f52b47d63498c931840e8245f7a5dea0dfc90562ab3fd13bfe630a","storageKey":"racv-leisure-pages-access"};</script>
+<link rel="stylesheet" href="/leisure-website-redesign/assets/css/site-access.css">
+<script src="/leisure-website-redesign/assets/js/site-access.js" defer></script>
+</head>
+<body class="page page--surface-dark">
+  <!-- Section/Nav — Site=Travel, Theme=Dark -->
+  <header class="nav nav--theme-dark" data-nav>
+    <div class="nav__inner">
+      <div class="nav__row nav__row--primary">
+        <a class="nav__logo" href="/leisure-website-redesign/travel-experiences.html">
+          <img src="/leisure-website-redesign/assets/icons/logo-travel-experiences.svg" width="120" height="26" alt="RACV Travel &amp; Experiences">
+        </a>
+        <div class="nav__actions">
+          <a class="button button--teal button--compact nav__book" href="#newsletter">Book</a>
+          <a class="nav__login" href="#login">
+            <img class="nav__login-icon" src="/leisure-website-redesign/assets/icons/profile.svg" width="20" height="20" alt="" aria-hidden="true">
+            <span>Log in</span>
+          </a>
+          <button class="nav__menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer">
+            <span class="nav__menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
+        </div>
+      </div>
+      <div class="nav__row nav__row--links">
+        <nav class="nav__links" aria-label="Travel and experiences">
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences/resorts.html">RACV Resorts</a>
+          <a class="nav__link" href="#holidays">Holidays</a>
+          <a class="nav__link" href="#things-to-do">Things to do</a>
+          <a class="nav__link" href="#getting-around">Getting around</a>
+          <a class="nav__link" href="#racv-club">RACV Club</a>
+          <a class="nav__link" href="#holiday-planning">Holiday planning</a>
+          <a class="nav__link" href="#conferences">Conferences &amp; Events</a>
+          <a class="nav__link" href="#insurance">Travel insurance</a>
+        </nav>
+        <a class="nav__utility" href="https://www.racv.com.au" target="_blank" rel="noopener noreferrer">
+          racv.com.au
+          <img class="nav__utility-icon" src="/leisure-website-redesign/assets/icons/launch.svg" width="16" height="16" alt="" aria-hidden="true">
+        </a>
+      </div>
+    </div>
+    <!-- Mobile drawer — Figma 1311:23898 (T&E Not Logged In); logged-in: 1311:23863 -->
+    <div class="nav__drawer" id="nav-drawer" data-nav-drawer hidden>
+      <div class="nav__drawer-top">
+        <div class="nav__drawer-header">
+          <a class="nav__drawer-logo" href="/leisure-website-redesign/travel-experiences.html">
+            <img src="/leisure-website-redesign/assets/icons/logo-travel-experiences.svg" width="120" height="26" alt="RACV Travel &amp; Experiences">
+          </a>
+          <button class="nav__drawer-close" type="button" data-nav-close aria-label="Close menu">
+            <!-- Inline so currentColor / Warm Sand paints on dark (img + currentColor stays black) -->
+            <svg class="nav__drawer-close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="currentColor"/leisure-website-redesign/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="nav__drawer-body">
+        <nav class="nav__drawer-list" aria-label="Travel and experiences">
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences/resorts.html">RACV Resorts</a>
+          <a class="nav__drawer-link" href="#holidays">Holidays</a>
+          <a class="nav__drawer-link" href="#things-to-do">Things to do</a>
+          <a class="nav__drawer-link" href="#getting-around">Getting around</a>
+          <a class="nav__drawer-link" href="#racv-club">RACV Club</a>
+          <a class="nav__drawer-link" href="#holiday-planning">Holiday planning</a>
+          <a class="nav__drawer-link" href="#conferences">Conferences &amp; Events</a>
+          <a class="nav__drawer-link" href="#insurance">Travel insurance</a>
+        </nav>
+        <div class="nav__drawer-footer">
+          <a class="nav__drawer-utility" href="https://www.racv.com.au" target="_blank" rel="noopener noreferrer">
+            racv.com.au
+            <img class="nav__drawer-utility-icon" src="/leisure-website-redesign/assets/icons/launch.svg" width="16" height="16" alt="" aria-hidden="true">
+          </a>
+          <hr class="nav__drawer-rule" aria-hidden="true">
+          <a class="nav__drawer-login" href="#login">
+            <img class="nav__drawer-login-icon" src="/leisure-website-redesign/assets/icons/profile.svg" width="20" height="20" alt="" aria-hidden="true">
+            <span>Log in</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section/Hero — Type=Travel & Experiences -->
+    <section class="hero hero--travel">
+      <div class="hero__media" aria-hidden="true">
+        <img src="/leisure-website-redesign/assets/images/hero/travel-experiences.jpg" width="1440" height="666" alt="" decoding="async">
+        <div class="hero__gradient hero__gradient--top"></div>
+        <div class="hero__gradient hero__gradient--bottom"></div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__copy">
+          <h1 class="hero__title">Travel &amp; Experiences</h1>
+          <p class="hero__body">Book your holiday with our expert travel agents. Unlock extra RACV Member savings on tours, cruises, holiday packages, travel insurance and more.</p>
+        </div>
+        <ul class="hero__tiles">
+          <li>
+            <a class="hero__tile" href="/leisure-website-redesign/travel-experiences/resorts.html">
+              <img class="hero__tile-icon" src="/leisure-website-redesign/assets/icons/beach-access.svg" width="48" height="48" alt="" aria-hidden="true">
+              <span class="hero__tile-meta">
+                <span class="hero__tile-label">Book resorts</span>
+                <img class="hero__tile-chevron" src="/leisure-website-redesign/assets/icons/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__tile" href="#golf">
+              <img class="hero__tile-icon" src="/leisure-website-redesign/assets/icons/golf.svg" width="48" height="48" alt="" aria-hidden="true">
+              <span class="hero__tile-meta">
+                <span class="hero__tile-label">Play golf</span>
+                <img class="hero__tile-chevron" src="/leisure-website-redesign/assets/icons/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__tile" href="#cruises">
+              <img class="hero__tile-icon" src="/leisure-website-redesign/assets/icons/cruise-ship.svg" width="48" height="48" alt="" aria-hidden="true">
+              <span class="hero__tile-meta">
+                <span class="hero__tile-label">Cruises</span>
+                <img class="hero__tile-chevron" src="/leisure-website-redesign/assets/icons/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__tile" href="#packages">
+              <img class="hero__tile-icon" src="/leisure-website-redesign/assets/icons/ferris-wheel.svg" width="48" height="48" alt="" aria-hidden="true">
+              <span class="hero__tile-meta">
+                <span class="hero__tile-label">Browse packages</span>
+                <img class="hero__tile-chevron" src="/leisure-website-redesign/assets/icons/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__tile" href="#car-hire">
+              <img class="hero__tile-icon" src="/leisure-website-redesign/assets/icons/luggage.svg" width="48" height="48" alt="" aria-hidden="true">
+              <span class="hero__tile-meta">
+                <span class="hero__tile-label">Hire a car</span>
+                <img class="hero__tile-chevron" src="/leisure-website-redesign/assets/icons/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__tile" href="#insurance">
+              <img class="hero__tile-icon" src="/leisure-website-redesign/assets/icons/car-with-clock.svg" width="48" height="48" alt="" aria-hidden="true">
+              <span class="hero__tile-meta">
+                <span class="hero__tile-label">Travel insurance</span>
+                <img class="hero__tile-chevron" src="/leisure-website-redesign/assets/icons/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true">
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section/Card grid -->
+    <section class="card-grid" aria-labelledby="card-grid-heading">
+      <div class="card-grid__header">
+        <div class="card-grid__intro">
+          <h2 id="card-grid-heading" class="card-grid__title">Discover all things travel with RACV</h2>
+          <p class="card-grid__body">Explore holidays, resorts, experiences and everything you need for your next journey.</p>
+        </div>
+      </div>
+      <ul class="card-grid__list">
+        <li class="card-grid__card">
+          <img class="card-grid__image" src="/leisure-website-redesign/assets/images/cards/1.jpg" width="392" height="294" alt="Family arriving at a hotel room with luggage" loading="lazy">
+          <h3 class="card-grid__card-title">Holidays, hotels, tours and cruises</h3>
+          <p class="card-grid__card-body">Discover extraordinary destinations, handpicked stays and unforgettable journeys, close to home or across the world.</p>
+          <a class="text-link" href="#holidays">Discover more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </li>
+        <li class="card-grid__card">
+          <img class="card-grid__image" src="/leisure-website-redesign/assets/images/cards/2.jpg" width="392" height="294" alt="Aerial view of an RACV resort" loading="lazy">
+          <h3 class="card-grid__card-title">RACV Resorts</h3>
+          <p class="card-grid__card-body">Escape to beautiful destinations across Australia, with exceptional stays and experiences to make your own.</p>
+          <a class="text-link" href="/leisure-website-redesign/travel-experiences/resorts.html">Discover more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </li>
+        <li class="card-grid__card">
+          <img class="card-grid__image" src="/leisure-website-redesign/assets/images/cards/3.jpg" width="392" height="294" alt="Kayaks on calm ocean water at sunset" loading="lazy">
+          <h3 class="card-grid__card-title">Attractions and things to do</h3>
+          <p class="card-grid__card-body">Discover new adventures, iconic attractions and memorable experiences, with more value for RACV Members.</p>
+          <a class="text-link" href="#things-to-do">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </li>
+        <li class="card-grid__card">
+          <img class="card-grid__image" src="/leisure-website-redesign/assets/images/cards/4.jpg" width="392" height="294" alt="Family dining together at a restaurant" loading="lazy">
+          <h3 class="card-grid__card-title">Holiday planning</h3>
+          <p class="card-grid__card-body">Bring your next adventure to life with expert travel advice, inspiration and personalised holiday planning.</p>
+          <a class="text-link" href="#holiday-planning">Discover more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </li>
+        <li class="card-grid__card">
+          <img class="card-grid__image" src="/leisure-website-redesign/assets/images/cards/5.jpg" width="392" height="294" alt="Car driving on a coastal road" loading="lazy">
+          <h3 class="card-grid__card-title">Getting around</h3>
+          <p class="card-grid__card-body">Explore at your own pace, with car hire and transport options to make every journey effortless.</p>
+          <a class="text-link" href="#getting-around">Discover more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </li>
+        <li class="card-grid__card">
+          <img class="card-grid__image" src="/leisure-website-redesign/assets/images/cards/6.jpg" width="392" height="294" alt="Traveller with a backpack in a tropical forest" loading="lazy">
+          <h3 class="card-grid__card-title">Travel Insurance</h3>
+          <p class="card-grid__card-body">Travel with greater confidence and peace of mind, wherever your next adventure takes you.</p>
+          <a class="text-link" href="#insurance">Discover more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section/Feature list -->
+    <!-- Section/Feature list — AI Planner (Figma 1161:21547 web / 1161:21377 mobile) -->
+    <section class="feature-list" aria-labelledby="feature-list-heading">
+      <div class="feature-list__intro">
+        <h2 id="feature-list-heading" class="feature-list__title">
+          <span class="feature-list__title-mobile">Plan your next trip</span>
+          <span class="feature-list__title-desktop">Plan your holiday your way</span>
+        </h2>
+        <p class="feature-list__body">Advice and tips for travel planning, holiday inspiration and exclusive RACV Member discounts.</p>
+      </div>
+      <div class="feature-list__stage">
+        <div class="feature-list__media" aria-hidden="true">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="/leisure-website-redesign/assets/images/feature/ai-planner.png" width="1600" height="1067">
+            <img src="/leisure-website-redesign/assets/images/feature/ai-planner-mobile.png" width="1600" height="1265" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="feature-list__image-scrim"></div>
+          <div class="feature-list__fade-top"></div>
+          <div class="feature-list__fade-bottom"></div>
+          <div class="feature-list__scrim"></div>
+        </div>
+        <div class="feature-list__panel">
+          <div class="feature-list__brand">
+            <h3 class="feature-list__panel-title">A smarter way to plan your holiday with RACV AI Planner</h3>
+          </div>
+          <div class="feature-list__experience">
+            <p class="feature-list__list-label">Features</p>
+            <ul class="feature-list__items">
+              <li class="feature-list__item">Personalised recommendations</li>
+              <li class="feature-list__item">AI itinerary builder</li>
+              <li class="feature-list__item">Member savings finder</li>
+              <li class="feature-list__item">Interactive trip planning</li>
+              <li class="feature-list__item">Smart holiday packaged</li>
+              <li class="feature-list__item">Seamless booking</li>
+            </ul>
+          </div>
+          <div class="feature-list__actions">
+            <a class="button button--teal" href="#ai-planner">Start a conversation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/Latest offers — partner deals (Figma 1161:21548) -->
+    <section class="latest-offers" aria-labelledby="latest-offers-heading" data-carousel>
+      <div class="latest-offers__layout">
+        <div class="latest-offers__intro">
+          <div class="latest-offers__text">
+            <div class="latest-offers__copy">
+              <h2 id="latest-offers-heading" class="latest-offers__title">Discover travel deals from our trusted travel partners</h2>
+              <p class="latest-offers__body">RACV Members save even more on leading tour and cruise brands.</p>
+            </div>
+            <a class="text-link text-link--lg" href="#all-offers">
+              View all offers
+              <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+            </a>
+          </div>
+          <div class="latest-offers__arrows" data-carousel-arrows>
+            <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous offers">
+              <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+            <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next offers">
+              <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+        <div class="latest-offers__carousel">
+          <ul class="latest-offers__track" data-carousel-track>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-1.jpg" width="294" height="294" alt="Princess Cruises ship at sea" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">Princess Cruises</h3>
+              <p class="latest-offers__card-body">Award-winning service, delicious dining and world-class entertainment.</p>
+              <a class="text-link" href="#princess">Explore cruises <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-2.jpg" width="294" height="294" alt="Outback Spirit tour vehicle" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">Outback Spirit</h3>
+              <p class="latest-offers__card-body">Travel in comfort through the most remote regions of Australia on an all-inclusive small group tour.</p>
+              <a class="text-link" href="#outback">Explore tours <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-3.jpg" width="294" height="294" alt="APT Luxury Travel travellers" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">APT Luxury Travel</h3>
+              <p class="latest-offers__card-body">Discover the world by cruise, land or rail with a leading Australian luxury travel expert.</p>
+              <a class="text-link" href="#apt">Explore trips <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-1.jpg" width="294" height="294" alt="Scenic cruise along the coast" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">Scenic Eclipse</h3>
+              <p class="latest-offers__card-body">Ultra-luxury discovery yacht with onboard helicopters and a submarine for once-in-a-lifetime adventures.</p>
+              <a class="text-link" href="#scenic">Explore cruises <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-2.jpg" width="294" height="294" alt="Small group outback tour" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">AAT Kings</h3>
+              <p class="latest-offers__card-body">Guided holidays across Australia and New Zealand with RACV Member savings on selected departures.</p>
+              <a class="text-link" href="#aat">Explore tours <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-3.jpg" width="294" height="294" alt="Luxury rail journey" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">Journey Beyond</h3>
+              <p class="latest-offers__card-body">Iconic rail journeys and experiential tours through Australia’s most spectacular landscapes.</p>
+              <a class="text-link" href="#journey">Explore trips <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+          </ul>
+          <!-- Dots rebuilt by carousel.js — one per card (max 10) -->
+          <div class="latest-offers__dots" role="tablist" aria-label="Offers" data-carousel-dots></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/Featured offers — Type=Holidays (Figma 1161:24041 / 1161:24084) -->
+    <section class="featured-offers featured-offers--holidays" aria-labelledby="featured-offers-heading" data-carousel>
+      <div class="featured-offers__inner">
+        <div class="featured-offers__cluster">
+          <div class="featured-offers__header">
+            <h2 id="featured-offers-heading" class="featured-offers__title">Featured holidays</h2>
+            <div class="featured-offers__controls latest-offers__arrows" data-carousel-arrows>
+              <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous holidays">
+                <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+              </button>
+              <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next holidays">
+                <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <a class="text-link text-link--lg featured-offers__see-all" href="#holidays">
+              See all holidays
+              <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+            </a>
+          </div>
+          <ul class="featured-offers__list" data-carousel-track>
+            <li class="featured-offers__card">
+              <img class="featured-offers__image" src="/leisure-website-redesign/assets/images/offers/featured-1.jpg" width="392" height="400" alt="European riverside cityscape" loading="lazy">
+              <h3 class="featured-offers__card-title">Magnificent Europe</h3>
+              <p class="featured-offers__card-body">
+                15 days<br>
+                Group tour<br>
+                Price from <strong class="featured-offers__price">$8,495</strong>/per person
+              </p>
+              <a class="text-link" href="#magnificent-europe">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="featured-offers__card">
+              <img class="featured-offers__image" src="/leisure-website-redesign/assets/images/offers/featured-2.jpg" width="392" height="400" alt="Angkor Wat at dusk" loading="lazy">
+              <h3 class="featured-offers__card-title">Vietnam and Cambodia</h3>
+              <p class="featured-offers__card-body">
+                13 days<br>
+                Group tour<br>
+                Price from <strong class="featured-offers__price">$8,195</strong>/per person
+              </p>
+              <a class="text-link" href="#vietnam-cambodia">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="featured-offers__card">
+              <img class="featured-offers__image" src="/leisure-website-redesign/assets/images/offers/featured-3.jpg" width="392" height="400" alt="RACV Torquay resort and golf course" loading="lazy">
+              <h3 class="featured-offers__card-title">Torquay</h3>
+              <p class="featured-offers__card-body">
+                3 days<br>
+                Resort stay<br>
+                Price from <strong class="featured-offers__price">$467</strong>/per person
+              </p>
+              <a class="text-link" href="/leisure-website-redesign/travel-experiences/resorts/torquay.html">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+          </ul>
+        </div>
+        <!-- Dots rebuilt by carousel.js — one per card (max 10); hidden when nothing overflows -->
+        <div class="featured-offers__dots" role="tablist" aria-label="Holidays" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Travel news — Latest offers Type=Split -->
+    <section class="latest-offers latest-offers--split" aria-labelledby="travel-news-heading" data-carousel>
+      <div class="latest-offers__feature">
+        <img class="latest-offers__feature-image" src="/leisure-website-redesign/assets/images/news/feature.jpg" width="776" height="900" alt="" loading="lazy">
+        <div class="latest-offers__feature-copy">
+          <h2 id="travel-news-heading" class="latest-offers__title">Travel news and lifestyle</h2>
+          <p class="latest-offers__body">Get inspiration and advice for your next travel adventure – whether it’s close to home or further away.</p>
+          <a class="text-link text-link--lg" href="#news">
+            View latest
+            <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+          </a>
+        </div>
+      </div>
+      <div class="latest-offers__carousel">
+        <div class="latest-offers__carousel-header">
+          <h3 class="latest-offers__subtitle">Featured articles</h3>
+          <div class="latest-offers__arrows">
+            <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous articles">
+              <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+            <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next articles">
+              <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+        <ul class="latest-offers__track" data-carousel-track>
+          <li class="latest-offers__card">
+            <div class="latest-offers__media">
+              <img src="/leisure-website-redesign/assets/images/news/1.jpg" width="294" height="294" alt="Day trip destination near Melbourne" loading="lazy">
+              <span class="tag tag--on-teal">Family friendly</span>
+            </div>
+            <h3 class="latest-offers__card-title">The best day trips from Melbourne</h3>
+            <p class="latest-offers__card-body">Looking for a fun day out? Hit the road and escape the city to one of these must-see day trip destinations in Victoria, all within three hour’s drive from Melbourne.</p>
+            <a class="text-link" href="#article-1">Read more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+          </li>
+          <li class="latest-offers__card">
+            <div class="latest-offers__media">
+              <img src="/leisure-website-redesign/assets/images/news/2.jpg" width="294" height="294" alt="Pet-friendly holiday destination" loading="lazy">
+              <span class="tag tag--on-teal">Action &amp; Adventure</span>
+            </div>
+            <h3 class="latest-offers__card-title">The ultimate guide to pet friendly holidays</h3>
+            <p class="latest-offers__card-body">With stunning white-sand beaches, water-based activities and delectable restaurants, Port Douglas is a popular holiday spot to escape to with their furry friends.</p>
+            <a class="text-link" href="#article-2">Read more <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+          </li>
+          <li class="latest-offers__card">
+            <div class="latest-offers__media">
+              <img src="/leisure-website-redesign/assets/images/news/3.jpg" width="294" height="294" alt="Q Train on the Bellarine Peninsula" loading="lazy">
+              <span class="tag tag--on-teal">$15 off</span>
+            </div>
+            <h3 class="latest-offers__card-title">Q Train</h3>
+            <p class="latest-offers__card-body">Enjoy a unique experience as you journey through the Bellarine Peninsula.</p>
+            <a class="text-link" href="#article-3">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+          </li>
+        </ul>
+        <div class="latest-offers__dots" role="tablist" aria-label="Articles" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Section/Latest offers — Type=Default (Figma 1161:24123) -->
+    <section class="latest-offers" aria-labelledby="latest-offers-2-heading" data-carousel>
+      <div class="latest-offers__layout">
+        <div class="latest-offers__intro">
+          <div class="latest-offers__text">
+            <div class="latest-offers__copy">
+              <h2 id="latest-offers-2-heading" class="latest-offers__title">Latest offers</h2>
+              <p class="latest-offers__body">Discover experiences and exclusive member savings, handpicked to complement your stay.</p>
+            </div>
+            <a class="text-link text-link--lg" href="#all-offers">
+              See all offers
+              <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+            </a>
+          </div>
+          <div class="latest-offers__arrows" data-carousel-arrows>
+            <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous offers">
+              <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+            <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next offers">
+              <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+        <div class="latest-offers__carousel">
+          <ul class="latest-offers__track" data-carousel-track>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-1.jpg" width="294" height="294" alt="Kimberley coastline cruise" loading="lazy">
+                <span class="tag">Limited time deal</span>
+              </div>
+              <h3 class="latest-offers__card-title">Kimberley Coastline Cruise</h3>
+              <p class="latest-offers__card-body">Luxury expedition yacht with 1:1 crew to guest ratio. Expect Spacious all-verandah suites with butler service. Tour departs on 18 June 2028.</p>
+              <a class="text-link" href="#offer-1">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-2.jpg" width="294" height="294" alt="Wildlife wonders voyage" loading="lazy">
+                <span class="tag">Exclusive</span>
+              </div>
+              <h3 class="latest-offers__card-title">Wildlife Wonders</h3>
+              <p class="latest-offers__card-body">Experience luxury at sea with Ponant expedition and ocean voyages. RACV Members save 10%** off selected 2027-28 luxury sailings from Asia and Antarctica to French Polynesia</p>
+              <a class="text-link" href="#offer-2">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-3.jpg" width="294" height="294" alt="Grand Pacific Tours coach" loading="lazy">
+                <span class="tag">$250 off</span>
+              </div>
+              <h3 class="latest-offers__card-title">Grand Pacific Tours Savings</h3>
+              <p class="latest-offers__card-body">Save up to $250pp^ on select 2026/27 departures and combinable with your RACV Member discount. Book by 30 October 2026.</p>
+              <a class="text-link" href="#offer-3">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-1.jpg" width="294" height="294" alt="Kimberley coastline from the air" loading="lazy">
+                <span class="tag">Limited</span>
+              </div>
+              <h3 class="latest-offers__card-title">True North Adventure Cruises</h3>
+              <p class="latest-offers__card-body">Small-ship expedition cruising through remote Kimberley waters with expert guides and all-inclusive dining.</p>
+              <a class="text-link" href="#offer-4">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-2.jpg" width="294" height="294" alt="Overwater stay" loading="lazy">
+                <span class="tag">Exclusive</span>
+              </div>
+              <h3 class="latest-offers__card-title">Captain Cook Cruises</h3>
+              <p class="latest-offers__card-body">Sail Fiji’s islands with RACV Member savings on selected 2027 departures. All-inclusive packages available.</p>
+              <a class="text-link" href="#offer-5">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/offers/latest-3.jpg" width="294" height="294" alt="Mountain landscape tour" loading="lazy">
+                <span class="tag">$15 off</span>
+              </div>
+              <h3 class="latest-offers__card-title">Intrepid Travel</h3>
+              <p class="latest-offers__card-body">Small-group adventures with a local leader. Members save on selected Asia and Europe itineraries.</p>
+              <a class="text-link" href="#offer-6">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+          </ul>
+          <div class="latest-offers__dots" role="tablist" aria-label="Offers" data-carousel-dots></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/CTA + Footer — Type=Newsletter -->
+    <section class="cta-footer" id="newsletter" aria-labelledby="cta-heading">
+      <div class="cta-footer__cta">
+        <h2 id="cta-heading" class="cta-footer__display">Sign up for travel deals.</h2>
+        <form class="cta-footer__form" action="#" method="post">
+          <!-- Dividers span full form; fields + Submit sit between them (Figma web) -->
+          <hr class="cta-footer__divider cta-footer__divider--top" aria-hidden="true">
+          <div class="cta-footer__fields">
+            <label class="cta-footer__field">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">First name*</span>
+                <input class="cta-footer__field-value" type="text" name="first-name" placeholder="e.g. Alex" autocomplete="given-name" required>
+              </span>
+            </label>
+            <span class="cta-footer__field-divider" aria-hidden="true"></span>
+            <label class="cta-footer__field">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Last name*</span>
+                <input class="cta-footer__field-value" type="text" name="last-name" placeholder="e.g. Smith" autocomplete="family-name" required>
+              </span>
+            </label>
+            <span class="cta-footer__field-divider" aria-hidden="true"></span>
+            <label class="cta-footer__field">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Email*</span>
+                <input class="cta-footer__field-value" type="email" name="email" placeholder="e.g. alex@email.com" autocomplete="email" inputmode="email" required>
+              </span>
+            </label>
+            <span class="cta-footer__field-divider" aria-hidden="true"></span>
+            <label class="cta-footer__field">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Phone number</span>
+                <input class="cta-footer__field-value" type="tel" name="phone" placeholder="e.g. 0410297381" autocomplete="tel" inputmode="tel">
+              </span>
+            </label>
+          </div>
+          <button class="button button--teal cta-footer__search" type="submit">Submit</button>
+          <hr class="cta-footer__divider cta-footer__divider--bottom" aria-hidden="true">
+          <div class="cta-footer__checks">
+            <label class="cta-footer__check">
+              <input class="cta-footer__checkbox" type="checkbox" name="existing-member" required>
+              <span>I’m an existing RACV Member*</span>
+            </label>
+            <label class="cta-footer__check">
+              <input class="cta-footer__checkbox" type="checkbox" name="marketing">
+              <span>Keep me up to date on the latest RACV product offers, benefits and services</span>
+            </label>
+          </div>
+        </form>
+      </div>
+      <footer class="cta-footer__footer">
+        <div class="cta-footer__brand">
+          <img src="/leisure-website-redesign/assets/icons/logo-travel-experiences.svg" width="160" height="34" alt="RACV Travel &amp; Experiences">
+        </div>
+        <nav class="cta-footer__links" aria-label="Footer">
+          <a href="#contact">Contact</a>
+          <a href="#directions">Get directions</a>
+          <a href="#all-offers">Offers</a>
+          <a href="https://www.racv.com.au" target="_blank" rel="noopener noreferrer">
+            Back to RACV main site
+            <img src="/leisure-website-redesign/assets/icons/launch.svg" width="16" height="16" alt="" aria-hidden="true">
+          </a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="/leisure-website-redesign/assets/js/main.js?v=20251226f"></script>
+</body>
+</html>

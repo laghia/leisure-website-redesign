@@ -1,0 +1,412 @@
+/**
+ * Section/Editorial — Dining layout variant (Resorts hub).
+ * Web 1161:21390 / Mobile 1161:21403
+ * Row 1: .editorial__intro + .editorial__media
+ * Row 2: .editorial__media + .editorial__card
+ */
+
+.editorial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.editorial__row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* Default media = inset card image (row 2) */
+.editorial__media {
+  position: relative;
+  margin: 0 var(--space-24);
+  aspect-ratio: 354 / 200;
+  overflow: hidden;
+}
+
+.editorial__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.editorial__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Row 1 media: full-bleed, shown above the intro on small screens */
+.editorial__intro ~ .editorial__media {
+  order: -1;
+  height: 557px;
+  margin-inline: 0;
+  aspect-ratio: auto;
+  /* Midnight under the photo so the foot never shows a grey/photo fringe */
+  background-color: var(--color-surface-page);
+}
+
+/* Pull the photo 1px short of the media foot — avoids a hairline seam in the body copy */
+.editorial__intro ~ .editorial__media img {
+  bottom: 1px;
+  height: calc(100% - 1px);
+}
+
+.editorial__intro ~ .editorial__media::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 341px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    var(--color-surface-page) 90%,
+    var(--color-surface-page) 100%
+  );
+}
+
+/* Intro overlaps the faded foot of the image (Figma 557px media, text at 440px) */
+.editorial__intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: -117px;
+  padding-inline: var(--space-24);
+}
+
+.editorial__intro > .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: var(--space-xs);
+}
+
+.editorial__title,
+.editorial__card-title {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--color-text-primary);
+}
+
+/* Match awards card title size (Web/H2), not Display/H1 */
+.editorial__title {
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+
+/* Works as a single <p> or a wrapper around several paragraphs */
+.editorial__body {
+  margin: 0;
+  max-width: var(--content-copy-max);
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-primary);
+}
+
+.editorial__body p {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.editorial__body p + p {
+  margin-top: 1.5em;
+}
+
+.editorial__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--space-24) + var(--space-xxxs)) var(--space-24) 0;
+}
+
+.editorial__card-title {
+  font-weight: var(--text-h3-weight);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+
+.editorial__card-body {
+  margin: 0;
+  max-width: var(--content-copy-max);
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  color: var(--color-text-primary);
+}
+
+.editorial__card .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+@media (min-width: 1024px) {
+  /* Figma 1161:24732 — 460 + 60 + 380 = 900 */
+  .editorial {
+    gap: var(--space-60);
+    min-height: 900px;
+  }
+
+  .editorial__row {
+    flex-direction: row;
+  }
+
+  .editorial__media {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 380px;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Row 1: 708 × 460 of 1440, flush right */
+  .editorial__intro ~ .editorial__media {
+    order: 0;
+    flex: 0 0 49.17%;
+    height: 460px;
+    margin-inline-start: auto;
+  }
+
+  .editorial__intro ~ .editorial__media::after {
+    display: none;
+  }
+
+  .editorial__intro {
+    flex: 0 1 calc(503px + var(--space-m) * 4);
+    gap: var(--space-s);
+    min-width: 0;
+    margin-top: 0;
+    padding: calc(var(--space-m) * 3) var(--space-m) 0 calc(var(--space-m) * 3);
+  }
+
+  /* Row 2: image flush left, card inset 96px from the right */
+  .editorial__media + .editorial__card {
+    flex: 0 0 min(503px, 40%);
+  }
+
+  /*
+   * Awards row — Figma 1161:24732 / 1161:22215
+   * Image is 380px, flush to the bottom-left of the section; card top-aligned beside it.
+   */
+  .editorial__row:has(.editorial__card) {
+    align-items: flex-start;
+    align-self: stretch;
+    width: 100%;
+    max-width: 1344px;
+    min-height: 380px;
+    margin-inline: 0;
+    column-gap: 17.86%; /* 240px of the 1344px content box */
+    box-sizing: border-box;
+    padding-inline-end: calc(var(--space-m) * 3);
+  }
+
+  .editorial__row:has(.editorial__card) .editorial__media {
+    flex: 1 1 0;
+    align-self: flex-end;
+    height: 380px;
+    margin: 0;
+  }
+
+  .editorial__row:has(.editorial__card) .editorial__media img {
+    object-position: left bottom;
+  }
+
+  .editorial__card {
+    gap: var(--space-s);
+    padding: 0;
+  }
+
+  .editorial__card-title {
+    font-weight: var(--text-h2-weight);
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-line-height);
+    letter-spacing: var(--text-h2-letter-spacing);
+  }
+
+  .editorial__card-body {
+    font-size: var(--text-body-1-size);
+    line-height: var(--text-body-1-line-height);
+  }
+}
+
+/*
+ * Awards card — Figma Card 1161:22218
+ * Text (gap 24) → Images row 329×89 (80 + 40 + 89 + 40 + 80).
+ */
+.editorial__card--awards {
+  gap: var(--space-48);
+}
+
+/* Review card — Cobram Type=Review (quote + link, no badges) */
+.editorial__card--review {
+  gap: var(--space-24);
+}
+
+.editorial__quote {
+  margin: 0;
+}
+
+.editorial__quote p {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/* Certification card — Cobram Type=Certification (logo instead of awards)
+ * Figma 1161:24875 — text → logo gap 48; row items-center; logo strip 1448×292 */
+.editorial__card--certification {
+  gap: var(--space-48);
+  justify-content: flex-start;
+}
+
+.editorial__cert-logo {
+  display: block;
+  width: 100%;
+  max-width: 397px;
+  height: auto;
+  aspect-ratio: 1448 / 292;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (min-width: 1024px) {
+  .editorial--certification .editorial__row:has(.editorial__card) {
+    align-items: center;
+  }
+
+  .editorial--certification .editorial__card--certification {
+    max-width: 503px;
+  }
+}
+
+.editorial__card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.editorial__card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.editorial__card--awards .editorial__card-body {
+  max-width: none;
+}
+
+.editorial__awards {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: var(--space-40);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 329px;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Noosa accolades — Figma 1161:24880
+ * Four badges at 107×80, gap 24 (fits ~503px card; Torquay keeps 3-badge 329px row).
+ */
+.editorial__awards--quad {
+  gap: var(--space-24);
+  max-width: 503px;
+}
+
+.editorial__award--quad {
+  width: 107px;
+  height: 80px;
+}
+
+.editorial__award--quad img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.editorial__award {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.editorial__award img {
+  display: block;
+  max-width: none;
+}
+
+/* image 51 — full badge in 80×89 */
+.editorial__award--choice {
+  width: 80px;
+  height: 89px;
+}
+
+.editorial__award--choice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* image 49 — 89×89 with Figma crop */
+.editorial__award--best {
+  width: 89px;
+  height: 89px;
+}
+
+.editorial__award--best img {
+  position: absolute;
+  top: -13.99%;
+  left: -35.39%;
+  width: 172.84%;
+  height: 129.63%;
+}
+
+/* image 50 — 80×89 with Figma crop */
+.editorial__award--best-alt {
+  width: 80px;
+  height: 89px;
+}
+
+.editorial__award--best-alt img {
+  position: absolute;
+  top: 0;
+  left: -24.38%;
+  width: 148.41%;
+  height: 100%;
+}

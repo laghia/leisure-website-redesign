@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RACV Resorts | Travel &amp; Experiences</title>
+  <link rel="preload" href="/leisure-website-redesign/assets/fonts/SuisseIntl-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/leisure-website-redesign/assets/fonts/Poppins-Light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/tokens.css?v=20251224o">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/base.css?v=20251224m">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/layout.css?v=20251224p">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/button.css?v=20251224m">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/text-link.css?v=20251224m">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/nav.css?v=20251226f">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/hero.css?v=20251226c">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/stay.css?v=20251224w">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/cta-footer.css?v=20251224m">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/holiday-types.css?v=20251226a">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/golf.css?v=20251224v">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/latest-offers.css?v=20251224n">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/editorial.css?v=20251226k">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/featured-offers.css?v=20251224m">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/tag.css?v=20251224m">
+  <link rel="stylesheet" href="/leisure-website-redesign/assets/css/components/venue.css?v=20251224m">
+<script>window.__SITE_ACCESS__={"hash":"e79fb380c2f52b47d63498c931840e8245f7a5dea0dfc90562ab3fd13bfe630a","storageKey":"racv-leisure-pages-access"};</script>
+<link rel="stylesheet" href="/leisure-website-redesign/assets/css/site-access.css">
+<script src="/leisure-website-redesign/assets/js/site-access.js" defer></script>
+</head>
+<body class="page page--surface-dark page--resorts">
+  <!-- Section/Nav — Resorts hub (Figma 1161:21395 / 1161:21408) -->
+  <header class="nav nav--theme-dark" data-nav>
+    <div class="nav__inner">
+      <div class="nav__row nav__row--primary">
+        <a class="nav__logo" href="/leisure-website-redesign/travel-experiences.html">
+          <img src="/leisure-website-redesign/assets/icons/logo-travel-experiences.svg" width="120" height="26" alt="RACV Travel &amp; Experiences">
+        </a>
+        <div class="nav__actions">
+          <a class="button button--teal button--compact nav__book" href="#book">Book</a>
+          <a class="nav__login" href="#login">
+            <img class="nav__login-icon" src="/leisure-website-redesign/assets/icons/profile.svg" width="20" height="20" alt="" aria-hidden="true">
+            <span>Log in</span>
+          </a>
+          <button class="nav__menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer">
+            <span class="nav__menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
+        </div>
+      </div>
+      <div class="nav__row nav__row--links">
+        <nav class="nav__links" aria-label="Travel and experiences">
+          <a class="nav__link nav__link--active" href="/leisure-website-redesign/travel-experiences/resorts.html" aria-current="page">RACV Resorts</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#holidays">Holidays</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#things-to-do">Things to do</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#getting-around">Getting around</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#racv-club">RACV Club</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#holiday-planning">Holiday planning</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#conferences">Conferences &amp; Events</a>
+          <a class="nav__link" href="/leisure-website-redesign/travel-experiences.html#insurance">Travel insurance</a>
+        </nav>
+        <a class="nav__utility" href="https://www.racv.com.au" target="_blank" rel="noopener noreferrer">
+          racv.com.au
+          <img class="nav__utility-icon" src="/leisure-website-redesign/assets/icons/launch.svg" width="16" height="16" alt="" aria-hidden="true">
+        </a>
+      </div>
+    </div>
+    <div class="nav__drawer" id="nav-drawer" data-nav-drawer hidden>
+      <div class="nav__drawer-top">
+        <div class="nav__drawer-header">
+          <a class="nav__drawer-logo" href="/leisure-website-redesign/travel-experiences.html">
+            <img src="/leisure-website-redesign/assets/icons/logo-travel-experiences.svg" width="120" height="26" alt="RACV Travel &amp; Experiences">
+          </a>
+          <button class="nav__drawer-close" type="button" data-nav-close aria-label="Close menu">
+            <svg class="nav__drawer-close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="currentColor"/leisure-website-redesign/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="nav__drawer-body">
+        <nav class="nav__drawer-list" aria-label="Travel and experiences">
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences/resorts.html" aria-current="page">RACV Resorts</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#holidays">Holidays</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#things-to-do">Things to do</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#getting-around">Getting around</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#racv-club">RACV Club</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#holiday-planning">Holiday planning</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#conferences">Conferences &amp; Events</a>
+          <a class="nav__drawer-link" href="/leisure-website-redesign/travel-experiences.html#insurance">Travel insurance</a>
+        </nav>
+        <div class="nav__drawer-footer">
+          <a class="nav__drawer-utility" href="https://www.racv.com.au" target="_blank" rel="noopener noreferrer">
+            racv.com.au
+            <img class="nav__drawer-utility-icon" src="/leisure-website-redesign/assets/icons/launch.svg" width="16" height="16" alt="" aria-hidden="true">
+          </a>
+          <hr class="nav__drawer-rule" aria-hidden="true">
+          <a class="nav__drawer-login" href="#login">
+            <img class="nav__drawer-login-icon" src="/leisure-website-redesign/assets/icons/profile.svg" width="20" height="20" alt="" aria-hidden="true">
+            <span>Log in</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section/Hero — Resorts (Web 1161:21385 / Mobile 1161:21398) -->
+    <section class="hero hero--resorts" aria-label="RACV Resorts">
+      <div class="hero__media" aria-hidden="true">
+        <img src="/leisure-website-redesign/assets/images/hero/resorts.jpg" width="3198" height="2017" alt="" decoding="async" fetchpriority="high">
+        <div class="hero__gradient hero__gradient--top"></div>
+        <div class="hero__gradient hero__gradient--bottom"></div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__text">
+          <h1 class="hero__title">RACV Resorts</h1>
+          <p class="hero__body">Wake up to ocean views, explore the Surf Coast and unwind with exceptional dining, championship golf and a little time for yourself.</p>
+        </div>
+        <!-- Same booking strip as CTA + Footer (cta-footer.css) — functional cues only -->
+        <div class="hero__booking">
+          <form class="cta-footer__form hero__booking-form" action="#search" method="get" aria-label="Search resorts">
+            <hr class="cta-footer__divider cta-footer__divider--top" aria-hidden="true">
+            <div class="cta-footer__fields">
+              <button class="cta-footer__field" type="button">
+                <span class="cta-footer__field-text">
+                  <span class="cta-footer__field-label">Location</span>
+                  <span class="cta-footer__field-value cta-footer__field-value--placeholder">Select a location</span>
+                </span>
+                <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+              </button>
+              <span class="cta-footer__field-divider" aria-hidden="true"></span>
+              <button class="cta-footer__field" type="button">
+                <span class="cta-footer__field-text">
+                  <span class="cta-footer__field-label">Dates</span>
+                  <span class="cta-footer__field-value">Any dates</span>
+                </span>
+                <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+              </button>
+              <span class="cta-footer__field-divider" aria-hidden="true"></span>
+              <button class="cta-footer__field" type="button">
+                <span class="cta-footer__field-text">
+                  <span class="cta-footer__field-label">Guests</span>
+                  <span class="cta-footer__field-value">2 guests</span>
+                </span>
+                <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+              </button>
+              <span class="cta-footer__field-divider" aria-hidden="true"></span>
+              <button class="cta-footer__field" type="button">
+                <span class="cta-footer__field-text">
+                  <span class="cta-footer__field-label">Member type</span>
+                  <span class="cta-footer__field-value cta-footer__field-value--placeholder">Please select</span>
+                </span>
+                <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <button class="button button--teal cta-footer__search" type="submit">Search</button>
+            <hr class="cta-footer__divider cta-footer__divider--bottom" aria-hidden="true">
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/Stay — Figma 1161:22619 (swap Cape Schanck / Cobram / Torquay + fallbacks) -->
+    <section class="stay" data-stay data-stay-active="cape-schanck" aria-label="Explore our resorts">
+      <div class="stay__media" aria-hidden="true">
+        <img class="is-visible" data-stay-image src="/leisure-website-redesign/assets/images/stay/cape-schanck.jpg" width="1600" height="1000" alt="" decoding="async" fetchpriority="high">
+        <!-- Top fade — Figma I1161:21399;1161:22707 (scale-y flipped) -->
+        <div class="stay__fade"></div>
+      </div>
+      <!-- Scrim — Figma I1161:21399;1161:22708 (rotate-180) -->
+      <div class="stay__scrim" aria-hidden="true"></div>
+      <div class="stay__inner">
+        <div class="stay__top">
+          <h2 class="stay__heading">Nine resorts, endless ways to getaway.</h2>
+          <div class="stay__picker-wrap">
+            <p class="stay__eyebrow">Explore our resorts</p>
+            <button class="stay__picker" type="button" data-stay-picker aria-haspopup="dialog" aria-controls="stay-menu">
+              <span class="stay__picker-row">
+                <span class="stay__picker-value">
+                  <img class="stay__picker-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="16" height="16" alt="" aria-hidden="true">
+                  <span data-stay-picker-label>Cape Schanck, VIC</span>
+                </span>
+                <img class="stay__picker-chevron" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="24" height="24" alt="" aria-hidden="true">
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stay__body-row">
+          <nav class="stay__list" aria-label="Resorts by state">
+            <div class="stay__group">
+              <p class="stay__group-label">VIC</p>
+              <ul class="stay__items">
+                <li class="stay__item"><button class="stay__item-btn is-active" type="button" data-stay-id="cape-schanck" aria-pressed="true"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Cape Schanck</span></button></li>
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="cobram" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Cobram</span></button></li>
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="goldfields" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Goldfields</span></button></li>
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="healesville" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Healesville</span></button></li>
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="inverloch" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Inverloch</span></button></li>
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="torquay" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Torquay</span></button></li>
+              </ul>
+            </div>
+            <div class="stay__group">
+              <p class="stay__group-label">QLD</p>
+              <ul class="stay__items">
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="noosa" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Noosa</span></button></li>
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="royalpines" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Royal Pines</span></button></li>
+              </ul>
+            </div>
+            <div class="stay__group">
+              <p class="stay__group-label">TAS</p>
+              <ul class="stay__items">
+                <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="hobart" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Hobart</span></button></li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="stay__detail">
+            <div class="stay__detail-copy">
+              <h3 class="stay__title" data-stay-title>Cape Schanck, Mornington Peninsula</h3>
+              <p class="stay__body" data-stay-body>Take in coastal views at our award-winning, 5-star resort. Enjoy our golf course, luxurious day spa, restaurants, local produce and wine.</p>
+            </div>
+            <a class="stay__explore" data-stay-explore href="/leisure-website-redesign/travel-experiences/resorts/cape-schanck.html" aria-label="Explore Cape Schanck">
+              Explore
+              <img class="stay__explore-icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stay__menu" id="stay-menu" data-stay-menu hidden role="dialog" aria-modal="true" aria-label="Choose a resort">
+        <div class="stay__menu-header">
+          <p class="stay__menu-title">Explore our resorts</p>
+          <button class="stay__menu-close" type="button" data-stay-menu-close aria-label="Close resort list">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="currentColor"/leisure-website-redesign/>
+            </svg>
+          </button>
+        </div>
+        <nav class="stay__list" aria-label="Resorts by state">
+          <div class="stay__group">
+            <p class="stay__group-label">VIC</p>
+            <ul class="stay__items">
+              <li class="stay__item"><button class="stay__item-btn is-active" type="button" data-stay-id="cape-schanck" aria-pressed="true"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Cape Schanck</span></button></li>
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="cobram" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Cobram</span></button></li>
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="goldfields" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Goldfields</span></button></li>
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="healesville" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Healesville</span></button></li>
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="inverloch" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Inverloch</span></button></li>
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="torquay" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Torquay</span></button></li>
+            </ul>
+          </div>
+          <div class="stay__group">
+            <p class="stay__group-label">QLD</p>
+            <ul class="stay__items">
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="noosa" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Noosa</span></button></li>
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="royalpines" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Royal Pines</span></button></li>
+            </ul>
+          </div>
+          <div class="stay__group">
+            <p class="stay__group-label">TAS</p>
+            <ul class="stay__items">
+              <li class="stay__item"><button class="stay__item-btn" type="button" data-stay-id="hobart" aria-pressed="false"><img class="stay__item-icon" src="/leisure-website-redesign/assets/icons/hotel-building.svg" width="24" height="24" alt="" aria-hidden="true"><span>Hobart</span></button></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Section/Holiday types — Figma 1161:21387 / Mobile 1161:21400 -->
+    <section class="holiday-types" aria-labelledby="holiday-types-heading">
+      <div class="holiday-types__media">
+        <img src="/leisure-website-redesign/assets/images/holiday-types/escape.jpg" width="1490" height="900" alt="" loading="lazy" decoding="async">
+        <div class="holiday-types__scrim" aria-hidden="true"></div>
+        <div class="holiday-types__intro">
+          <h2 id="holiday-types-heading" class="holiday-types__title">A different kind of escape</h2>
+          <p class="holiday-types__body">From the Great Ocean Road to the Sunshine Coast, discover some of Australia’s most inviting destinations.</p>
+        </div>
+      </div>
+      <div class="holiday-types__panel">
+        <h3 class="holiday-types__heading">Find your kind of holiday</h3>
+        <ul class="holiday-types__grid">
+          <li>
+            <a class="holiday-types__tile" href="#pet-friendly">
+              <img class="holiday-types__icon" src="/leisure-website-redesign/assets/icons/dog.svg" width="40" height="40" alt="" aria-hidden="true">
+              <span class="holiday-types__label">Pet friendly escapes</span>
+            </a>
+          </li>
+          <li>
+            <a class="holiday-types__tile" href="#family">
+              <img class="holiday-types__icon" src="/leisure-website-redesign/assets/icons/caravan-tent.svg" width="40" height="40" alt="" aria-hidden="true">
+              <span class="holiday-types__label">Family adventures</span>
+            </a>
+          </li>
+          <li>
+            <a class="holiday-types__tile" href="#spa">
+              <img class="holiday-types__icon" src="/leisure-website-redesign/assets/icons/massage.svg" width="40" height="40" alt="" aria-hidden="true">
+              <span class="holiday-types__label">Spa retreats</span>
+            </a>
+          </li>
+          <li>
+            <a class="holiday-types__tile" href="#golf">
+              <img class="holiday-types__icon" src="/leisure-website-redesign/assets/icons/golf-flag.svg" width="40" height="40" alt="" aria-hidden="true">
+              <span class="holiday-types__label">Golf getaway</span>
+            </a>
+          </li>
+          <li>
+            <a class="holiday-types__tile" href="#food-wine">
+              <img class="holiday-types__icon" src="/leisure-website-redesign/assets/icons/room-service-meal.svg" width="40" height="40" alt="" aria-hidden="true">
+              <span class="holiday-types__label">Food and wine escapes</span>
+            </a>
+          </li>
+          <li>
+            <a class="holiday-types__tile" href="#outdoor">
+              <img class="holiday-types__icon" src="/leisure-website-redesign/assets/icons/palm-tree.svg" width="40" height="40" alt="" aria-hidden="true">
+              <span class="holiday-types__label">Outdoor adventures</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section/Golf — Figma 1161:21388 / 1161:21401 -->
+    <section class="golf" aria-labelledby="golf-heading">
+      <div class="golf__media" aria-hidden="true">
+        <img class="golf__still" src="/leisure-website-redesign/assets/images/golf/course.jpg" width="1600" height="900" alt="" decoding="async">
+        <video class="golf__video" muted loop playsinline preload="metadata" poster="/leisure-website-redesign/assets/images/golf/course.jpg" data-autoplay-video>
+          <source src="/leisure-website-redesign/assets/videos/golf-clip.mp4" type="video/mp4">
+        </video>
+      </div>
+      <!-- Top fade — solid intro band into film (mobile 1161:21401) -->
+      <div class="golf__fade" aria-hidden="true"></div>
+      <!-- Scrim — Figma 1161:23796 -->
+      <div class="golf__scrim" aria-hidden="true"></div>
+      <div class="golf__intro">
+        <h2 id="golf-heading" class="golf__title">Golf with RACV</h2>
+        <p class="golf__lede">Tee off across Australia – from the Great Ocean Road to the Gold Coast</p>
+      </div>
+      <div class="golf__content">
+        <h3 class="golf__heading">Pick your course</h3>
+        <div class="golf__body">
+          <p>RACV boasts 5 highly regarded golf courses in beautiful surroundings.</p>
+          <p>Our architecturally designed courses are nestled within wine regions and home to golf championships, making them some of the best in Australia.</p>
+        </div>
+        <a class="text-link text-link--lg" href="#golf-courses">
+          Pick your course and book
+          <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+        </a>
+      </div>
+    </section>
+
+    <!-- Section/One Spa — Latest offers Type=Split (Figma 1161:21389) -->
+    <section class="latest-offers latest-offers--split" aria-labelledby="one-spa-heading" data-carousel>
+      <div class="latest-offers__feature">
+        <img class="latest-offers__feature-image" src="/leisure-website-redesign/assets/images/one-spa/feature.jpg" width="776" height="900" alt="" loading="lazy">
+        <div class="latest-offers__feature-copy">
+          <img src="/leisure-website-redesign/assets/icons/one-spa-logo-full.svg" width="216" height="48" alt="One Spa">
+          <p class="latest-offers__body">Slow down and surrender to a little indulgence, with soothing treatments and moments of pure relaxation.</p>
+        </div>
+      </div>
+      <div class="latest-offers__carousel">
+        <div class="latest-offers__carousel-header">
+          <h2 id="one-spa-heading" class="latest-offers__subtitle">Experience One Spa at these locations</h2>
+          <div class="latest-offers__arrows" data-carousel-arrows>
+            <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous spa locations">
+              <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+            <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next spa locations">
+              <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+        <ul class="latest-offers__track" data-carousel-track>
+          <li class="latest-offers__card">
+            <div class="latest-offers__media">
+              <img src="/leisure-website-redesign/assets/images/one-spa/torquay.jpg" width="294" height="294" alt="" loading="lazy">
+            </div>
+            <h3 class="latest-offers__card-title">Torquay</h3>
+            <p class="latest-offers__card-body">Escape to the coast with a restorative stay that includes a treatment at One Spa.</p>
+            <a class="text-link" href="#spa-torquay">Browse treatments and book <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+          </li>
+          <li class="latest-offers__card">
+            <div class="latest-offers__media">
+              <img src="/leisure-website-redesign/assets/images/one-spa/cape-schanck.jpg" width="294" height="294" alt="" loading="lazy">
+            </div>
+            <h3 class="latest-offers__card-title">Cape Schanck</h3>
+            <p class="latest-offers__card-body">Discover a deeper sense of wellbeing, at your own pace at One Spa Cape Schanck</p>
+            <a class="text-link" href="#spa-cape-schanck">Browse treatments and book <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+          </li>
+          <li class="latest-offers__card">
+            <div class="latest-offers__media">
+              <img src="/leisure-website-redesign/assets/images/one-spa/q-train.jpg" width="294" height="294" alt="" loading="lazy">
+              <span class="tag">$15 off</span>
+            </div>
+            <h3 class="latest-offers__card-title">Q Train</h3>
+            <p class="latest-offers__card-body">Enjoy a unique experience as you journey through the Bellarine Peninsula.</p>
+            <a class="text-link" href="#spa-q-train">Book now <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+          </li>
+        </ul>
+        <div class="latest-offers__dots" role="tablist" aria-label="Spa locations" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Section/Editorial — Dining (Figma 1161:21390) -->
+    <section class="editorial" aria-labelledby="editorial-heading">
+      <div class="editorial__row">
+        <div class="editorial__intro">
+          <h2 id="editorial-heading" class="editorial__title">A table for every occasion</h2>
+          <div class="editorial__body">
+            <p>Fine dining at Cape Schanck, Japanese at Arakawa on the Gold Coast, high tea at Number One in Torquay or dinner at Banyalla overlooking Mt Riddell.</p>
+            <p>Most menus are built around produce from the surrounding region.</p>
+          </div>
+        </div>
+        <div class="editorial__media">
+          <img src="/leisure-website-redesign/assets/images/editorial/dining-1.jpg" width="708" height="460" alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="editorial__row">
+        <div class="editorial__media">
+          <img src="/leisure-website-redesign/assets/images/editorial/dining-2.jpg" width="635" height="380" alt="" loading="lazy">
+        </div>
+        <div class="editorial__card">
+          <h3 class="editorial__card-title">Restaurants and bars at RACV Resorts</h3>
+          <p class="editorial__card-body">Every RACV Resort has its own restaurants and bars, from casual all-day dining to fine dining.</p>
+          <a class="text-link text-link--lg" href="#dining">
+            Discover and book dining options
+            <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/Events — Latest offers default, 2 tiles (Figma 1161:21391) -->
+    <section class="latest-offers" aria-labelledby="events-heading" data-carousel>
+      <div class="latest-offers__layout">
+        <div class="latest-offers__intro">
+          <div class="latest-offers__text">
+            <div class="latest-offers__copy">
+              <h2 id="events-heading" class="latest-offers__title">Bring everyone together</h2>
+              <p class="latest-offers__body">Venues by the sea, in the hinterland and in the heart of the city, with teams who make the day run smoothly.</p>
+            </div>
+          </div>
+          <div class="latest-offers__arrows" data-carousel-arrows>
+            <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous events">
+              <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+            <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next events">
+              <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+        <div class="latest-offers__carousel">
+          <ul class="latest-offers__track" data-carousel-track>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/events/weddings.jpg" width="373" height="294" alt="" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">Weddings</h3>
+              <p class="latest-offers__card-body">There’s an RACV venue to suit every couple – whether you’re planning a black-tie ceremony with sweeping ocean views or seeking country wedding venues in Victoria for an intimate gathering amongst native bushland.</p>
+              <a class="text-link" href="#weddings">Learn more about our wedding options <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="latest-offers__card">
+              <div class="latest-offers__media">
+                <img src="/leisure-website-redesign/assets/images/events/conferences.jpg" width="373" height="294" alt="" loading="lazy">
+              </div>
+              <h3 class="latest-offers__card-title">Conferences and events</h3>
+              <p class="latest-offers__card-body">Whether you’re looking for ocean views, inner city energy, or privacy and tranquillity, RACV Conferences and Events can provide the perfect destination with nine properties across Victoria, Queensland and Tasmania.</p>
+              <a class="text-link" href="#conferences">Explore options for your event <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+          </ul>
+          <div class="latest-offers__dots" role="tablist" aria-label="Events" data-carousel-dots></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/Featured offers — Default (Figma 1161:21392) -->
+    <section class="featured-offers" aria-labelledby="resorts-offers-heading" data-carousel>
+      <div class="featured-offers__inner">
+        <div class="featured-offers__cluster">
+          <div class="featured-offers__header">
+            <h2 id="resorts-offers-heading" class="featured-offers__title">Featured offers</h2>
+            <div class="featured-offers__controls latest-offers__arrows" data-carousel-arrows>
+              <button class="latest-offers__arrow" type="button" data-carousel-prev aria-label="Previous offers">
+                <img src="/leisure-website-redesign/assets/icons/arrow-left.svg" width="24" height="24" alt="" aria-hidden="true">
+              </button>
+              <button class="latest-offers__arrow latest-offers__arrow--next" type="button" data-carousel-next aria-label="Next offers">
+                <img src="/leisure-website-redesign/assets/icons/arrow-right-carousel.svg" width="24" height="24" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <a class="text-link text-link--lg featured-offers__see-all" href="#all-offers">
+              See all offers
+              <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+            </a>
+          </div>
+          <ul class="featured-offers__list" data-carousel-track>
+            <li class="featured-offers__card">
+              <img class="featured-offers__image" src="/leisure-website-redesign/assets/images/featured-offers/one-spa-escape.jpg" width="392" height="294" alt="" loading="lazy">
+              <h3 class="featured-offers__card-title">One Spa Escape</h3>
+              <p class="featured-offers__card-body">Take time to unwind with a $200 One Spa credit and ease into each morning with a delicious buffet breakfast for two.</p>
+              <a class="text-link" href="#offer-spa">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="featured-offers__card">
+              <img class="featured-offers__image" src="/leisure-website-redesign/assets/images/featured-offers/torquay-gourmet.jpg" width="392" height="294" alt="" loading="lazy">
+              <h3 class="featured-offers__card-title">Torquay gourmet getaway</h3>
+              <p class="featured-offers__card-body">Indulge in a coastal escape with a $150 dining credit and start each morning with a delicious breakfast.</p>
+              <a class="text-link" href="#offer-gourmet">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+            <li class="featured-offers__card">
+              <img class="featured-offers__image" src="/leisure-website-redesign/assets/images/featured-offers/gold-coast-stay-play.jpg" width="392" height="294" alt="" loading="lazy">
+              <h3 class="featured-offers__card-title">Gold Coast Stay and Play</h3>
+              <p class="featured-offers__card-body">Enjoy time on the fairways with a round of golf per adult, per stay, and fuel your mornings with a daily buffet breakfast.</p>
+              <a class="text-link" href="#offer-golf">View offer <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+            </li>
+          </ul>
+        </div>
+        <div class="featured-offers__dots" role="tablist" aria-label="Offers" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Section/RACV Club — Venue stacked (Figma 1161:21393) -->
+    <section class="venue" aria-labelledby="racv-club-heading">
+      <div class="venue__media">
+        <div class="venue__feature">
+          <img class="venue__still" src="/leisure-website-redesign/assets/images/racv-club/feature.jpg" width="920" height="572" alt="" decoding="async">
+          <video class="venue__video" muted loop playsinline preload="metadata" poster="/leisure-website-redesign/assets/images/racv-club/feature.jpg" data-autoplay-video>
+            <source src="/leisure-website-redesign/assets/videos/city-club-video.mp4" type="video/mp4">
+          </video>
+          <div class="venue__fade" aria-hidden="true"></div>
+        </div>
+        <div class="venue__promo">
+          <img src="/leisure-website-redesign/assets/images/racv-club/promo-alt.jpg" width="520" height="572" alt="" loading="lazy">
+          <div class="venue__fade" aria-hidden="true"></div>
+          <div class="venue__promo-copy">
+            <p class="venue__promo-title">Limited time: Save 10%~ on your first year of membership.</p>
+            <a class="text-link text-link--lg" href="#club-offer">
+              Learn more
+              <img class="text-link__icon" src="/leisure-website-redesign/assets/icons/icon-arrow.svg" width="24" height="24" alt="" aria-hidden="true">
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="venue__content">
+        <div class="venue__intro">
+          <h2 id="racv-club-heading" class="venue__title">RACV Club</h2>
+          <p class="venue__body">A premium members’ club with more than 120 years of history, at the heart of Melbourne’s CBD and out in the Yarra Valley. Swim, train, work, dine and stay at City Club and Healesville Country Club &amp; Resort.</p>
+        </div>
+        <div class="venue__actions">
+          <a class="button button--teal" href="#racv-club">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section/CTA + Footer Type=Book (Figma 1161:21394) -->
+    <section class="cta-footer cta-footer--book" aria-labelledby="book-cta-heading">
+      <div class="cta-footer__cta">
+        <h2 id="book-cta-heading" class="cta-footer__display">Ready when you are.</h2>
+        <form class="cta-footer__form cta-footer__form--book" action="#search" method="get" aria-label="Search resorts">
+          <hr class="cta-footer__divider cta-footer__divider--top" aria-hidden="true">
+          <div class="cta-footer__fields">
+            <button class="cta-footer__field" type="button">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Location</span>
+                <span class="cta-footer__field-value cta-footer__field-value--placeholder">Select a location</span>
+              </span>
+              <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+            </button>
+            <span class="cta-footer__field-divider" aria-hidden="true"></span>
+            <button class="cta-footer__field" type="button">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Dates</span>
+                <span class="cta-footer__field-value cta-footer__field-value--placeholder">Select dates</span>
+              </span>
+              <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+            </button>
+            <span class="cta-footer__field-divider" aria-hidden="true"></span>
+            <button class="cta-footer__field" type="button">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Guests</span>
+                <span class="cta-footer__field-value">2 adults, 1 room</span>
+              </span>
+              <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+            </button>
+            <span class="cta-footer__field-divider" aria-hidden="true"></span>
+            <button class="cta-footer__field" type="button">
+              <span class="cta-footer__field-text">
+                <span class="cta-footer__field-label">Rate</span>
+                <span class="cta-footer__field-value">RACV Member</span>
+              </span>
+              <img class="cta-footer__field-icon" src="/leisure-website-redesign/assets/icons/chevron-down.svg" width="18" height="18" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <button class="button button--teal cta-footer__search" type="submit">Search</button>
+          <hr class="cta-footer__divider cta-footer__divider--bottom" aria-hidden="true">
+          <p class="cta-footer__note">Members get more: save up to 40% with Long Stay Saver and up to 33% with Early Bird Saver as an RACV Member.<br>Terms and conditions apply. [Offers TBC before use]</p>
+        </form>
+      </div>
+      <footer class="cta-footer__footer">
+        <div class="cta-footer__brand">
+          <img src="/leisure-website-redesign/assets/icons/logo-resorts-mono.svg" width="158" height="42" alt="RACV Resorts">
+        </div>
+        <nav class="cta-footer__links" aria-label="Footer">
+          <a href="#contact">Contact</a>
+          <a href="#directions">Get directions</a>
+          <a href="#all-offers">Offers</a>
+          <a href="https://www.racv.com.au" target="_blank" rel="noopener noreferrer">
+            Back to RACV main site
+            <img src="/leisure-website-redesign/assets/icons/launch.svg" width="16" height="16" alt="" aria-hidden="true">
+          </a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="/leisure-website-redesign/assets/js/main.js?v=20251226f"></script>
+</body>
+</html>

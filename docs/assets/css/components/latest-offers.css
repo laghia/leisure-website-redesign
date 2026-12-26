@@ -1,0 +1,623 @@
+/**
+ * Latest offers — intro + scroll-snap offer cards (Figma Section/Latest offers).
+ * Modifier .latest-offers--split: feature panel + featured articles carousel.
+ */
+
+.latest-offers {
+  width: 100%;
+  padding-block: var(--space-m);
+  /* Left gutter only — cards bleed off the right edge (Figma mobile pl-24) */
+  padding-inline: var(--page-gutter-sm) 0;
+  background-color: var(--color-surface-page);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+.latest-offers__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.latest-offers__intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  box-sizing: border-box;
+  width: min(100%, var(--content-copy-max));
+  max-width: var(--content-copy-max);
+  margin-inline-end: auto;
+  padding-inline-end: var(--page-gutter-sm);
+}
+
+/* Copy + CTA; arrows stack under this block below desktop */
+.latest-offers__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+}
+
+.latest-offers__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+/* Family comes from h1/h2 in base.css (Suisse) — don't redeclare or it can clobber */
+.latest-offers__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.latest-offers__body {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.latest-offers__controls {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.latest-offers__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: var(--border-width-2) solid var(--color-warm-sand);
+  border-radius: var(--radius-64);
+  background: transparent;
+  color: var(--color-warm-sand);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Override base `img { max-width:100%; height:auto }` so icons stay 24×24 */
+.latest-offers__arrow img,
+.latest-offers__arrow svg {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Light pages — dark chrome for carousel arrows */
+.page--surface-light .latest-offers__arrow {
+  border-color: var(--color-deep-navy);
+}
+
+.page--surface-light .latest-offers__arrow img {
+  filter: brightness(0) saturate(100%);
+  opacity: 0.85;
+}
+
+.latest-offers__carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.latest-offers__track {
+  display: flex;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  list-style: none;
+  margin: 0;
+  /* End inset matches page gutter when the last card is in view / no overflow */
+  padding: 0;
+  padding-inline-end: var(--page-gutter-sm);
+}
+
+.latest-offers__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  flex: 0 0 280px;
+  width: 280px;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.latest-offers__card > .text-link {
+  margin-top: auto;
+}
+
+.latest-offers__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.latest-offers__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.latest-offers__media .tag {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: 1;
+}
+
+.latest-offers__card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+}
+
+.latest-offers__card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.latest-offers__card-title {
+  /* Family from h3 in base.css (Suisse) */
+  font-weight: var(--text-h3-weight);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.latest-offers__card-body {
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  letter-spacing: var(--text-body-2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.latest-offers__dots {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-xxs);
+  width: fit-content;
+  max-width: calc(100% - var(--page-gutter-sm));
+}
+
+/* Author `display: flex` otherwise overrides the [hidden] UA rule */
+.latest-offers__dots[hidden],
+.latest-offers__arrows[hidden] {
+  display: none;
+}
+
+.latest-offers__dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-white) 20%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.latest-offers__dot.is-active,
+.latest-offers__dot--active,
+.latest-offers__dot[aria-current="true"] {
+  width: 40px;
+  background-color: var(--color-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latest-offers__dot {
+    transition: none;
+  }
+}
+
+/*
+ * Split (Stay a little longer / Travel news):
+ * Full-bleed feature image + carousel beside it.
+ * Carousel stacks under the image only when the feature fills the viewport.
+ */
+.latest-offers--split {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.latest-offers--split .latest-offers__layout {
+  display: contents;
+  max-width: none;
+  gap: 0;
+}
+
+.latest-offers__feature-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.latest-offers__feature-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  max-width: 424px;
+}
+
+.latest-offers__feature-copy .latest-offers__title,
+.latest-offers__feature-copy .latest-offers__body {
+  color: var(--color-text-on-media);
+}
+
+.latest-offers__feature-copy > img {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: 216px;
+}
+
+.latest-offers__feature-copy > .text-link {
+  color: var(--color-teal);
+}
+
+.latest-offers__subtitle,
+.latest-offers__aside-title {
+  /* Family from heading element in base.css (Suisse) */
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.latest-offers__carousel-header,
+.latest-offers__aside-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.latest-offers__carousel-header .latest-offers__intro {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: var(--content-copy-max);
+}
+
+.latest-offers__carousel-header .latest-offers__arrows {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+/*
+ * Default: arrows hidden below desktop (swipe + dots); under intro copy ≥1024.
+ * Split keeps arrows in the carousel header at all sizes when scrollable.
+ */
+.latest-offers__arrows,
+.latest-offers__controls {
+  display: none;
+  gap: var(--space-xs);
+}
+
+.latest-offers--split .latest-offers__arrows,
+.latest-offers--split .latest-offers__controls {
+  display: flex;
+}
+
+.latest-offers__feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 560px;
+  padding: 24px var(--page-gutter-sm) 40px;
+  overflow: hidden;
+  color: var(--color-text-on-media);
+}
+
+/*
+ * Figma Feature fades (node 1161:21550):
+ * 1. Black scrim — transparent until 30%, then to 85% black (text legibility)
+ * 2. Midnight bottom fade — to 40% midnight at ~85%
+ * 3. Midnight top fade — mirrored for the upper edge
+ */
+.latest-offers__feature::before,
+.latest-offers__feature::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.latest-offers__feature::before {
+  top: 0;
+  height: 45%;
+  background: linear-gradient(
+    to bottom,
+    var(--color-scrim-midnight) 0%,
+    transparent 84.581%
+  );
+}
+
+.latest-offers__feature::after {
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 30%,
+      var(--color-scrim-on-media) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--color-scrim-midnight) 84.581%
+    );
+}
+
+.latest-offers__feature-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.latest-offers__feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.latest-offers__feature-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 30%,
+      var(--color-scrim-on-media) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--color-scrim-midnight) 84.581%
+    );
+}
+
+.latest-offers__feature-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-s) + var(--space-xxs));
+  max-width: var(--content-copy-max);
+}
+
+.latest-offers__feature-title {
+  /* Family from heading element in base.css (Suisse) */
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.latest-offers__feature-body {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-on-media);
+}
+
+.latest-offers__feature-link {
+  color: var(--color-accent-on-media);
+}
+
+.latest-offers--split .latest-offers__carousel {
+  flex: 1 1 auto;
+  width: 100%;
+  gap: var(--space-m);
+  padding: var(--space-m) 0 var(--space-m) var(--page-gutter-sm);
+}
+
+.latest-offers--split .latest-offers__carousel-header {
+  padding-inline-end: var(--page-gutter-sm);
+}
+
+.latest-offers__aside-title {
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.latest-offers__aside-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-s);
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .latest-offers:not(.latest-offers--split) {
+    padding-inline: var(--page-gutter-lg) 0;
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__intro {
+    padding-inline-end: var(--page-gutter-lg);
+  }
+
+  .latest-offers__feature {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .latest-offers--split .latest-offers__carousel {
+    padding-inline-start: var(--page-gutter-lg);
+  }
+
+  .latest-offers--split .latest-offers__carousel-header {
+    padding-inline-end: var(--page-gutter-lg);
+  }
+
+  .latest-offers__card {
+    flex-basis: 294px;
+    width: 294px;
+  }
+
+  .latest-offers__dots {
+    max-width: calc(100% - var(--page-gutter-lg));
+  }
+}
+
+/*
+ * Side-by-side once the feature no longer needs the full viewport.
+ * Feature prefers 776px (Figma); carousel needs ~520px for header + cards.
+ * Below that, the image fills the screen and the carousel stacks under it.
+ */
+@media (min-width: 1024px) {
+  .latest-offers:not(.latest-offers--split) {
+    padding-block: 180px 0;
+    /* Figma: left 96; cards extend past the right edge (w 1211 from x 574) */
+    padding-inline: calc(var(--space-m) * 3) 0;
+    min-height: 900px;
+  }
+
+  .latest-offers__layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 100px; /* Figma: intro 378 @96 → cards @574 */
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Figma: copy → arrows */
+    flex: 0 0 378px;
+    width: 378px;
+    max-width: 378px;
+    padding-inline-end: 0;
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__arrows {
+    display: flex;
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__arrows[hidden] {
+    display: none;
+  }
+
+  .latest-offers__carousel {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__carousel {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__track {
+    padding-inline-end: calc(var(--space-m) * 3); /* 96 — align last card to page gutter */
+  }
+
+  .latest-offers__card {
+    flex-basis: 294px;
+    width: 294px;
+  }
+
+  .latest-offers__carousel-header {
+    align-items: flex-start;
+  }
+
+  .latest-offers--split {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 900px;
+    padding: 0;
+  }
+
+  .latest-offers__feature {
+    flex: 0 0 clamp(420px, 53.8889vw, 776px);
+    width: clamp(420px, 53.8889vw, 776px);
+    max-width: 776px;
+    min-height: 900px;
+    padding: calc(var(--space-m) * 3);
+  }
+
+  .latest-offers__feature-copy {
+    gap: calc(var(--space-s) + var(--space-xxs));
+    max-width: 424px;
+  }
+
+  .latest-offers--split .latest-offers__carousel {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+    gap: 40px;
+    /* Figma 1161:24872 — pl 80, cards clip at the right viewport edge */
+    padding: 120px 0 96px 80px;
+    overflow: hidden;
+  }
+
+  .latest-offers--split .latest-offers__track {
+    /* Bleed while scrolling; stop with page gutter when the last card is in view */
+    padding-inline-end: calc(var(--space-m) * 3);
+  }
+
+  .latest-offers--split .latest-offers__carousel-header {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 20px; /* with carousel gap 40 → 60px to cards (Figma) */
+    /* Arrows align to page gutter; cards below still bleed to the edge */
+    padding-inline-end: calc(var(--space-m) * 3);
+  }
+
+  .latest-offers--split .latest-offers__dots {
+    max-width: none;
+    padding-inline-end: calc(var(--space-m) * 3);
+  }
+}
+
+@media (min-width: 1440px) {
+  .latest-offers:not(.latest-offers--split) {
+    padding-inline: calc(var(--space-m) * 3) 0;
+  }
+}

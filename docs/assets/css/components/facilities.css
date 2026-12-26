@@ -1,0 +1,478 @@
+/**
+ * Section/Facilities — "doors" (Torquay).
+ * Mobile 1161:24814 — one open panel + horizontal tabs
+ * Web 1161:24736 — open door beside closed doors
+ * Interaction 1330:49350 — swap open door (wipe/expand); CTAs vary per facility
+ */
+
+.facilities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-on-media);
+  background-color: var(--color-surface-page);
+}
+
+.facilities__doors {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 800px;
+}
+
+/* ——— Door (closed by default) ——— */
+
+.facilities__door {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-s) var(--space-24);
+  overflow: hidden;
+  color: var(--color-text-on-media);
+  text-align: start;
+  background-color: var(--color-surface-page);
+  border: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: default;
+  touch-action: manipulation;
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.facilities__door--open {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.facilities__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.facilities__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.facilities__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  /* Per-door focus via --facilities-focus (landscape assets need a subject crop in rails) */
+  object-position: var(--facilities-focus, center center);
+}
+
+/* Mobile bottom fade — Figma 1161:24814 (~358px from bottom) */
+.facilities__fade,
+.facilities__fade-top {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.facilities__fade {
+  top: auto;
+  bottom: 0;
+  height: 44.75%;
+  background: linear-gradient(
+    to top,
+    var(--color-midnight) 0%,
+    transparent 100%
+  );
+}
+
+.facilities__fade-top {
+  display: none;
+}
+
+.facilities__content {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: none;
+}
+
+.facilities__door--open .facilities__content {
+  display: flex;
+}
+
+.facilities__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  width: 100%;
+}
+
+/* Family from h2 in base.css (Suisse); Mobile/H1 */
+.facilities__title {
+  margin: 0;
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.facilities__body {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  letter-spacing: var(--text-body-2-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.facilities__body + .facilities__body {
+  margin-top: var(--space-xxs);
+}
+
+.facilities__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.facilities__actions:not(:has(:not([hidden]))) {
+  display: none;
+}
+
+/* Author display rules beat the UA [hidden] stylesheet */
+.facilities__actions [hidden] {
+  display: none !important;
+}
+
+.facilities__actions .button {
+  width: 100%;
+}
+
+.facilities__actions .text-link {
+  min-height: 44px;
+}
+
+/* Closed-door label — desktop only */
+.facilities__door-title {
+  display: none;
+}
+
+/* ——— Tabs (mobile) ——— */
+
+.facilities__tabs {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+  width: 100%;
+  padding-inline: var(--space-24) 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.facilities__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.facilities__tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: var(--space-xxs) var(--space-s);
+  border: 1px solid color-mix(in srgb, var(--color-text-inverse) 30%, transparent);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--text-detail-family);
+  font-weight: var(--text-detail-weight);
+  font-size: var(--text-detail-size);
+  line-height: var(--text-detail-line-height);
+  letter-spacing: var(--text-detail-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.facilities__tab[aria-selected="true"] {
+  background-color: var(--color-teal);
+  border-color: color-mix(in srgb, var(--color-text-inverse) 30%, transparent);
+  color: var(--color-deep-navy);
+}
+
+.facilities__tab:focus-visible {
+  outline: var(--border-width-2) solid var(--color-teal);
+  outline-offset: var(--space-xxxs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facilities__door {
+    transition: none;
+  }
+}
+
+/* ——— Desktop: side-by-side doors (stable order, fr-only grid wipe) ——— */
+
+@media (min-width: 1024px) {
+  .facilities {
+    /* 744:232 ≈ 3.2:1 — all fr so column sizes interpolate without jumps */
+    --facilities-open: 3.2fr;
+    --facilities-rail: 1fr;
+    --facilities-wipe: 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    --facilities-fade: 0.4s ease;
+    --facilities-pad-y: calc(var(--space-m) * 3);
+    --facilities-pad-x: var(--space-s);
+    flex-direction: row;
+    gap: 0;
+    align-items: stretch;
+    min-height: 900px;
+  }
+
+  .facilities__doors {
+    display: grid;
+    flex: 1 1 auto;
+    /* --facilities-cols is set by facilities.js from door order */
+    grid-template-columns: var(
+      --facilities-cols,
+      var(--facilities-open) var(--facilities-rail) var(--facilities-rail) var(--facilities-rail)
+    );
+    min-height: 900px;
+    transition: grid-template-columns var(--facilities-wipe);
+  }
+
+  .facilities__tabs {
+    display: none;
+  }
+
+  /* Padding stays identical open/closed — only width + opacity animate */
+  .facilities__door {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    align-items: stretch;
+    justify-content: flex-end;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--facilities-pad-y) var(--facilities-pad-x);
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .facilities.is-facilities-switching .facilities__door {
+    pointer-events: none;
+  }
+
+  .facilities__door--open {
+    text-align: start;
+    cursor: default;
+  }
+
+  /* Vertical divider — Figma 1px text-inverse at 35% */
+  .facilities__door::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: 1px;
+    background-color: color-mix(in srgb, var(--color-text-inverse) 35%, transparent);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .facilities__door:first-child::before,
+  .facilities__door--open::before {
+    opacity: 0;
+  }
+
+  .facilities__fade {
+    top: 0;
+    bottom: 0;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      transparent 45.783%,
+      color-mix(in srgb, var(--color-midnight) 60%, transparent) 84.54%
+    );
+  }
+
+  .facilities__fade-top {
+    display: block;
+    top: 0;
+    height: 71.11%;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-midnight) 90%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  /*
+   * Content + closed label are both out of flow so width changes
+   * never reflow text mid-wipe (that was the visible “jump”).
+   */
+  .facilities__content {
+    position: absolute;
+    z-index: 2;
+    right: var(--facilities-pad-x);
+    bottom: var(--facilities-pad-y);
+    left: var(--facilities-pad-x);
+    display: flex;
+    gap: var(--space-24);
+    max-width: 440px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .facilities__door--open .facilities__content {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity var(--facilities-fade),
+      transform var(--facilities-fade),
+      visibility var(--facilities-fade);
+    transition-delay: 0.35s;
+  }
+
+  .facilities__text {
+    gap: var(--space-s);
+  }
+
+  .facilities__body {
+    font-family: var(--text-body-1-family);
+    font-weight: var(--text-body-1-weight);
+    font-size: var(--text-body-1-size);
+    line-height: var(--text-body-1-line-height);
+    letter-spacing: var(--text-body-1-letter-spacing);
+  }
+
+  .facilities__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-s) var(--space-24);
+    max-width: 353px;
+  }
+
+  .facilities__actions .button {
+    width: auto;
+  }
+
+  /* Closed labels: 16px inset, wrap, top-aligned in a 2-line slot */
+  .facilities__door-title {
+    position: absolute;
+    z-index: 2;
+    right: var(--facilities-pad-x);
+    bottom: var(--facilities-pad-y);
+    left: var(--facilities-pad-x);
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    min-height: calc(2 * var(--text-h2-size) * var(--text-h2-line-height));
+    margin: 0;
+    font-family: var(--text-h2-family);
+    font-weight: var(--text-h2-weight);
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-line-height);
+    letter-spacing: var(--text-h2-letter-spacing);
+    color: var(--color-text-on-media);
+    text-align: center;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--facilities-fade),
+      transform var(--facilities-fade);
+    transition-delay: 0.35s;
+  }
+
+  .facilities__door--open .facilities__door-title {
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition-delay: 0s;
+    transition-duration: 0.2s;
+  }
+
+  .facilities__door:focus-visible {
+    outline: var(--border-width-2) solid var(--color-teal);
+    outline-offset: calc(-1 * var(--space-xxxs));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .facilities__door:not(.facilities__door--open) .facilities__media img {
+      transition: transform 0.45s ease;
+    }
+
+    .facilities__door:not(.facilities__door--open):hover .facilities__media img {
+      transform: scale(1.03);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .facilities__doors,
+    .facilities__content,
+    .facilities__door-title,
+    .facilities__door:not(.facilities__door--open) .facilities__media img {
+      transition: none;
+    }
+
+    .facilities__door--open .facilities__content {
+      transition-delay: 0s;
+    }
+
+    .facilities__door:not(.facilities__door--open):hover .facilities__media img {
+      transform: none;
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .facilities {
+    --facilities-pad-x: var(--space-m);
+  }
+}

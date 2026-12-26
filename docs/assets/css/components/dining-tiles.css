@@ -1,0 +1,417 @@
+/**
+ * Section/Dining tiles (Torquay).
+ * Mobile 1161:24813 — hero + intro + horizontal venue carousel
+ * Web 1161:24735 — feature left; two venue tiles + intro bar right
+ */
+
+.dining-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+/* ——— Tile (shared by feature + venue cards) ——— */
+.dining-tiles__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-on-media);
+}
+
+.dining-tiles__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dining-tiles__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  /* Figma tiles use object-bottom; override per image via --dining-focus */
+  object-position: var(--dining-focus, center bottom);
+}
+
+.dining-tiles__fade,
+.dining-tiles__fade-top {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Venue card fade — transparent → 85% midnight from 35% */
+.dining-tiles__fade {
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 35%,
+    color-mix(in srgb, var(--color-midnight) 85%, transparent) 100%
+  );
+}
+
+.dining-tiles__fade-top {
+  display: none;
+}
+
+.dining-tiles__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xxs);
+  width: 100%;
+}
+
+.dining-tiles__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.dining-tiles__title {
+  margin: 0;
+  font-family: var(--text-h4-family);
+  font-weight: var(--text-h4-weight);
+  font-size: var(--text-h4-size);
+  line-height: var(--text-h4-line-height);
+  letter-spacing: var(--text-h4-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.dining-tiles__subtitle {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  letter-spacing: var(--text-body-2-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.dining-tiles__content .text-link,
+.dining-tiles__intro .text-link {
+  min-height: 44px;
+}
+
+/* ——— Feature / hero (Number One) ——— */
+.dining-tiles__feature {
+  flex-shrink: 0;
+  justify-content: flex-start;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 524px;
+  height: 524px;
+  padding: var(--space-40) var(--space-24);
+}
+
+.dining-tiles__feature .dining-tiles__content {
+  align-items: flex-end;
+  width: min(195px, 100%);
+  text-align: end;
+}
+
+.dining-tiles__feature .dining-tiles__content .text-link {
+  justify-content: flex-end;
+}
+
+/* Mobile hero scrims — 1161:24813: 262px top @ 80%, bottom @ 85% */
+.dining-tiles__feature .dining-tiles__fade-top {
+  display: block;
+  top: 0;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-midnight) 80%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+.dining-tiles__feature .dining-tiles__fade {
+  top: 50%;
+  bottom: 0;
+  height: auto;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-midnight) 85%, transparent) 100%
+  );
+}
+
+/* ——— Venues column ——— */
+.dining-tiles__venues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+  width: 100%;
+}
+
+.dining-tiles__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  width: 100%;
+  padding: 0 var(--space-24);
+}
+
+.dining-tiles__intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  max-width: 406px;
+}
+
+.dining-tiles__heading {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.dining-tiles__body {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  letter-spacing: var(--text-body-2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/* ——— Mobile carousel (1161:24813) ——— */
+.dining-tiles__grid {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-xs);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-xxs) var(--space-24) var(--space-s);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-24);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  list-style: none;
+  touch-action: pan-x;
+}
+
+.dining-tiles__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.dining-tiles__grid > .dining-tiles__tile {
+  flex: 0 0 280px;
+  width: 280px;
+  height: 380px;
+  min-height: 380px;
+  padding: var(--space-24);
+  border-radius: var(--radius-4);
+  scroll-snap-align: start;
+}
+
+.dining-tiles__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: 0 var(--space-24) var(--space-24);
+}
+
+/* Author `display: flex` otherwise overrides the [hidden] UA rule */
+.dining-tiles__dots[hidden] {
+  display: none;
+}
+
+.dining-tiles__dots [data-carousel-dot] {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-white) 20%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dining-tiles__dots [data-carousel-dot].is-active {
+  width: 24px;
+  background-color: var(--color-teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dining-tiles__dots [data-carousel-dot] {
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+}
+
+/* ——— Tablet: still stacked hero → intro → carousel ——— */
+@media (min-width: 768px) {
+  .dining-tiles__feature {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .dining-tiles__intro {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .dining-tiles__grid {
+    padding-inline: var(--page-gutter-lg);
+    scroll-padding-inline: var(--page-gutter-lg);
+  }
+
+  .dining-tiles__dots {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .dining-tiles__content {
+    gap: var(--space-s);
+  }
+}
+
+/* ——— Desktop web layout (1161:24735) ——— */
+@media (min-width: 1024px) {
+  .dining-tiles {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    min-height: 900px;
+  }
+
+  .dining-tiles__feature {
+    flex: 1 1 0;
+    justify-content: flex-end;
+    align-items: flex-start;
+    max-width: 580px;
+    min-height: 0;
+    height: auto;
+    padding: calc(var(--space-m) * 3) var(--space-40) calc(var(--space-m) * 3)
+      calc(var(--space-m) * 3);
+  }
+
+  .dining-tiles__feature .dining-tiles__content {
+    align-items: flex-start;
+    width: 100%;
+    max-width: 248px;
+    text-align: start;
+  }
+
+  .dining-tiles__feature .dining-tiles__content .text-link {
+    justify-content: flex-start;
+  }
+
+  /* Web feature fades */
+  .dining-tiles__feature .dining-tiles__fade-top {
+    height: 31.11%;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-midnight) 60%, transparent) 15.419%,
+      transparent 100%
+    );
+  }
+
+  .dining-tiles__feature .dining-tiles__fade {
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-midnight) 80%, transparent) 84.581%
+    );
+  }
+
+  .dining-tiles__venues {
+    flex: 1 1 0;
+    gap: 0;
+  }
+
+  /* Intro below tiles on desktop */
+  .dining-tiles__intro {
+    order: 2;
+    flex: 1 1 auto;
+    flex-flow: row wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+    padding: var(--space-40)
+      clamp(var(--space-48), 6.667vw, calc(var(--space-m) * 3)) var(--space-40)
+      clamp(var(--space-m), 4.167vw, 60px);
+  }
+
+  .dining-tiles__intro-text {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+
+  .dining-tiles__heading {
+    font-weight: var(--text-h2-weight);
+    font-size: var(--text-h2-size);
+  }
+
+  .dining-tiles__body {
+    font-size: var(--text-body-1-size);
+  }
+
+  .dining-tiles__grid {
+    order: 1;
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 0;
+    min-height: 536px;
+    padding: 0;
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .dining-tiles__grid > .dining-tiles__tile {
+    flex: 1 1 0;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: var(--space-40);
+    border-radius: 0;
+    scroll-snap-align: none;
+    /* Keep media clipped — adjacent tile photos must not bleed across */
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Venue tile fade — web lower-half style */
+  .dining-tiles__grid .dining-tiles__fade {
+    top: auto;
+    bottom: 0;
+    height: 50%;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-midnight) 60%, transparent) 70.755%
+    );
+  }
+
+  .dining-tiles__grid .dining-tiles__content {
+    gap: var(--space-24);
+    max-width: 248px;
+  }
+
+  .dining-tiles__dots {
+    display: none;
+  }
+}

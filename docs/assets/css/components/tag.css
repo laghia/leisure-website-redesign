@@ -1,0 +1,25 @@
+/**
+ * Tag — promo/category badge on card images (Figma Tag 1161:19537).
+ * Teal fill; Deep Navy or Off-white label. Height 30px; radius 4px.
+ */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding-inline: var(--space-xxs);
+  border-radius: var(--radius-4);
+  background-color: var(--color-teal);
+  color: var(--color-deep-navy);
+  font-family: var(--text-tag-family);
+  font-weight: var(--text-tag-weight);
+  font-size: var(--text-tag-size);
+  line-height: var(--text-tag-line-height);
+  letter-spacing: var(--text-tag-letter-spacing);
+  white-space: nowrap;
+}
+
+.tag--on-teal {
+  color: var(--color-off-white);
+}

@@ -1,0 +1,61 @@
+/**
+ * Button — Figma Button set (1161:19405).
+ * Primary: Gold pill, Deep Navy label, 44px tall.
+ * Compact: 32px (mobile header only).
+ * Teal: Nav/Book CTA override seen on Travel Dark nav (#00828c).
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: var(--space-m);
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-gold);
+  color: var(--color-deep-navy);
+  font-family: var(--text-button-family);
+  font-weight: var(--text-button-weight);
+  font-size: var(--text-button-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button:hover {
+  filter: brightness(1.05);
+}
+
+.button:focus-visible {
+  outline: var(--border-width-2) solid var(--color-gold);
+  outline-offset: var(--space-xxxs);
+}
+
+.button--teal {
+  background-color: var(--color-teal);
+  color: var(--color-off-white);
+}
+
+.button--teal:focus-visible {
+  outline-color: var(--color-teal);
+}
+
+.button--compact {
+  min-height: 32px;
+  padding-inline: var(--space-s);
+  font-size: 14px;
+}
+
+.button--full {
+  width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    filter: brightness(1.05);
+  }
+}

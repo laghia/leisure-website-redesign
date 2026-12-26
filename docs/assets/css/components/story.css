@@ -1,0 +1,265 @@
+/**
+ * Section/Story — Number One chef page (Figma 1161:22390).
+ * Variants: --chef | --quote-left | --quote-right | --gallery
+ * Light theme (page--surface-light).
+ */
+
+.story {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.story__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  width: 100%;
+  max-width: 608px;
+}
+
+.story__logo {
+  display: block;
+  width: 196px;
+  height: 92px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.story__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+}
+
+.story__byline {
+  margin: 0;
+  font-family: var(--text-h4-family);
+  font-weight: var(--text-h4-weight);
+  font-size: var(--text-h4-size);
+  line-height: var(--text-h4-line-height);
+  letter-spacing: var(--text-h4-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.story__body {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-primary);
+}
+
+.story__body p {
+  margin: 0 0 1.5em;
+}
+
+.story__body p:last-child {
+  margin-bottom: 0;
+}
+
+.story__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.story__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* ——— Chef ——— */
+
+.story--chef {
+  gap: var(--space-40);
+  padding: var(--space-80) var(--page-gutter-sm) var(--space-80);
+}
+
+.story--chef .story__media {
+  aspect-ratio: 504 / 652;
+  max-width: 504px;
+}
+
+/* ——— Quote (image + pull quote) ——— */
+
+.story--quote {
+  gap: var(--space-40);
+  padding: var(--space-80) var(--page-gutter-sm);
+}
+
+.story--quote .story__quote {
+  margin: 0;
+  max-width: 396px;
+  color: var(--color-text-primary);
+}
+
+/* Nested p — override base.css Poppins body; Figma Web/H2 Suisse Regular (1161:24843/24844) */
+.story--quote .story__quote p {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  color: inherit;
+}
+
+.story--quote .story__quote p + p {
+  margin-top: var(--space-xxs); /* Figma 1161:24844 — 8px between quote lines */
+}
+
+.story--quote .story__media {
+  aspect-ratio: 504 / 752;
+  max-width: 504px;
+}
+
+.story--quote-right .story__quote {
+  order: -1;
+}
+
+/* ——— Gallery mosaic ——— */
+
+.story--gallery {
+  gap: var(--space-40);
+  align-items: center;
+  padding: var(--space-80) var(--page-gutter-sm) var(--space-80);
+}
+
+.story__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  width: 100%;
+  max-width: 1248px;
+}
+
+.story__mosaic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.story__mosaic-main {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.story__mosaic-main img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.story__mosaic-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.story__mosaic-wide {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.story__mosaic-wide img,
+.story__mosaic-pair img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.story__mosaic-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+}
+
+.story__mosaic-pair > * {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .story--chef {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: 120px calc(var(--space-m) * 3);
+  }
+
+  .story--chef .story__media {
+    flex-shrink: 0;
+    width: 504px;
+    height: 652px;
+    aspect-ratio: auto;
+  }
+
+  .story--quote {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 136px;
+    padding: var(--space-80) calc(var(--space-m) * 3);
+  }
+
+  .story--quote .story__media {
+    flex: 1 1 0;
+    width: auto;
+    height: 752px;
+    max-width: 504px;
+    aspect-ratio: auto;
+  }
+
+  .story--quote .story__quote {
+    flex: 1 1 0;
+  }
+
+  .story--quote-right .story__quote {
+    order: 0;
+  }
+
+  .story--quote-right .story__media {
+    order: 1;
+  }
+
+  .story--gallery {
+    padding: var(--space-80) calc(var(--space-m) * 3) 120px;
+  }
+
+  .story__mosaic {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .story__mosaic-main {
+    height: 500px;
+  }
+
+  .story__mosaic-wide {
+    height: 240px;
+  }
+
+  .story__mosaic-pair > * {
+    height: 240px;
+  }
+}

@@ -1,0 +1,231 @@
+/**
+ * Section/Golf — Resorts hub.
+ * Web 1161:21388 / Mobile 1161:21401
+ * Full-bleed media; intro top, course content bottom (offset right on web).
+ */
+
+.golf {
+  /* Mobile film: 780px from bottom (Figma 1161:23779) */
+  --golf-film-offset: 94px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: 100%;
+  min-height: 874px;
+  padding: 0 var(--space-24);
+  overflow: hidden;
+  color: var(--color-text-on-media);
+  background-color: var(--color-surface-page);
+}
+
+.golf__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Film — bottom-aligned 780px band (1161:23779) */
+.golf__still,
+.golf__video {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  width: 100%;
+  max-width: none;
+  height: calc(100% - var(--golf-film-offset));
+  object-fit: cover;
+  object-position: center;
+}
+
+.golf__video {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .golf__video {
+    display: none;
+  }
+}
+
+/*
+ * Top fade — solid page through the 94px intro band, then softens into film.
+ * Keeps heading on surface-page like Figma (film starts at y=94).
+ */
+.golf__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page) 0,
+    var(--color-surface-page) var(--golf-film-offset),
+    transparent 36%
+  );
+}
+
+/*
+ * Scrim — Figma 1161:23796
+ * Fill: linear-gradient(to bottom, transparent 30%, #000a1e)
+ * Instance places it from ~10.52% down over the lower film so course
+ * copy reads and the bottom edge matches page surface (80px stack gaps).
+ */
+.golf__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10.52%;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 30%,
+    var(--color-surface-page) 100%
+  );
+}
+
+.golf__intro,
+.golf__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-stack-max);
+}
+
+.golf__intro {
+  gap: var(--space-xxs);
+}
+
+.golf__content {
+  gap: var(--space-xxs);
+}
+
+.golf__title,
+.golf__heading {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--color-text-on-media);
+}
+
+.golf__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+}
+
+.golf__heading {
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+
+.golf__lede {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-on-media);
+}
+
+/* Works as a single <p> or a wrapper around several paragraphs */
+.golf__body {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  color: var(--color-text-on-media);
+}
+
+.golf__body p {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.golf__body p + p {
+  margin-top: 1.5em;
+}
+
+.golf__content .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .golf {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .golf {
+    --golf-film-offset: 0px;
+
+    min-height: 900px;
+    /* Bottom trimmed so the 44px link box lands on the 96px optical margin */
+    padding: calc(var(--space-m) * 3) calc(var(--space-m) * 3)
+      calc(var(--space-80) + var(--space-xxxs));
+  }
+
+  .golf__still,
+  .golf__video {
+    inset: 0;
+    height: 100%;
+  }
+
+  /*
+   * Web Top fade only — 1161:23761
+   * from #000a1ecc @ 2.15% → transparent @ 95.9%, h=352, bottom: 549px
+   */
+  .golf__fade {
+    inset: auto 0 auto 0;
+    top: 0;
+    height: 352px;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-surface-page) 80%, transparent) 2.151%,
+      transparent 95.923%
+    );
+  }
+
+  /* Mobile Scrim not used on web */
+  .golf__scrim {
+    display: none;
+  }
+
+  .golf__intro {
+    gap: var(--space-s);
+    max-width: 345px;
+  }
+
+  .golf__lede {
+    max-width: 324px;
+  }
+
+  .golf__content {
+    align-self: flex-end;
+    gap: var(--space-s);
+    max-width: 402px;
+  }
+
+  .golf__body {
+    font-size: var(--text-body-1-size);
+    line-height: var(--text-body-1-line-height);
+  }
+
+  .golf__content .text-link {
+    margin-top: var(--space-xs);
+  }
+}

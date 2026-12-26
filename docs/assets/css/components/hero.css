@@ -1,0 +1,861 @@
+/**
+ * Hero — Figma Section/Hero.
+ * --travel: T&E quick-link tiles (1161:21544 / mobile).
+ * --resorts: Resorts hub booking strip (1161:21385 / 1161:21398).
+ * --page: child-page breadcrumb + title (Dining & Bars 1161:24823 / 1161:24831).
+ */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.hero--travel {
+  min-height: 874px;
+  padding: 0 var(--page-gutter-sm) 60px;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__media img,
+.hero__media .hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__video {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+}
+
+.hero__overlay,
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__overlay,
+.hero__media:has(.hero__gradient) {
+  background: none;
+}
+
+.hero__gradient--top {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page) 0%,
+    transparent 100%
+  );
+  height: 40%;
+  bottom: auto;
+}
+
+.hero__gradient--bottom {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-surface-page) 100%
+  );
+  height: 55%;
+  top: auto;
+}
+
+.hero__overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      color-mix(in srgb, var(--color-surface-page) 100%, transparent) 38%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface-page) 60%, transparent) 100%
+    );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 1 auto; /* fill hero height; copy + tiles sit at the bottom */
+  gap: var(--space-m); /* 32px — Figma Content gap */
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  align-self: stretch;
+}
+
+.hero__text,
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs); /* 8px title → body (Figma) */
+  box-sizing: border-box;
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+  margin-inline-end: auto;
+  align-self: flex-start;
+}
+
+/* Family from h1 in base.css (Suisse) */
+.hero__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.hero__body {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/*
+ * Mobile tiles — Figma 1161:21375: 1×6 stacked rows with divider lines
+ * (icon + label left, chevron right). Desktop keeps the 6-up card row.
+ */
+.hero__tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs); /* 12px */
+  box-sizing: border-box;
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+  align-self: flex-start; /* left-align when narrower than parent */
+  list-style: none;
+  margin: 0;
+  margin-inline-end: auto;
+  padding: 0;
+}
+
+.hero__tiles > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxs); /* 4px — Figma gap before divider */
+  width: 100%;
+}
+
+.hero__tiles > li:not(:last-child) {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border-subtle) 40%, transparent);
+  padding-bottom: var(--space-xxxs);
+}
+
+.hero__tile {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xxs); /* 8px */
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xxs) 0; /* 8px vertical */
+  color: var(--color-text-primary);
+  text-decoration: none;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.hero__tile:hover,
+.hero__tile:focus,
+.hero__tile:focus-visible {
+  text-decoration: none;
+}
+
+.hero__tile-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Label + chevron group — full-width on mobile so chevron sits at the end */
+.hero__tile-meta {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.hero__tile-label {
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  white-space: nowrap;
+}
+
+.hero__tile-chevron {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .hero--travel {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  /*
+   * Figma 1161:22026 — Web/Travel & Experiences hero (1440×900).
+   * Film starts at y=144 (below nav band); Top fade at y=139 / h=125.
+   * Nav is position:absolute so first paint stays 900px.
+   */
+  .hero--travel {
+    height: 900px;
+    min-height: 900px;
+    max-height: 900px;
+    padding: 0 calc(var(--space-m) * 3) 48px;
+  }
+
+  /*
+   * Film (1161:22027): h=666 starting at y=144 — not under the nav band.
+   * Top 144px stays solid midnight (page surface) behind the absolute nav.
+   */
+  /*
+   * Film (1161:22027): starts at y=144 — not under the nav band.
+   * Top 144px stays solid midnight (page surface) behind the absolute nav.
+   */
+  .hero__media img,
+  .hero__media .hero__video {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 144px;
+    bottom: auto;
+    z-index: 0;
+    width: 100%;
+    height: calc(100% - 144px);
+    object-fit: cover;
+    object-position: center bottom; /* Figma object-bottom */
+  }
+
+  .hero__media .hero__video {
+    z-index: 1;
+  }
+
+  /*
+   * Top fade (1161:22079): solid midnight through the 144px nav band, then
+   * soften into the film. Figma’s 125px fade alone reads as a hard cut next to
+   * the mobile wash — hold solid to 144px, then fade ~200px into the image.
+   */
+  .hero__gradient--top {
+    inset: auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 344px; /* 144px solid + ~200px fade */
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      var(--color-surface-page) 144px,
+      transparent 100%
+    );
+  }
+
+  /* Film bottom wash: transparent 40% → midnight 75% @ 80% → midnight */
+  .hero__gradient--bottom {
+    inset: auto;
+    left: 0;
+    right: 0;
+    top: 144px;
+    bottom: 0;
+    height: auto;
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      color-mix(in srgb, var(--color-surface-page) 75%, transparent) 80%,
+      var(--color-surface-page) 100%
+    );
+  }
+
+  .hero__overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 40%,
+        color-mix(in srgb, var(--color-surface-page) 75%, transparent) 80%,
+        var(--color-surface-page) 100%
+      );
+  }
+
+  .hero__content {
+    gap: 48px;
+    width: 100%;
+    max-width: 1248px;
+    min-height: 0; /* flex child can shrink inside fixed hero */
+    height: 100%;
+  }
+
+  .hero__text,
+  .hero__copy {
+    gap: var(--space-s);
+    width: min(100%, var(--content-copy-max));
+    max-width: var(--content-copy-max);
+    flex-shrink: 0;
+  }
+
+  .hero__tiles {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    align-self: stretch;
+    gap: calc(var(--space-s) + var(--space-xxxs) + 1px); /* ~21.6px */
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero__tiles > li,
+  .hero__tiles > li:not(:last-child) {
+    flex: 1 1 0;
+    min-width: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    gap: 0;
+  }
+
+  /* Web tiles: icon above; label + chevron centered on one row (Figma 1161:21544) */
+  .hero__tile {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xxs); /* 8px */
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: calc(var(--space-s) + var(--space-xxs)) var(--space-xs);
+    text-align: center;
+  }
+
+  .hero__tile-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero__tile-meta {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: auto;
+  }
+
+  .hero__tile-label {
+    font-size: var(--text-body-1-size); /* 18px on desktop */
+    line-height: 1.4;
+  }
+
+  .hero__tile-chevron {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero--travel {
+    padding-inline: calc(var(--space-m) * 3);
+  }
+}
+
+/*
+ * Resorts hub — booking search strip (functional cues only).
+ * Mobile: stacked fields (1161:21398). Desktop: horizontal bar (1161:21385).
+ */
+.hero--resorts {
+  /*
+   * Top-pin only while booking is stacked (below). Horizontal strip
+   * mid-widths bottom-align so the short form doesn’t leave a void.
+   */
+  justify-content: flex-start;
+  min-height: 874px;
+  padding: 0 var(--page-gutter-sm) 60px;
+}
+
+/*
+ * Resorts fades — Figma Mobile 1161:21983 / Film+wash 1161:21943
+ * Strong bottom wash so booking fields stay readable on the photo.
+ */
+.hero--resorts .hero__gradient--top {
+  inset: auto;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 240px;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page) 0%,
+    var(--color-surface-page) 38%,
+    transparent 100%
+  );
+}
+
+.hero--resorts .hero__gradient--bottom {
+  inset: auto;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  z-index: 2;
+  /* Full-frame scrim + lower band (1161:21986 / 21987) */
+  background:
+    linear-gradient(
+      180.8deg,
+      transparent 0.3%,
+      color-mix(in srgb, var(--color-surface-page) 80%, transparent) 44%
+    ),
+    linear-gradient(
+      to top,
+      var(--color-surface-page) 0%,
+      transparent 252px
+    );
+}
+
+/*
+ * Stacked booking — Figma mobile Header y=254 (~171px under nav).
+ * Content gap 24 — text → booking (1161:24808).
+ */
+.hero--resorts .hero__content {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  padding-top: 254px;
+  gap: var(--space-24);
+}
+
+.hero--resorts .hero__text,
+.hero--resorts .hero__copy {
+  gap: var(--space-xxs);
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+}
+
+/*
+ * Booking strip — reuse CTA + Footer form chrome (cta-footer.css).
+ * Wrapper is the container query root (same pattern as .cta-footer__cta).
+ */
+.hero__booking {
+  width: 100%;
+  max-width: var(--content-stack-max);
+  align-self: flex-start;
+  container-type: inline-size;
+  container-name: cta-form;
+}
+
+
+/*
+ * Booking stretch once the strip can go horizontal. Keep hero gutters at
+ * --page-gutter-sm until 784 so content width doesn’t jump at 768:
+ * previously 32px gutters at 768 shrank the cta-form container below 720
+ * (stacked), then below 768 the 16px gutters widened it again (horizontal)
+ * — three flips while resizing. With sm gutters, stack↔strip crosses 720
+ * once at ~752 (720 + 2×16).
+ */
+@media (min-width: 752px) {
+  .hero__booking {
+    max-width: none;
+    align-self: stretch;
+  }
+}
+
+/* Larger gutters only once content stays ≥720 after the padding increase */
+@media (min-width: 784px) {
+  .hero--resorts {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+/*
+ * Horizontal booking strip (@container cta-form ≥720) before desktop hero.
+ * Same ~752 threshold as the container query with sm gutters. Bottom-align
+ * so nav→h1 top-pin doesn’t leave empty space under Search.
+ */
+@media (min-width: 752px) and (max-width: 1023.98px) {
+  .hero--resorts {
+    justify-content: flex-end;
+  }
+
+  .hero--resorts .hero__content {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    padding-top: 0;
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Web/RACV Resorts hero — 1440×900; film from y≈166 under nav */
+  .hero--resorts {
+    justify-content: flex-start;
+    height: 900px;
+    min-height: 900px;
+    max-height: 900px;
+    padding: 0 calc(var(--space-m) * 3) 80px;
+  }
+
+  .hero--resorts .hero__media img,
+  .hero--resorts .hero__media .hero__video {
+    top: 166px;
+    height: calc(100% - 166px);
+    object-position: center;
+  }
+
+  /* Top fade 1161:21982 — 246px from film top (y=166) */
+  .hero--resorts .hero__gradient--top {
+    top: 166px;
+    height: 246px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      transparent 100%
+    );
+  }
+
+  /*
+   * Film bottom wash 1161:21943 —
+   * transparent @ 24.5% → midnight @ 74.6% of the film area.
+   */
+  .hero--resorts .hero__gradient--bottom {
+    top: 166px;
+    bottom: 0;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      transparent 24.5%,
+      var(--color-surface-page) 74.6%
+    );
+  }
+
+  /*
+   * Web Offset y=487 (nav overlays; ~321px under 166px nav).
+   * Row gap 48 — text → booking (1161:24731). Horizontal strip is tall
+   * enough here that top-pin matches Figma without a void under Search.
+   */
+  .hero--resorts .hero__content {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    padding-top: 487px;
+    gap: 48px;
+    max-width: 1344px;
+  }
+
+  .hero--resorts .hero__text,
+  .hero--resorts .hero__copy {
+    gap: var(--space-s);
+    width: min(100%, 456px);
+    max-width: 456px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero--resorts {
+    padding-inline: calc(var(--space-m) * 3);
+  }
+}
+
+/* Optional mobile horizontal scroll alternative via modifier */
+.hero__tiles--scroll {
+  display: flex;
+  grid-template-columns: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xxs);
+}
+
+.hero__tiles--scroll .hero__tile {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  .hero__tiles--scroll {
+    display: flex;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+
+  .hero__tiles--scroll .hero__tile {
+    flex: 1 1 0;
+  }
+}
+
+/*
+ * Venue hero — breadcrumb, copy left, media right + play (Number One 1161:24841).
+ * Light page; no full-bleed wash.
+ */
+.hero--venue {
+  justify-content: flex-start;
+  gap: var(--space-40);
+  min-height: 0;
+  /* Mobile 1161:24853 — full-bleed media; gutter on breadcrumb + copy only */
+  padding: 120px 0 var(--space-48);
+  background-color: var(--color-surface-page);
+}
+
+.hero--venue .hero__media {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 426px;
+  margin: 0;
+  overflow: hidden;
+  order: 2;
+}
+
+.hero--venue .hero__media img {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  /* Override base `img { height: auto }` — cover crop, never stretch */
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero--venue .hero__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hero--venue .hero__play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hero--venue .hero__breadcrumb {
+  order: 1;
+  padding-inline: var(--page-gutter-sm);
+  color: var(--color-deep-navy);
+}
+
+.hero--venue .hero__content {
+  order: 3;
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  gap: var(--space-24);
+  padding: 0 var(--page-gutter-sm);
+  max-width: none;
+}
+
+.hero--venue .hero__text {
+  gap: var(--space-xxs);
+}
+
+.hero--venue .hero__actions {
+  display: flex;
+  width: 100%;
+}
+
+.hero--venue .hero__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .hero--venue .hero__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero--venue {
+    display: grid;
+    grid-template-columns: minmax(0, 496px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    /* Figma 1161:24841 Body — 32px between Text and Media; do not reset with gap: 0 */
+    column-gap: var(--space-m);
+    row-gap: 0;
+    align-items: end;
+    min-height: 900px;
+    padding: 184px 0 0 calc(var(--space-m) * 3);
+  }
+
+  .hero--venue .hero__breadcrumb {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    order: unset;
+    padding-inline: 0;
+  }
+
+  .hero--venue .hero__content {
+    /* Figma Body/Text — fill body height, vertically centre copy + CTA */
+    grid-column: 1;
+    grid-row: 2;
+    order: unset;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 496px;
+    height: 100%;
+    margin-inline: 0;
+    padding: 0;
+    gap: var(--space-40);
+    justify-content: center;
+  }
+
+  .hero--venue .hero__text {
+    gap: var(--space-s); /* 16px title → body */
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero--venue .hero__media {
+    /* Figma 1161:24841 — media sits in body row only, fixed 624px, bottom-aligned */
+    grid-column: 2;
+    grid-row: 2;
+    order: unset;
+    align-self: end;
+    width: auto;
+    height: 624px;
+    min-height: 0;
+  }
+
+  .hero--venue .hero__play {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/*
+ * Page hero — breadcrumb top, title + body bottom (Dining & Bars).
+ * Mobile 1161:24831 / Web 1161:24823.
+ */
+.hero--page {
+  justify-content: space-between;
+  min-height: 874px;
+  padding: 120px var(--page-gutter-sm) var(--space-48);
+}
+
+.hero--page .hero__gradient--top {
+  inset: auto;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 240px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-midnight) 36%,
+    transparent 79%
+  );
+}
+
+.hero--page .hero__gradient--bottom {
+  inset: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-midnight) 80%, transparent) 100%
+  );
+}
+
+/* Typography/links: see breadcrumb.css — .hero__breadcrumb is placement only */
+.hero__breadcrumb {
+  position: relative;
+  z-index: 2;
+}
+
+.hero--page .hero__content {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  padding: 0;
+  gap: 0;
+}
+
+.hero--page .hero__text,
+.hero--page .hero__copy {
+  gap: var(--space-xxs);
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .hero--page {
+    min-height: 900px;
+    padding: 184px calc(var(--space-m) * 3) calc(var(--space-m) * 3);
+  }
+
+  .hero--page .hero__gradient--top {
+    height: 300px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      var(--color-surface-page) 55%,
+      transparent 100%
+    );
+  }
+
+  .hero--page .hero__gradient--bottom {
+    height: auto;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--color-midnight) 100%
+    );
+  }
+
+  .hero--page .hero__text,
+  .hero--page .hero__copy {
+    max-width: 496px;
+  }
+}

@@ -1,0 +1,598 @@
+/**
+ * Section/Rooms — Type=Rooms (Torquay).
+ * Component 1161:22951
+ * Mobile 1161:24812 — intro above media; flipped top scrims + bottom scrim
+ * Web 1161:24734 — intro overlaid on media; single top fade (90% @ 47.7%)
+ */
+
+.rooms {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+/* ——— Hero ——— */
+/*
+ * Mobile: intro in document flow on page bg, then full-bleed media (559px).
+ * Desktop: media absolute fill; intro overlays (see min-width 1024).
+ */
+.rooms__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-48) var(--space-24) 0;
+  overflow: hidden;
+}
+
+.rooms__media {
+  position: relative;
+  z-index: 0;
+  order: 2;
+  width: calc(100% + (2 * var(--space-24)));
+  height: 559px;
+  margin: var(--space-s) calc(-1 * var(--space-24)) 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rooms__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rooms__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.rooms__fade {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/*
+ * Mobile top scrims — Figma 1161:24812 (flipped gradient-to-b
+ * from transparent@30% to midnight 90% → opaque at top, clear by ~70%).
+ */
+.rooms__fade--top {
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-midnight) 90%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+.rooms__fade--top-deep {
+  inset: 0 0 39% 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-midnight) 90%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* Mobile bottom scrim — from 39%: transparent@30% → solid midnight */
+.rooms__fade--bottom {
+  inset: 39% 0 0 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    var(--color-midnight) 100%
+  );
+}
+
+.rooms__intro {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: 506px;
+}
+
+.rooms__intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+/* Family from h2 in base.css (Suisse); sized as Web/H1 */
+.rooms__heading {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.rooms__lede {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.rooms__intro .text-link {
+  min-height: 44px;
+}
+
+/* ——— Details ——— */
+.rooms__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-40) var(--page-gutter-sm) var(--space-48);
+}
+
+.rooms__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+/* Compare link is warm sand, not teal (Figma Text link / Compare rooms) */
+.rooms__compare {
+  min-height: 44px;
+  color: var(--color-warm-sand);
+}
+
+.rooms__arrows {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+/* Author `display: flex` otherwise overrides the [hidden] UA rule */
+.rooms__arrows[hidden],
+.rooms__dots[hidden] {
+  display: none;
+}
+
+/* Secondary button / icon only, large — matches .latest-offers__arrow */
+.rooms__arrow {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--border-width-2) solid var(--color-warm-sand);
+  border-radius: var(--radius-64);
+  background: transparent;
+  color: var(--color-warm-sand);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rooms__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Override base `img { max-width:100%; height:auto }` so icons stay 24×24 */
+.rooms__arrow img,
+.rooms__arrow svg {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rooms__arrow:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--color-warm-sand) 12%, transparent);
+  }
+}
+
+/* ——— Room panel ——— */
+.rooms__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+}
+
+.rooms__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.rooms__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  max-width: 439px;
+}
+
+/* Family from h3 in base.css (Suisse) */
+.rooms__title {
+  font-weight: var(--text-h3-weight);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.rooms__body {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  letter-spacing: var(--text-body-1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/* Features — 2×2 icon + text (Figma Icon text small) */
+.rooms__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs) var(--space-s);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms__feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  font-family: var(--text-detail-family);
+  font-weight: var(--text-detail-weight);
+  font-size: var(--text-detail-size);
+  line-height: var(--text-detail-line-height);
+  letter-spacing: var(--text-detail-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.rooms__feature img,
+.rooms__feature svg {
+  display: block;
+  flex-shrink: 0;
+  width: var(--space-m);
+  height: var(--space-m);
+  max-width: none;
+}
+
+.rooms__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-24);
+}
+
+.rooms__actions .text-link {
+  min-height: 44px;
+}
+
+/* Gallery — mobile mosaic peeks (1161:23111 300×225); equal flex when both fit */
+.rooms__gallery {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-xs);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  list-style: none;
+  touch-action: pan-x;
+}
+
+.rooms__gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.rooms__photo {
+  position: relative;
+  flex: 0 0 300px;
+  width: 300px;
+  height: 225px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.rooms__photo:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-midnight) 16%, transparent);
+  pointer-events: none;
+}
+
+.rooms__photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rooms__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ——— Pagination ——— */
+.rooms__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  width: fit-content;
+}
+
+.rooms__dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-teal) 20%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rooms__dot.is-active,
+.rooms__dot[aria-current="true"] {
+  width: 40px;
+  background-color: var(--color-teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rooms__dot {
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+}
+
+@media (min-width: 768px) {
+  .rooms__hero {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .rooms__media {
+    width: calc(100% + (2 * var(--page-gutter-lg)));
+    margin-inline: calc(-1 * var(--page-gutter-lg));
+  }
+
+  .rooms__details {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .rooms__intro-text,
+  .rooms__text {
+    gap: var(--space-s);
+  }
+
+  /* Both photos fit — carousel.js hides dots/arrows when nothing overflows */
+  .rooms__gallery {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+
+  .rooms__photo {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .rooms__features {
+    row-gap: var(--space-xxs);
+    column-gap: var(--space-24);
+  }
+
+  .rooms__feature {
+    gap: var(--space-s);
+  }
+
+  .rooms__gallery {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rooms {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 900px;
+  }
+
+  /* 672 of 1440 */
+  /* Edge padding scales 48 → 96 (96 of 1440 = 6.667vw) */
+  .rooms {
+    --rooms-edge: clamp(var(--space-48), 6.667vw, calc(var(--space-m) * 3));
+  }
+
+  .rooms__hero {
+    flex: 0 0 46.667%;
+    width: 46.667%;
+    min-height: 0;
+    padding: calc(var(--space-m) * 3) var(--space-m) calc(var(--space-m) * 3)
+      var(--rooms-edge);
+  }
+
+  /* Web: media fills hero; intro overlays (1161:24734) */
+  .rooms__media {
+    position: absolute;
+    inset: 0;
+    order: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  .rooms__intro {
+    order: 0;
+    gap: var(--space-24);
+  }
+
+  .rooms__heading,
+  .rooms__lede {
+    color: var(--color-text-on-media);
+  }
+
+  /*
+   * Web top fade — 1161:22955:
+   * linear-gradient(≈180deg, rgba(0,10,30,0.9) 47.666%, transparent 99.893%), h 542
+   */
+  .rooms__fade--top {
+    inset: auto;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 542px;
+    max-height: 60%;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-midnight) 90%, transparent) 47.666%,
+      transparent 99.893%
+    );
+  }
+
+  .rooms__fade--top-deep,
+  .rooms__fade--bottom {
+    display: none;
+  }
+
+  .rooms__details {
+    flex: 1 1 0;
+    gap: var(--space-80);
+    padding: var(--space-80) var(--rooms-edge);
+  }
+
+  .rooms__toolbar {
+    justify-content: flex-end;
+    column-gap: var(--space-40);
+  }
+
+  /* Room panel (gap 80) then dots 60px below */
+  .rooms__panel {
+    gap: var(--space-80);
+  }
+
+  .rooms__info {
+    gap: var(--space-m);
+  }
+
+  .rooms__dots {
+    margin-top: calc(60px - var(--space-80));
+  }
+}
+
+/*
+ * Type=Cards — Cobram caravan / site cards (Figma 1161:24868)
+ * Same rooms shell; gallery replaced by two site cards.
+ */
+.rooms--cards .rooms__features {
+  display: none;
+}
+
+.rooms__site-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms__site-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.rooms__site-media {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.rooms__site-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rooms__site-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.rooms__site-title {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-label-weight, 500);
+  font-size: var(--text-label-size, 18px);
+  line-height: var(--text-label-line-height, 1.4);
+  color: var(--color-text-primary);
+}
+
+.rooms__site-body {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  color: var(--color-text-primary);
+}
+
+.rooms__site-card .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .rooms__site-cards {
+    flex-direction: row;
+    gap: var(--space-xs);
+  }
+
+  .rooms__site-card {
+    flex: 1 1 0;
+  }
+}

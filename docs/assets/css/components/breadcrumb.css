@@ -1,0 +1,45 @@
+/**
+ * Breadcrumb — shared trail for page heroes (Figma Caption + separators).
+ * Parent pages are links; current page uses [aria-current="page"].
+ */
+
+.breadcrumb {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--text-caption-family);
+  font-weight: var(--text-caption-weight);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  color: var(--color-text-primary);
+  white-space: pre;
+}
+
+.breadcrumb a,
+.breadcrumb__link,
+.breadcrumb [aria-current="page"] {
+  /* Same Caption style for links and current page (Figma) */
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.breadcrumb a,
+.breadcrumb__link {
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.breadcrumb a:hover,
+.breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb a:focus-visible,
+.breadcrumb__link:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
