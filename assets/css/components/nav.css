@@ -29,6 +29,47 @@
   background-color: var(--color-surface-page);
 }
 
+/* Light nav — Number One (overlays light hero; deep navy chrome) */
+.nav.nav--theme-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  color: var(--color-deep-navy);
+}
+
+.nav.nav--theme-light .nav__drawer {
+  background-color: var(--color-off-white);
+  color: var(--color-deep-navy);
+}
+
+.nav.nav--theme-light .nav__link,
+.nav.nav--theme-light .nav__login,
+.nav.nav--theme-light .nav__switcher,
+.nav.nav--theme-light .nav__utility {
+  color: var(--color-deep-navy);
+}
+
+.nav.nav--theme-light .nav__drawer-link,
+.nav.nav--theme-light .nav__drawer-utility,
+.nav.nav--theme-light .nav__drawer-login,
+.nav.nav--theme-light .nav__drawer-close {
+  color: var(--color-deep-navy);
+}
+
+.nav.nav--theme-light .nav__menu-btn {
+  color: var(--color-deep-navy);
+}
+
+.nav.nav--theme-light.nav--expanded .nav__links .nav__link--active {
+  color: var(--color-teal);
+}
+
+.nav.nav--theme-light.nav--expanded .nav__links .nav__link--active::after {
+  background-color: var(--color-teal);
+}
+
 .nav__inner {
   display: flex;
   flex-direction: column;
@@ -492,16 +533,23 @@
   flex-shrink: 0;
 }
 
-.nav--resort .nav__link--icon {
-  flex-direction: row;
+/*
+ * Icon + label share one row; underline stays below (Figma col + 16 gap).
+ * Do not set flex-direction:row on the link itself — that puts ::after beside
+ * the label and shrinks active links vs plain ones.
+ */
+.nav--resort .nav__link-row {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-xxs);
 }
 
 .nav--resort .nav__link-icon {
+  display: block;
   width: 24px;
   height: 24px;
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 .nav--resort.nav--expanded .nav__book {
@@ -518,12 +566,7 @@
 
 .nav--resort.nav--expanded .nav__links .nav__link--active::after {
   background-color: var(--color-teal);
-}
-
-.nav--resort.nav--expanded .nav__links .nav__link--icon {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-xxs);
+  width: 100%;
 }
 
 .nav--resort.nav--expanded .nav__utility--wide {

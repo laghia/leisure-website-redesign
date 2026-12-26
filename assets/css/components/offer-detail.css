@@ -1,0 +1,155 @@
+/**
+ * Section/Offer detail — Figma 1161:24326.
+ * Image bleeds left; title, body, icon rows, CTA, footnote. Light theme.
+ */
+
+.offer-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  width: 100%;
+  padding: var(--space-80) 0;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.offer-detail__media {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+}
+
+.offer-detail__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.offer-detail__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 472px;
+  padding-inline: var(--page-gutter-sm);
+}
+
+.offer-detail__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.offer-detail__title {
+  margin: 0;
+  font-family: var(--text-h1-family);
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.offer-detail__body {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-primary);
+}
+
+.offer-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer-detail__row {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+  width: 100%;
+}
+
+.offer-detail__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.offer-detail__row-text {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--text-detail-family);
+  font-weight: var(--text-detail-weight);
+  font-size: var(--text-detail-size);
+  line-height: var(--text-detail-line-height);
+  color: var(--color-text-secondary);
+}
+
+.offer-detail__divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: color-mix(in srgb, var(--color-teal) 60%, transparent);
+}
+
+.offer-detail__actions {
+  display: flex;
+}
+
+.offer-detail__actions .button {
+  width: 100%;
+}
+
+.offer-detail__note {
+  margin: 0;
+  font-family: var(--text-caption-family);
+  font-weight: var(--text-caption-weight);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .offer-detail__content {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .offer-detail__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .offer-detail {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-60);
+    padding: 112px calc(var(--space-m) * 3) 112px 0;
+  }
+
+  .offer-detail__media {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 676px;
+  }
+
+  .offer-detail__content {
+    flex: 1 1 0;
+    max-width: 472px;
+    padding-inline: 0;
+  }
+}

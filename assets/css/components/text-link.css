@@ -31,3 +31,8 @@
 .text-link:hover {
   text-decoration: underline;
 }
+
+/* Number One menu / offers — deep navy links on light (Figma) */
+.text-link--navy {
+  color: var(--color-deep-navy);
+}

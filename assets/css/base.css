@@ -167,8 +167,13 @@ body {
 }
 
 .page--surface-light {
+  /* Light theme tokens — Number One / Dining child pages (Figma surface #f6f5f1) */
+  --color-surface-page: var(--color-off-white);
+  --color-text-primary: var(--color-deep-navy);
+  --color-border-subtle: var(--color-deep-navy);
+  --color-text-inverse: var(--color-deep-navy);
   color: var(--color-deep-navy);
-  background-color: var(--color-warm-sand);
+  background-color: var(--color-off-white);
 }
 
 .visually-hidden {

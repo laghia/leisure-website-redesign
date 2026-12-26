@@ -137,6 +137,40 @@
   font-weight: 700;
 }
 
+/* Number One light carousel — date/price meta under body (1161:24848) */
+.featured-offers__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  width: 100%;
+}
+
+.featured-offers__meta-row {
+  margin: 0;
+  font-family: var(--text-caption-family);
+  font-weight: var(--text-caption-weight);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-secondary);
+}
+
+.featured-offers__meta-rule {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: color-mix(in srgb, var(--color-teal) 60%, transparent);
+}
+
+.page--surface-light .featured-offers__dot {
+  background-color: color-mix(in srgb, var(--color-teal) 40%, transparent);
+}
+
+.page--surface-light .featured-offers__dot.is-active,
+.page--surface-light .featured-offers__dot[aria-current="true"] {
+  background-color: var(--color-teal);
+}
+
 .featured-offers__dots {
   display: flex;
   flex-wrap: nowrap;

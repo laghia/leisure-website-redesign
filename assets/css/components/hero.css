@@ -2,6 +2,7 @@
  * Hero — Figma Section/Hero.
  * --travel: T&E quick-link tiles (1161:21544 / mobile).
  * --resorts: Resorts hub booking strip (1161:21385 / 1161:21398).
+ * --page: child-page breadcrumb + title (Dining & Bars 1161:24823 / 1161:24831).
  */
 
 .hero {
@@ -610,5 +611,251 @@
 
   .hero__tiles--scroll .hero__tile {
     flex: 1 1 0;
+  }
+}
+
+/*
+ * Venue hero — breadcrumb, copy left, media right + play (Number One 1161:24841).
+ * Light page; no full-bleed wash.
+ */
+.hero--venue {
+  justify-content: flex-start;
+  gap: var(--space-40);
+  min-height: 0;
+  /* Mobile 1161:24853 — full-bleed media; gutter on breadcrumb + copy only */
+  padding: 120px 0 var(--space-48);
+  background-color: var(--color-surface-page);
+}
+
+.hero--venue .hero__media {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 426px;
+  margin: 0;
+  overflow: hidden;
+  order: 2;
+}
+
+.hero--venue .hero__media img {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  /* Override base `img { height: auto }` — cover crop, never stretch */
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero--venue .hero__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hero--venue .hero__play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hero--venue .hero__breadcrumb {
+  order: 1;
+  padding-inline: var(--page-gutter-sm);
+  color: var(--color-deep-navy);
+}
+
+.hero--venue .hero__content {
+  order: 3;
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  gap: var(--space-24);
+  padding: 0 var(--page-gutter-sm);
+  max-width: none;
+}
+
+.hero--venue .hero__text {
+  gap: var(--space-xxs);
+}
+
+.hero--venue .hero__actions {
+  display: flex;
+  width: 100%;
+}
+
+.hero--venue .hero__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .hero--venue .hero__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero--venue {
+    display: grid;
+    grid-template-columns: minmax(0, 496px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-m);
+    row-gap: 0;
+    align-items: end;
+    min-height: 900px;
+    padding: 184px 0 0 calc(var(--space-m) * 3);
+    gap: 0;
+  }
+
+  .hero--venue .hero__breadcrumb {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    order: unset;
+    padding-inline: 0;
+  }
+
+  .hero--venue .hero__content {
+    /* Figma Body/Text — fill body height, vertically centre copy + CTA */
+    grid-column: 1;
+    grid-row: 2;
+    order: unset;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 496px;
+    height: 100%;
+    margin-inline: 0;
+    padding: 0;
+    gap: var(--space-40);
+    justify-content: center;
+  }
+
+  .hero--venue .hero__text {
+    gap: var(--space-s); /* 16px title → body */
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero--venue .hero__media {
+    /* Figma 1161:24841 — media sits in body row only, fixed 624px, bottom-aligned */
+    grid-column: 2;
+    grid-row: 2;
+    order: unset;
+    align-self: end;
+    width: auto;
+    height: 624px;
+    min-height: 0;
+  }
+
+  .hero--venue .hero__play {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/*
+ * Page hero — breadcrumb top, title + body bottom (Dining & Bars).
+ * Mobile 1161:24831 / Web 1161:24823.
+ */
+.hero--page {
+  justify-content: space-between;
+  min-height: 874px;
+  padding: 120px var(--page-gutter-sm) var(--space-48);
+}
+
+.hero--page .hero__gradient--top {
+  inset: auto;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 240px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-midnight) 36%,
+    transparent 79%
+  );
+}
+
+.hero--page .hero__gradient--bottom {
+  inset: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-midnight) 80%, transparent) 100%
+  );
+}
+
+/* Typography/links: see breadcrumb.css — .hero__breadcrumb is placement only */
+.hero__breadcrumb {
+  position: relative;
+  z-index: 2;
+}
+
+.hero--page .hero__content {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  padding: 0;
+  gap: 0;
+}
+
+.hero--page .hero__text,
+.hero--page .hero__copy {
+  gap: var(--space-xxs);
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .hero--page {
+    min-height: 900px;
+    padding: 184px calc(var(--space-m) * 3) calc(var(--space-m) * 3);
+  }
+
+  .hero--page .hero__gradient--top {
+    height: 300px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      var(--color-surface-page) 55%,
+      transparent 100%
+    );
+  }
+
+  .hero--page .hero__gradient--bottom {
+    height: auto;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--color-midnight) 100%
+    );
+  }
+
+  .hero--page .hero__text,
+  .hero--page .hero__copy {
+    max-width: 496px;
   }
 }

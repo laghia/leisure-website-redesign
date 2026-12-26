@@ -98,6 +98,16 @@
   pointer-events: none;
 }
 
+/* Light pages — dark chrome for carousel arrows */
+.page--surface-light .latest-offers__arrow {
+  border-color: var(--color-deep-navy);
+}
+
+.page--surface-light .latest-offers__arrow img {
+  filter: brightness(0) saturate(100%);
+  opacity: 0.85;
+}
+
 .latest-offers__carousel {
   display: flex;
   flex-direction: column;

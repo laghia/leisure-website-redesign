@@ -1,7 +1,8 @@
 /**
- * Section/Venue — Stacked variant, used for RACV Club on the Resorts hub.
- * Web 1161:21393 / Mobile 1161:21406
- * Media row (feature + promo) over content bar (intro + button).
+ * Section/Venue — Stacked (RACV Club / Number One / Harding’s) + Split (White’s Paddock).
+ * Web 1161:21393 / Dining 1161:24824–24826 / Mobile 1161:21406 / Dining mobile 1161:24834–24836
+ * Stacked: media row (feature + promo) over content bar.
+ * Split: feature left; promo + intro stacked right.
  */
 
 .venue {
@@ -33,14 +34,15 @@
 }
 
 .venue__feature .venue__still,
-.venue__feature .venue__video {
+.venue__feature .venue__video,
+.venue__feature > img {
   position: absolute;
   inset: 0;
   width: 100%;
   max-width: none;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: cover; /* never stretch — Figma codegen omits this */
+  object-position: var(--venue-focus, center center);
 }
 
 .venue__feature .venue__video {
@@ -112,9 +114,88 @@
   color: var(--color-text-on-media);
 }
 
+.venue__promo-body {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-on-media);
+}
+
 .venue__promo-copy .text-link {
   align-self: flex-start;
   min-height: 44px;
+}
+
+/* Play control — Number One feature (Figma 60 desktop / 32 mobile) */
+.venue__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.venue__play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.venue__play:focus-visible {
+  outline: var(--border-width-2) solid var(--color-teal);
+  outline-offset: var(--space-xxxs);
+}
+
+/*
+ * Dining stacked mobile order: feature → content → promo (1161:24834).
+ * `display: contents` lifts feature/promo into the section flex for reordering.
+ */
+.venue--dining {
+  display: flex;
+  flex-direction: column;
+}
+
+.venue--dining .venue__media {
+  display: contents;
+}
+
+.venue--dining .venue__feature {
+  order: 1;
+}
+
+.venue--dining .venue__content {
+  order: 2;
+}
+
+.venue--dining .venue__promo {
+  order: 3;
+}
+
+.venue--dining .venue__promo-copy {
+  gap: var(--space-s);
+  padding-bottom: var(--space-24);
+}
+
+.venue--dining .venue__promo-title,
+.venue--dining .venue__promo-body {
+  color: var(--color-text-primary);
 }
 
 .venue__content {
@@ -242,5 +323,107 @@
 
   .venue__actions {
     flex-shrink: 0;
+  }
+
+  .venue__play {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Dining stacked — restore media row on desktop */
+  .venue--dining .venue__media {
+    display: flex;
+    order: 1;
+  }
+
+  .venue--dining .venue__feature,
+  .venue--dining .venue__promo {
+    order: unset;
+  }
+
+  .venue--dining .venue__content {
+    order: 2;
+  }
+
+  .venue--dining .venue__promo-title,
+  .venue--dining .venue__promo-body {
+    color: var(--color-text-on-media);
+  }
+
+  .venue--dining .venue__promo-copy {
+    padding-bottom: 0;
+  }
+
+  /*
+   * Split — feature left (760); promo + content stacked right (1161:24825).
+   * Flat children: feature, promo, content (no media wrapper).
+   */
+  .venue--split {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(0, 1fr);
+    grid-template-rows: 452px minmax(448px, 1fr);
+    grid-template-areas:
+      "feature promo"
+      "feature content";
+    min-height: 900px;
+  }
+
+  .venue--split .venue__feature {
+    grid-area: feature;
+    width: auto;
+    height: auto;
+    padding: var(--space-40);
+  }
+
+  .venue--split .venue__feature .venue__fade {
+    height: 702px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-midnight) 80%, transparent) 85%
+    );
+  }
+
+  /* White’s — tall rail crops landscape source; keep subjects mid-frame */
+  .venue--split .venue__feature .venue__still,
+  .venue--split .venue__feature > img {
+    object-position: var(--venue-focus, center 40%);
+  }
+
+  .venue--split .venue__promo {
+    grid-area: promo;
+    max-width: none;
+    height: auto;
+    padding: var(--space-40) var(--space-40) var(--space-24);
+  }
+
+  .venue--split .venue__promo-copy {
+    max-width: 264px;
+  }
+
+  .venue--split .venue__promo .venue__fade {
+    height: auto;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-midnight) 60%, transparent) 80%
+    );
+  }
+
+  .venue--split .venue__content {
+    grid-area: content;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--space-48);
+    max-width: none;
+    margin: 0;
+    padding: var(--space-48) calc(var(--space-m) * 3) calc(var(--space-m) * 3);
+  }
+
+  .venue--split .venue__intro {
+    max-width: none;
+    width: 100%;
   }
 }

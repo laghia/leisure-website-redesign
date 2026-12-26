@@ -552,3 +552,188 @@ input.cta-footer__field-value:focus-visible {
     margin-top: calc(var(--space-40) - 160px); /* 160px = desktop CTA gap */
   }
 }
+
+/*
+ * Type=Gift — Dining & Bars (Figma 1161:24828 / mobile 1161:24838).
+ * Full-bleed promo image + title / body / button over a bottom fade.
+ */
+.cta-footer--gift .cta-footer__cta {
+  position: relative;
+  justify-content: flex-end;
+  min-height: 560px;
+  padding: var(--space-m) var(--page-gutter-sm);
+  overflow: hidden;
+}
+
+.cta-footer--gift .cta-footer__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta-footer--gift .cta-footer__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.cta-footer--gift .cta-footer__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-midnight) 80%, transparent) 85%
+  );
+}
+
+.cta-footer--gift .cta-footer__promo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: 476px;
+}
+
+.cta-footer--gift .cta-footer__display {
+  font-family: var(--text-h1-family);
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.cta-footer--gift .cta-footer__body {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-on-media);
+}
+
+.cta-footer--gift .cta-footer__actions {
+  display: flex;
+  align-items: center;
+}
+
+.cta-footer--gift .cta-footer__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .cta-footer--gift .cta-footer__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta-footer--gift .cta-footer__cta {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0;
+    padding: calc(var(--space-m) * 3);
+  }
+
+  .cta-footer--gift .cta-footer__promo {
+    gap: var(--space-s);
+  }
+}
+
+/*
+ * Type=Book table — Number One (Figma 1161:24849).
+ * Light surface; display “Book a table.” + Date/Time/Guests strip.
+ */
+.cta-footer--table .cta-footer__cta {
+  gap: var(--space-80);
+  padding: var(--space-80) var(--page-gutter-sm);
+}
+
+.cta-footer--table .cta-footer__display {
+  font-family: var(--text-display-family);
+  font-weight: var(--text-display-weight);
+  font-size: var(--text-display-size);
+  line-height: var(--text-display-line-height);
+  letter-spacing: var(--text-display-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.cta-footer--table .cta-footer__form--table {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "fields"
+    "submit"
+    "note";
+  gap: var(--space-40);
+}
+
+.cta-footer--table .cta-footer__form--table .cta-footer__search {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.cta-footer--table .cta-footer__note {
+  grid-area: note;
+  margin: 0;
+  max-width: 832px;
+  opacity: 0.7;
+  font-family: var(--text-caption-family);
+  font-weight: var(--text-caption-weight);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 1024px) {
+  .cta-footer--table .cta-footer__cta {
+    gap: 160px;
+    padding: 88px calc(var(--space-m) * 3);
+  }
+
+  .cta-footer--table .cta-footer__form--table {
+    grid-template-areas:
+      "top top"
+      "fields submit"
+      "bottom bottom"
+      "note note";
+    column-gap: 43px;
+    row-gap: 0;
+  }
+
+  .cta-footer--table .cta-footer__form--table .cta-footer__divider {
+    display: block;
+  }
+
+  .cta-footer--table .cta-footer__form--table .cta-footer__fields {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cta-footer--table .cta-footer__form--table .cta-footer__field {
+    flex: 1 1 auto;
+    border-bottom: 0;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .cta-footer--table .cta-footer__form--table .cta-footer__field-divider {
+    display: block;
+    width: 1px;
+    height: 48px;
+    background-color: color-mix(in srgb, var(--color-deep-navy) 20%, transparent);
+  }
+
+  .cta-footer--table .cta-footer__note {
+    margin-top: var(--space-40);
+  }
+}
