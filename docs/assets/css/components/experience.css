@@ -33,8 +33,10 @@
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  /* pan-x alone traps vertical page scroll on full-bleed touch carousels */
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   cursor: grab;
-  touch-action: pan-x;
 }
 
 .experience__scroller::-webkit-scrollbar {
