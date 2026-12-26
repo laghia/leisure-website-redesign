@@ -64,13 +64,17 @@ export function init(root = document) {
     if (toggle && drawer) {
       setOpen(false);
 
-      toggle.addEventListener("pointerup", (event) => {
+      // Prefer click on <button> — more reliable than pointerup-only on some
+      // mobile browsers (and still fires for mouse, touch, and keyboard).
+      toggle.addEventListener("click", (event) => {
         event.preventDefault();
+        event.stopPropagation();
         setOpen(!drawer.classList.contains("is-open"));
       });
 
-      closeBtn?.addEventListener("pointerup", (event) => {
+      closeBtn?.addEventListener("click", (event) => {
         event.preventDefault();
+        event.stopPropagation();
         setOpen(false);
         toggle.focus();
       });

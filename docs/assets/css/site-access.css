@@ -110,3 +110,8 @@
 body.site-access-locked {
   overflow: hidden;
 }
+
+/* While gated, don't let the page under the dialog steal taps (e.g. hamburger) */
+body.site-access-locked > *:not(.site-access) {
+  pointer-events: none;
+}

@@ -238,13 +238,20 @@
   color: var(--color-text-primary);
   transform: translateX(100%);
   visibility: hidden;
+  pointer-events: none;
   transition: transform 0.28s ease, visibility 0.28s;
+}
+
+/* `.nav__drawer { display:flex }` must not override the hidden attribute */
+.nav__drawer[hidden] {
+  display: none;
 }
 
 .nav__drawer[data-open="true"],
 .nav__drawer.is-open {
   transform: translateX(0);
   visibility: visible;
+  pointer-events: auto;
 }
 
 /*
