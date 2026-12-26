@@ -92,6 +92,12 @@
   padding-inline: var(--space-24);
 }
 
+.editorial__intro > .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: var(--space-xs);
+}
+
 .editorial__title,
 .editorial__card-title {
   margin: 0;
@@ -253,6 +259,52 @@
  */
 .editorial__card--awards {
   gap: var(--space-48);
+}
+
+/* Review card — Cobram Type=Review (quote + link, no badges) */
+.editorial__card--review {
+  gap: var(--space-24);
+}
+
+.editorial__quote {
+  margin: 0;
+}
+
+.editorial__quote p {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/* Certification card — Cobram Type=Certification (logo instead of awards)
+ * Figma 1161:24875 — text → logo gap 48; row items-center; logo strip 1448×292 */
+.editorial__card--certification {
+  gap: var(--space-48);
+  justify-content: flex-start;
+}
+
+.editorial__cert-logo {
+  display: block;
+  width: 100%;
+  max-width: 397px;
+  height: auto;
+  aspect-ratio: 1448 / 292;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (min-width: 1024px) {
+  .editorial--certification .editorial__row:has(.editorial__card) {
+    align-items: center;
+  }
+
+  .editorial--certification .editorial__card--certification {
+    max-width: 503px;
+  }
 }
 
 .editorial__card-text {

@@ -12,6 +12,10 @@ export function init(root = document) {
     const closeBtn = nav.querySelector("[data-nav-close]");
     const linksRow = nav.querySelector(".nav__row--links");
     const links = nav.querySelector(".nav__links");
+    const switcher = nav.querySelector("[data-nav-switcher]");
+    const switcherMenu = switcher
+      ? nav.querySelector(`#${switcher.getAttribute("aria-controls")}`)
+      : null;
 
     const setOpen = (open) => {
       if (!toggle || !drawer) return;
@@ -23,9 +27,39 @@ export function init(root = document) {
       document.documentElement.classList.toggle("nav-drawer-open", open);
 
       if (open) {
+        setSwitcherOpen(false);
         (closeBtn || drawer.querySelector("a, button"))?.focus();
       }
     };
+
+    const setSwitcherOpen = (open) => {
+      if (!switcher || !switcherMenu) return;
+      switcher.setAttribute("aria-expanded", open ? "true" : "false");
+      switcherMenu.hidden = !open;
+      nav.classList.toggle("is-switcher-open", open);
+    };
+
+    if (switcher && switcherMenu) {
+      const switcherWrap = switcher.closest(".nav__switcher-wrap") || switcher;
+
+      switcher.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        setSwitcherOpen(switcherMenu.hidden);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || switcherMenu.hidden) return;
+        setSwitcherOpen(false);
+        switcher.focus();
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (switcherMenu.hidden) return;
+        if (switcherWrap.contains(event.target)) return;
+        setSwitcherOpen(false);
+      });
+    }
 
     if (toggle && drawer) {
       setOpen(false);

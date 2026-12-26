@@ -101,9 +101,15 @@ export function init(root = document) {
       if (dotsNav) {
         dotsNav.hidden = !scrollable;
       }
-      // Arrows also hide via CSS below desktop; JS only when nothing to scroll
+      // Rooms toolbars keep arrows in the Figma chrome (disabled when idle).
+      // Other carousels hide arrows entirely when nothing overflows.
       if (arrows) {
-        arrows.hidden = !scrollable;
+        const keepRoomsChrome = arrows.classList.contains("rooms__arrows");
+        if (!keepRoomsChrome) {
+          arrows.hidden = !scrollable;
+        } else {
+          arrows.hidden = false;
+        }
         arrows.setAttribute("data-carousel-scrollable", scrollable ? "true" : "false");
       }
       if (prev) prev.disabled = !scrollable;

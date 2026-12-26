@@ -468,8 +468,15 @@
   height: 32px;
 }
 
-.nav--resort .nav__switcher {
+.nav--resort .nav__switcher-wrap {
+  position: relative;
+  z-index: 130; /* Above .nav__row--links so the menu isn’t covered */
   display: none;
+  min-width: 0;
+}
+
+.nav--resort .nav__switcher {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
   margin: 0;
@@ -486,10 +493,78 @@
   touch-action: manipulation;
 }
 
+.nav--resort .nav__switcher:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 4px;
+}
+
 .nav--resort .nav__switcher-chevron {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  transition: transform 160ms ease;
+}
+
+.nav--resort.is-switcher-open .nav__switcher-chevron {
+  transform: rotate(180deg);
+}
+
+.nav--resort .nav__switcher-menu {
+  position: absolute;
+  top: calc(100% + var(--space-xxs));
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: max(100%, 240px);
+  margin: 0;
+  padding: var(--space-xxs) 0;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--color-border-subtle) 28%, transparent);
+  border-radius: var(--radius-4);
+  background-color: var(--color-midnight);
+  box-shadow: 0 16px 40px color-mix(in srgb, black 55%, transparent);
+}
+
+.nav--resort .nav__switcher-menu[hidden] {
+  display: none;
+}
+
+.nav--resort .nav__switcher-option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xxs) var(--space-s);
+  color: var(--color-text-primary);
+  font-family: var(--text-header-family);
+  font-weight: var(--text-header-weight);
+  font-size: var(--text-header-size);
+  line-height: var(--text-header-line-height);
+  letter-spacing: var(--text-header-letter-spacing);
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.nav--resort .nav__switcher-option[aria-current="page"] {
+  color: var(--color-teal);
+}
+
+.nav--resort .nav__switcher-option:hover,
+.nav--resort .nav__switcher-option:focus-visible {
+  background-color: color-mix(in srgb, var(--color-off-white) 8%, transparent);
+}
+
+.nav--resort .nav__switcher-option:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav--resort .nav__switcher-chevron {
+    transition: none;
+  }
 }
 
 .nav--resort .nav__link--icon {
@@ -508,8 +583,8 @@
   display: inline-flex;
 }
 
-.nav--resort.nav--expanded .nav__switcher {
-  display: inline-flex;
+.nav--resort.nav--expanded .nav__switcher-wrap {
+  display: block;
 }
 
 .nav--resort.nav--expanded .nav__links .nav__link--active {

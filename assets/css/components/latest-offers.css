@@ -582,16 +582,27 @@
     justify-content: center;
     min-width: 0;
     gap: 40px;
-    /* Right inset keeps arrows/dots off the viewport edge (safe touch target) */
-    padding: 120px calc(var(--space-m) * 3) 96px 80px;
+    /* Figma 1161:24872 — pl 80, cards clip at the right viewport edge */
+    padding: 120px 0 96px 80px;
+    overflow: hidden;
+  }
+
+  .latest-offers--split .latest-offers__track {
+    /* Bleed while scrolling; stop with page gutter when the last card is in view */
+    padding-inline-end: calc(var(--space-m) * 3);
   }
 
   .latest-offers--split .latest-offers__carousel-header {
     width: 100%;
-    max-width: 520px;
+    max-width: none;
     margin-bottom: 20px; /* with carousel gap 40 → 60px to cards (Figma) */
-    /* Carousel padding provides the page-edge inset; don't zero it here */
-    padding-inline-end: 0;
+    /* Arrows align to page gutter; cards below still bleed to the edge */
+    padding-inline-end: calc(var(--space-m) * 3);
+  }
+
+  .latest-offers--split .latest-offers__dots {
+    max-width: none;
+    padding-inline-end: calc(var(--space-m) * 3);
   }
 }
 

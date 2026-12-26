@@ -79,7 +79,8 @@
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  /* Per-door focus via --facilities-focus (landscape assets need a subject crop in rails) */
+  object-position: var(--facilities-focus, center center);
 }
 
 /* Mobile bottom fade — Figma 1161:24814 (~358px from bottom) */
@@ -256,21 +257,13 @@
   .facilities__doors {
     display: grid;
     flex: 1 1 auto;
-    grid-template-columns: var(--facilities-open) var(--facilities-rail) var(--facilities-rail) var(--facilities-rail);
+    /* --facilities-cols is set by facilities.js from door order */
+    grid-template-columns: var(
+      --facilities-cols,
+      var(--facilities-open) var(--facilities-rail) var(--facilities-rail) var(--facilities-rail)
+    );
     min-height: 900px;
     transition: grid-template-columns var(--facilities-wipe);
-  }
-
-  .facilities[data-facilities-active="pool"] .facilities__doors {
-    grid-template-columns: var(--facilities-rail) var(--facilities-open) var(--facilities-rail) var(--facilities-rail);
-  }
-
-  .facilities[data-facilities-active="gym"] .facilities__doors {
-    grid-template-columns: var(--facilities-rail) var(--facilities-rail) var(--facilities-open) var(--facilities-rail);
-  }
-
-  .facilities[data-facilities-active="tennis"] .facilities__doors {
-    grid-template-columns: var(--facilities-rail) var(--facilities-rail) var(--facilities-rail) var(--facilities-open);
   }
 
   .facilities__tabs {

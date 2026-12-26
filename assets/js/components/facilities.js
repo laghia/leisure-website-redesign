@@ -30,12 +30,30 @@ function initSection(section) {
   let locked = false;
   let unlockTimer = 0;
 
+  /** Drive desktop column wipe from door order — ids differ per resort. */
+  const syncOpenColumn = (id) => {
+    const openIndex = doors.findIndex(
+      (door) => door.getAttribute("data-facilities-door") === id,
+    );
+    if (openIndex < 0) return;
+
+    section.setAttribute("data-facilities-open-index", String(openIndex + 1));
+
+    const cols = doors
+      .map((_, i) => (i === openIndex ? "var(--facilities-open)" : "var(--facilities-rail)"))
+      .join(" ");
+    section.style.setProperty("--facilities-cols", cols);
+  };
+
   const setOpen = (id, { scrollTab = true, animate = true } = {}) => {
-    if (!id || id === active) return;
+    if (!id) return;
+    // Allow a forced sync on init (animate: false); skip no-ops while animating.
+    if (id === active && animate) return;
     if (locked && animate) return;
 
     active = id;
     section.setAttribute("data-facilities-active", id);
+    syncOpenColumn(id);
 
     if (animate && !reducedMotion()) {
       locked = true;

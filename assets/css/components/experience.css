@@ -222,9 +222,38 @@
 
 .experience__bottom {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-start;
+  gap: var(--space-24);
   width: 100%;
   pointer-events: auto;
+}
+
+/* Activities variant: pinned intro beside the strip (Figma 1161:23534) */
+.experience__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  max-width: 504px;
+  color: var(--color-text-on-media);
+}
+
+.experience__heading {
+  margin: 0;
+  font-family: var(--text-h1-family);
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+}
+
+.experience__lede {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
 }
 
 /* ——— Strip ——— */
@@ -273,6 +302,11 @@
   scroll-snap-align: start;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+/* Static strip icons on single-slide Cobram demos */
+span.experience__strip-item {
+  cursor: default;
 }
 
 .experience__strip-item:not(.is-active, [aria-current="true"]) {
@@ -371,13 +405,27 @@
   }
 
   .experience__bottom {
-    justify-content: flex-end;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .experience__intro {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .experience__strip {
+    flex: 1 1 0;
     justify-content: flex-end;
     gap: var(--space-xxs);
     overflow: visible;
+  }
+
+  /* Surroundings: no intro — strip stays end-aligned */
+  .experience:not(:has(.experience__intro)) .experience__bottom {
+    justify-content: flex-end;
   }
 
   .experience__fade-top {
