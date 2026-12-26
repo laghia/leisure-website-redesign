@@ -1,0 +1,254 @@
+/**
+ * Section/Holiday types — Figma 1161:24380
+ * Web instance 1161:21387 / Mobile 1161:21400
+ * Left (web) / top (mobile) media + intro; right / below holiday-type grid.
+ */
+
+.holiday-types {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+  overflow: hidden;
+}
+
+.holiday-types__media {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  min-height: 512px;
+  overflow: hidden;
+}
+
+.holiday-types__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Mobile scrims — Figma 1161:24464 / 24465 */
+.holiday-types__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 30%,
+      color-mix(in srgb, var(--color-surface-page) 90%, transparent) 100%
+    ),
+    linear-gradient(
+      to top,
+      transparent 30%,
+      color-mix(in srgb, var(--color-surface-page) 90%, transparent) 100%
+    );
+}
+
+.holiday-types__intro {
+  position: absolute;
+  z-index: 2;
+  left: var(--page-gutter-sm);
+  right: var(--page-gutter-sm);
+  bottom: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  max-width: 354px;
+}
+
+.holiday-types__title {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-inverse);
+}
+
+.holiday-types__body {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  color: color-mix(in srgb, var(--color-text-inverse) 85%, transparent);
+}
+
+.holiday-types__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-40) var(--page-gutter-sm) var(--space-m);
+  background-color: var(--color-surface-page);
+}
+
+.holiday-types__heading {
+  margin: 0;
+  width: 100%;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.holiday-types__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 150px));
+  column-gap: var(--space-40);
+  row-gap: var(--space-40);
+  justify-content: center;
+  width: 100%;
+  max-width: 380px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.holiday-types__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxs);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs);
+  color: var(--color-text-primary);
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.holiday-types__tile:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.holiday-types__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.holiday-types__label {
+  margin: 0;
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 768px) {
+  .holiday-types__intro {
+    left: var(--page-gutter-lg);
+  }
+
+  .holiday-types__panel {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .holiday-types {
+    flex-direction: row;
+    height: 900px;
+    min-height: 900px;
+    max-height: 900px;
+  }
+
+  .holiday-types__media {
+    flex: 0 0 51.74%;
+    width: 51.74%;
+    min-height: 0;
+    height: 100%;
+  }
+
+  /* Web fades — 1161:24384 / 24385 */
+  .holiday-types__scrim {
+    background:
+      linear-gradient(
+        178.5deg,
+        transparent 37%,
+        color-mix(in srgb, var(--color-surface-page) 60%, transparent) 84%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-surface-page) 40%, transparent) 0%,
+        transparent 85%
+      );
+  }
+
+  .holiday-types__intro {
+    left: 4.72%;
+    right: auto;
+    bottom: auto;
+    top: 606px;
+    width: 471px;
+    max-width: 471px;
+    gap: var(--space-s);
+  }
+
+  .holiday-types__title {
+    font-size: 48px;
+    color: var(--color-warm-sand);
+  }
+
+  .holiday-types__body {
+    font-size: var(--text-body-1-size);
+    line-height: var(--text-body-1-line-height);
+    color: var(--color-warm-sand);
+  }
+
+  .holiday-types__panel {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: var(--space-68);
+    height: 100%;
+    padding: 158px 4.38% 0;
+  }
+
+  .holiday-types__heading {
+    font-size: 32px;
+  }
+
+  .holiday-types__grid {
+    grid-template-columns: repeat(2, minmax(0, 190px));
+    max-width: 460px;
+    column-gap: 0;
+    justify-content: space-between;
+    row-gap: var(--space-80);
+  }
+
+  .holiday-types__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .holiday-types__label {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .holiday-types__intro {
+    left: 68px;
+  }
+}

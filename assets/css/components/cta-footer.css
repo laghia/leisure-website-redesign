@@ -87,12 +87,20 @@
   touch-action: manipulation;
 }
 
+/* Hero / Book cue fields — same chrome, button semantics */
+button.cta-footer__field {
+  margin: 0;
+  padding-inline: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
 .cta-footer__field-text {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: var(--space-xxxs);
   min-width: 0;
-  width: 100%;
 }
 
 .cta-footer__field-label {
@@ -105,6 +113,7 @@
 }
 
 .cta-footer__field-value {
+  display: block;
   font-family: var(--text-label-family);
   font-weight: var(--text-label-weight);
   font-size: var(--text-label-size);
@@ -123,7 +132,8 @@ input.cta-footer__field-value {
   outline: none;
 }
 
-input.cta-footer__field-value::placeholder {
+input.cta-footer__field-value::placeholder,
+.cta-footer__field-value--placeholder {
   color: var(--color-text-primary);
   opacity: 0.4;
 }
@@ -349,6 +359,7 @@ input.cta-footer__field-value:focus-visible {
     min-height: 48px;
     padding-block: 0;
     border-bottom: none;
+    justify-content: space-between;
   }
 
   .cta-footer__field-divider {
@@ -368,7 +379,8 @@ input.cta-footer__field-value:focus-visible {
     white-space: nowrap;
   }
 
-  input.cta-footer__field-value::placeholder {
+  input.cta-footer__field-value::placeholder,
+  .cta-footer__field-value--placeholder {
     opacity: 0.6;
   }
 }
@@ -419,5 +431,124 @@ input.cta-footer__field-value:focus-visible {
   .cta-footer__cta,
   .cta-footer__footer {
     padding-inline: calc(var(--space-m) * 3);
+  }
+}
+
+/* Hero booking cues — same strip, no newsletter checks row */
+.cta-footer__form.hero__booking-form {
+  grid-template-areas:
+    "fields"
+    "submit";
+  gap: var(--space-m);
+}
+
+@container cta-form (min-width: 720px) {
+  .cta-footer__form.hero__booking-form {
+    grid-template-areas:
+      "top top"
+      "fields submit"
+      "bottom bottom";
+    column-gap: 43px;
+    row-gap: 0;
+  }
+
+  .cta-footer__form.hero__booking-form .cta-footer__divider--bottom {
+    margin-bottom: 0;
+  }
+}
+
+/*
+ * Type=Book — Resorts hub (Figma 1161:21394 / 1161:21407).
+ * Booking cue fields + Search, fineprint after the strip, no checks.
+ */
+.cta-footer__form.cta-footer__form--book {
+  grid-template-areas:
+    "top"
+    "fields"
+    "submit"
+    "note";
+  gap: 0;
+}
+
+.cta-footer__form--book .cta-footer__divider--top {
+  display: block;
+}
+
+.cta-footer__form--book .cta-footer__field {
+  border-bottom-color: color-mix(in srgb, var(--color-border-subtle) 20%, transparent);
+}
+
+.cta-footer__form--book .cta-footer__field:last-child {
+  border-bottom-color: transparent;
+}
+
+.cta-footer__form--book .cta-footer__search {
+  margin-top: var(--space-24);
+}
+
+.cta-footer__form--book .cta-footer__note,
+.cta-footer__form--book .cta-footer__fineprint {
+  grid-area: note;
+  margin-top: var(--space-s);
+}
+
+/* Note placed after the form: pull it back from the display→form gap */
+.cta-footer--book .cta-footer__form + .cta-footer__note,
+.cta-footer--book .cta-footer__form + .cta-footer__fineprint {
+  margin-top: calc(var(--space-s) - var(--space-m));
+}
+
+@container cta-form (min-width: 720px) {
+  .cta-footer__form.cta-footer__form--book {
+    grid-template-areas:
+      "top top"
+      "fields submit"
+      "bottom bottom"
+      "note note";
+    column-gap: 43px;
+  }
+
+  .cta-footer__form--book .cta-footer__divider--bottom {
+    margin-bottom: 0;
+  }
+
+  /* Size to content so the longer Rate value gets more room than Dates */
+  .cta-footer__form--book .cta-footer__field {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .cta-footer__form--book .cta-footer__field:not(:first-child) {
+    padding-inline: var(--space-s);
+  }
+
+  .cta-footer__form--book .cta-footer__field:first-child {
+    padding-inline-end: var(--space-s);
+  }
+
+  .cta-footer__form--book .cta-footer__search {
+    margin-top: 0;
+  }
+
+  .cta-footer__form--book .cta-footer__note,
+  .cta-footer__form--book .cta-footer__fineprint {
+    margin-top: var(--space-40);
+  }
+}
+
+@container cta-form (min-width: 1080px) {
+  .cta-footer__form--book .cta-footer__field:not(:first-child) {
+    padding-inline: var(--space-m);
+  }
+
+  .cta-footer__form--book .cta-footer__field:first-child {
+    padding-inline-end: var(--space-m);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta-footer--book .cta-footer__form + .cta-footer__note,
+  .cta-footer--book .cta-footer__form + .cta-footer__fineprint {
+    margin-top: calc(var(--space-40) - 160px); /* 160px = desktop CTA gap */
   }
 }

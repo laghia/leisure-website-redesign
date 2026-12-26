@@ -35,7 +35,10 @@
   --space-s: 16px;
   --space-24: 24px; /* Mobile drawer gutter (Figma 1311:23898) */
   --space-m: 32px;
+  --space-40: 40px; /* Holiday types panel / mobile grid gap */
   --space-48: 48px; /* Mobile drawer header offset (Figma 1311:23900) */
+  --space-68: 68px; /* Holiday types heading → grid (web) */
+  --space-80: 80px; /* Holiday types desktop grid row gap */
   --space-8: 8px; /* Spacing/8 alias; prefer --space-xxs */
 
   /* ——— Radius / border ——— */
@@ -66,7 +69,7 @@
   --font-display: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* ——— Type scale: mobile-first (Mobile/*), overridden at --bp-lg ——— */
+  /* ——— Type scale: mobile-first (Mobile/*), overridden at --bp-md (~750px) ——— */
 
   /*
    * Letter-spacing: Figma values like -2 / -1 / -3 are PERCENT of font-size
@@ -179,8 +182,8 @@
   --text-footer-letter-spacing: 0;
 }
 
-/* Web type scale (Web/*) from --bp-lg / 1024px */
-@media (min-width: 1024px) {
+/* Web type scale (Web/*) from --bp-md / 768px (near 750px; was --bp-lg) */
+@media (min-width: 768px) {
   :root {
     /* Web/Display */
     --text-display-size: 112px;

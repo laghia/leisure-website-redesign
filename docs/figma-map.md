@@ -15,8 +15,8 @@ Section: [Travel and experiences](https://www.figma.com/design/UpGtgbdLsgJOFq4u1
 | Frame | Size | Node link | Mapped file | Notes |
 |---|---|---|---|---|
 | Mobile/Travel & Experiences | 402 × 7066 | [1161:21372](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21372) | `travel-experiences.html` | Same page, mobile width |
-| Web/RACV Resorts | 1440 × 9000 | [1161:21384](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21384) | | Full-page web |
-| Mobile/RACV Resorts | 402 × 10049 | [1161:21396](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21396) | | Full-page mobile |
+| Web/RACV Resorts | 1440 × 9000 | [1161:21384](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21384) | `travel-experiences/resorts.html` | Hub composed end-to-end (Facilities skipped) |
+| Mobile/RACV Resorts | 402 × 10049 | [1161:21396](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21396) | `travel-experiences/resorts.html` | Same page, responsive |
 | Group 1000011140 | 180 × 852 | [1161:21409](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21409) | — | Annotation |
 | Group 1000011141 | 180 × 852 | [1161:21413](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21413) | — | Annotation |
 | Group 1000011160 | 180 × 852 | [1161:21417](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21417) | — | Annotation |
@@ -60,11 +60,12 @@ One CSS (and JS when interactive) module per Figma `Section/*`. Variants via BEM
 | Text link (atom) | `text-link.css` | — | `assets/css/components/text-link.css` | T&E |
 | Section/Nav | `nav.css` + `nav.js` | Travel Dark Web [1161:21553](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21553) (1440×144); Mobile compact via fit-switch; **Mobile drawer** T&E Not Logged In [1311:23898](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23898) (board [1311:23975](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23975)); Logged In [1311:23863](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23863) / Resort [1311:23826](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1311-23826) later | `assets/css/components/nav.css`, `assets/js/components/nav.js`, `assets/icons/cross.svg` | T&E |
 | Section/Hero | `hero.css` | Resorts / Travel & Experiences / Dining & Bars / Restaurant | `assets/css/components/hero.css` (T&E only) | T&E (T&E type) |
-| Section/Editorial | `editorial.css` | Intro / Review / Certification / Dining | | later (+ Travel news map) |
+| Section/Editorial | `editorial.css` | Dining on Resorts: [1161:21390](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21390) / Mobile [1161:21403](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21403) | `assets/css/components/editorial.css` | Resorts hub |
 | Section/Story | `story.css` | Chef / Quote left / Quote right / Gallery | | later |
 | Section/Banner | `banner.css` | — | | later |
 | Section/Card grid | `card-grid.css` | — | `assets/css/components/card-grid.css` | T&E |
-| Section/Stay | `stay.css` | property content | | later |
+| Section/Stay | `stay.css` + `stay.js` | Block/Stay [1161:22619](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-22619) — Cape Schanck / Cobram / Torquay designed; other resorts selectable with fallback imagery | `assets/css/components/stay.css`, `assets/js/components/stay.js` | Resorts hub |
+| Section/Hero (Resorts) | `hero.css` `--resorts` | Web [1161:21385](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21385) / Mobile [1161:21398](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21398) booking strip | `assets/css/components/hero.css` | Resorts hub |
 | Section/Rooms | `rooms.css` | Rooms / Cards | | later |
 | Section/Dining tiles | `dining-tiles.css` | — | | later |
 | Section/Venue | `venue.css` | Stacked / Split | | later |
@@ -72,14 +73,15 @@ One CSS (and JS when interactive) module per Figma `Section/*`. Variants via BEM
 | Section/Experience | `experience.css` + carousel JS | Activities / Surroundings | | later |
 | Section/Facilities | `facilities.css` | — | | later |
 | Section/Feature list | `feature-list.css` | AI Planner T&E: [Web 1161:21547](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21547) / [Mobile 1161:21377](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21377); assets `ai-planner.png` + `ai-planner-mobile.png` | `assets/css/components/feature-list.css` | T&E |
-| Section/Golf | `golf.css` | — | | later |
-| Section/Events | `events.css` | — | | later |
-| Section/Featured offers | `featured-offers.css` + `carousel.js` | [1161:23874](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-23874) Default / Holidays / Carousel (light later). Holidays on T&E: [Web 1161:24041](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24041) / [Mobile 1161:24084](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24084). Arrows/dots only when track overflows. | `assets/css/components/featured-offers.css` | T&E |
+| Section/Golf | `golf.css` | Web [1161:21388](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21388) / Mobile [1161:21401](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21401) | `assets/css/components/golf.css` | Resorts hub — film asset needs proper Figma export |
+| Section/Events | `latest-offers.css` | Web [1161:21391](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21391) — same as Latest offers default, 2 tiles | `assets/css/components/latest-offers.css` | Resorts hub — no `events.css` |
+| Section/Featured offers | `featured-offers.css` + `carousel.js` | [1161:23874](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-23874) Default / Holidays / Carousel (light later). Holidays on T&E: [Web 1161:24041](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24041) / [Mobile 1161:24084](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24084). Resorts Default: [1161:21392](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21392). Arrows/dots only when track overflows. | `assets/css/components/featured-offers.css` | T&E + Resorts |
 | Section/Latest offers | `latest-offers.css` | Default / Split | `assets/css/components/latest-offers.css` | T&E |
 | Section/Offer detail | `offer-detail.css` | — | | later |
-| Section/Holiday types | `holiday-types.css` | — | | later |
-| Section/CTA + Footer | `cta-footer.css` | Book / Newsletter / Gift | `assets/css/components/cta-footer.css` (Book) | T&E |
-| Section/One Spa (Travel news) | `latest-offers.css` (`.latest-offers--split`) | Latest offers Type=Split | `assets/css/components/latest-offers.css` | T&E — not a new component |
+| Section/Holiday types | `holiday-types.css` | Web [1161:21387](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21387) / Mobile [1161:21400](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21400); source [1161:24380](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-24380) | `assets/css/components/holiday-types.css` | Resorts hub |
+| Section/CTA + Footer | `cta-footer.css` | Book / Newsletter / Gift. Resorts Book: [1161:21394](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21394) via `.cta-footer--book` | `assets/css/components/cta-footer.css` | T&E (Newsletter) + Resorts (Book) |
+| Section/One Spa | `latest-offers.css` (`.latest-offers--split`) | Resorts [1161:21389](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21389); Travel news on T&E also uses Split | `assets/css/components/latest-offers.css` | Resorts + T&E — not a new component |
+| Section/RACV Club | `venue.css` (stacked) | Web [1161:21393](https://www.figma.com/design/UpGtgbdLsgJOFq4u1F4R2R/Future-state-explorations?node-id=1161-21393) — Figma Venue stacked | `assets/css/components/venue.css` | Resorts hub |
 
 ### Travel & Experiences build order
 

@@ -113,7 +113,9 @@
   -webkit-overflow-scrolling: touch;
   list-style: none;
   margin: 0;
+  /* End inset matches page gutter when the last card is in view / no overflow */
   padding: 0;
+  padding-inline-end: var(--page-gutter-sm);
 }
 
 .latest-offers__card {
@@ -263,6 +265,13 @@
 .latest-offers__feature-copy .latest-offers__title,
 .latest-offers__feature-copy .latest-offers__body {
   color: var(--color-text-on-media);
+}
+
+.latest-offers__feature-copy > img {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: 216px;
 }
 
 .latest-offers__feature-copy > .text-link {
@@ -533,6 +542,10 @@
   .latest-offers:not(.latest-offers--split) .latest-offers__carousel {
     max-width: none;
     margin-inline: 0;
+  }
+
+  .latest-offers:not(.latest-offers--split) .latest-offers__track {
+    padding-inline-end: calc(var(--space-m) * 3); /* 96 — align last card to page gutter */
   }
 
   .latest-offers__card {

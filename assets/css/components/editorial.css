@@ -1,0 +1,218 @@
+/**
+ * Section/Editorial — Dining layout variant (Resorts hub).
+ * Web 1161:21390 / Mobile 1161:21403
+ * Row 1: .editorial__intro + .editorial__media
+ * Row 2: .editorial__media + .editorial__card
+ */
+
+.editorial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.editorial__row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* Default media = inset card image (row 2) */
+.editorial__media {
+  position: relative;
+  margin: 0 var(--space-24);
+  aspect-ratio: 354 / 200;
+  overflow: hidden;
+}
+
+.editorial__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.editorial__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Row 1 media: full-bleed, shown above the intro on small screens */
+.editorial__intro ~ .editorial__media {
+  order: -1;
+  height: 557px;
+  margin-inline: 0;
+  aspect-ratio: auto;
+}
+
+.editorial__intro ~ .editorial__media::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 341px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    var(--color-surface-page) 100%
+  );
+}
+
+/* Intro overlaps the faded foot of the image (Figma 557px media, text at 440px) */
+.editorial__intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: -117px;
+  padding-inline: var(--space-24);
+}
+
+.editorial__title,
+.editorial__card-title {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--color-text-primary);
+}
+
+.editorial__title {
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+}
+
+/* Works as a single <p> or a wrapper around several paragraphs */
+.editorial__body {
+  margin: 0;
+  max-width: var(--content-copy-max);
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-primary);
+}
+
+.editorial__body p {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.editorial__body p + p {
+  margin-top: 1.5em;
+}
+
+.editorial__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--space-24) + var(--space-xxxs)) var(--space-24) 0;
+}
+
+.editorial__card-title {
+  font-weight: var(--text-h3-weight);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+
+.editorial__card-body {
+  margin: 0;
+  max-width: var(--content-copy-max);
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  color: var(--color-text-primary);
+}
+
+.editorial__card .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+@media (min-width: 1024px) {
+  .editorial {
+    justify-content: space-between;
+    gap: var(--space-m);
+    min-height: 900px;
+  }
+
+  .editorial__row {
+    flex-direction: row;
+  }
+
+  .editorial__media {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 380px;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Row 1: 708 × 460 of 1440, flush right */
+  .editorial__intro ~ .editorial__media {
+    order: 0;
+    flex: 0 0 49.17%;
+    height: 460px;
+    margin-inline-start: auto;
+  }
+
+  .editorial__intro ~ .editorial__media::after {
+    display: none;
+  }
+
+  .editorial__intro {
+    flex: 0 1 calc(503px + var(--space-m) * 4);
+    gap: var(--space-s);
+    min-width: 0;
+    margin-top: 0;
+    padding: calc(var(--space-m) * 3) var(--space-m) 0 calc(var(--space-m) * 3);
+  }
+
+  /* Row 2: image flush left, card inset 96px from the right */
+  .editorial__media + .editorial__card {
+    flex: 0 0 min(503px, 40%);
+  }
+
+  .editorial__row:has(.editorial__card) {
+    align-items: center;
+    column-gap: 17.86%; /* 240px of the 1344px content box */
+    box-sizing: border-box;
+    padding-inline-end: calc(var(--space-m) * 3);
+  }
+
+  .editorial__card {
+    gap: var(--space-s);
+    padding: 0;
+  }
+
+  .editorial__card-title {
+    font-weight: var(--text-h2-weight);
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-line-height);
+    letter-spacing: var(--text-h2-letter-spacing);
+  }
+
+  .editorial__card-body {
+    font-size: var(--text-body-1-size);
+    line-height: var(--text-body-1-line-height);
+  }
+}

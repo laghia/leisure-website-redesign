@@ -1,0 +1,246 @@
+/**
+ * Section/Venue — Stacked variant, used for RACV Club on the Resorts hub.
+ * Web 1161:21393 / Mobile 1161:21406
+ * Media row (feature + promo) over content bar (intro + button).
+ */
+
+.venue {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+.venue__media {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.venue__feature {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+}
+
+.venue__feature picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.venue__feature .venue__still,
+.venue__feature .venue__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.venue__feature .venue__video {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue__feature .venue__video {
+    display: none;
+  }
+}
+
+.venue__fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 320px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-midnight) 60%, transparent) 85%
+  );
+}
+
+/* Mobile promo: image with copy below (no overlay) */
+.venue__promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+.venue__promo > img,
+.venue__promo > picture,
+.venue__promo > picture img {
+  display: block;
+  width: 100%;
+  height: 314px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.venue__promo .venue__fade {
+  display: none;
+}
+
+.venue__promo-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-24) var(--space-24) 0;
+}
+
+.venue__promo-title {
+  margin: 0;
+  font-family: var(--text-h4-family);
+  font-weight: var(--text-h4-weight);
+  font-size: var(--text-h4-size);
+  line-height: var(--text-h4-line-height);
+  letter-spacing: var(--text-h4-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.venue__promo-copy .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+.venue__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-24) var(--space-24) var(--space-m);
+}
+
+.venue__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  max-width: 680px;
+}
+
+.venue__title {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.venue__body {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-body-1-weight);
+  font-size: var(--text-body-1-size);
+  line-height: var(--text-body-1-line-height);
+  color: var(--color-text-primary);
+}
+
+.venue__actions {
+  display: flex;
+  align-items: center;
+}
+
+.venue__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .venue__content {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .venue__promo-copy {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .venue__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .venue {
+    min-height: 900px;
+  }
+
+  .venue__media {
+    flex-direction: row;
+    height: 572px;
+  }
+
+  .venue__feature {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .venue__feature .venue__fade {
+    height: 378px;
+  }
+
+  .venue__promo {
+    flex: 1 1 0;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 520px;
+    height: 100%;
+    padding: var(--space-40);
+  }
+
+  .venue__promo > img,
+  .venue__promo > picture,
+  .venue__promo > picture img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .venue__promo .venue__fade {
+    display: block;
+    height: 324px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-midnight) 80%, transparent) 85%
+    );
+  }
+
+  .venue__promo-copy {
+    gap: var(--space-s);
+    max-width: 384px;
+    padding: 0;
+  }
+
+  .venue__content {
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-48) calc(var(--space-m) * 3);
+  }
+
+  .venue__actions {
+    flex-shrink: 0;
+  }
+}

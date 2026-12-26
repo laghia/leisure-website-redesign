@@ -1,6 +1,7 @@
 /**
- * Hero — Travel & Experiences only (Figma Type=Travel & Experiences).
- * Full-bleed image, headline + body, bottom quick-link tiles.
+ * Hero — Figma Section/Hero.
+ * --travel: T&E quick-link tiles (1161:21544 / mobile).
+ * --resorts: Resorts hub booking strip (1161:21385 / 1161:21398).
  */
 
 .hero {
@@ -363,6 +364,152 @@
 
 @media (min-width: 1440px) {
   .hero--travel {
+    padding-inline: calc(var(--space-m) * 3);
+  }
+}
+
+/*
+ * Resorts hub — booking search strip (functional cues only).
+ * Mobile: stacked fields (1161:21398). Desktop: horizontal bar (1161:21385).
+ */
+.hero--resorts {
+  min-height: 874px;
+  padding: 0 var(--page-gutter-sm) 60px;
+}
+
+/*
+ * Resorts fades — Figma Mobile 1161:21983 / Film+wash 1161:21943
+ * Strong bottom wash so booking fields stay readable on the photo.
+ */
+.hero--resorts .hero__gradient--top {
+  inset: auto;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 240px;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page) 0%,
+    var(--color-surface-page) 38%,
+    transparent 100%
+  );
+}
+
+.hero--resorts .hero__gradient--bottom {
+  inset: auto;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  z-index: 2;
+  /* Full-frame scrim + lower band (1161:21986 / 21987) */
+  background:
+    linear-gradient(
+      180.8deg,
+      transparent 0.3%,
+      color-mix(in srgb, var(--color-surface-page) 80%, transparent) 44%
+    ),
+    linear-gradient(
+      to top,
+      var(--color-surface-page) 0%,
+      transparent 252px
+    );
+}
+
+.hero--resorts .hero__content {
+  gap: var(--space-m);
+}
+
+.hero--resorts .hero__text,
+.hero--resorts .hero__copy {
+  gap: var(--space-xxs);
+  width: min(100%, var(--content-stack-max));
+  max-width: var(--content-stack-max);
+}
+
+/*
+ * Booking strip — reuse CTA + Footer form chrome (cta-footer.css).
+ * Wrapper is the container query root (same pattern as .cta-footer__cta).
+ */
+.hero__booking {
+  width: 100%;
+  max-width: var(--content-stack-max);
+  align-self: flex-start;
+  container-type: inline-size;
+  container-name: cta-form;
+}
+
+
+@media (min-width: 768px) {
+  .hero--resorts {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  /* Stretch with content once past the mobile stack width */
+  .hero__booking {
+    max-width: none;
+    align-self: stretch;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Web/RACV Resorts hero — 1440×900; film from y≈166 under nav */
+  .hero--resorts {
+    height: 900px;
+    min-height: 900px;
+    max-height: 900px;
+    padding: 0 calc(var(--space-m) * 3) 80px;
+  }
+
+  .hero--resorts .hero__media img {
+    top: 166px;
+    height: calc(100% - 166px);
+    object-position: center;
+  }
+
+  /* Top fade 1161:21982 — 246px from film top (y=166) */
+  .hero--resorts .hero__gradient--top {
+    top: 166px;
+    height: 246px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0%,
+      transparent 100%
+    );
+  }
+
+  /*
+   * Film bottom wash 1161:21943 —
+   * transparent @ 24.5% → midnight @ 74.6% of the film area.
+   */
+  .hero--resorts .hero__gradient--bottom {
+    top: 166px;
+    bottom: 0;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      transparent 24.5%,
+      var(--color-surface-page) 74.6%
+    );
+  }
+
+  .hero--resorts .hero__content {
+    gap: 48px;
+    max-width: 1344px;
+  }
+
+  .hero--resorts .hero__text,
+  .hero--resorts .hero__copy {
+    gap: var(--space-s);
+    width: min(100%, 456px);
+    max-width: 456px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero--resorts {
     padding-inline: calc(var(--space-m) * 3);
   }
 }

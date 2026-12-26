@@ -34,6 +34,22 @@
 }
 
 /**
+ * Resorts hub — Mobile/RACV Resorts stacks sections with 80px gaps
+ * (Figma 1161:21396). Web frames abut (1161:21384), so gap clears at --bp-lg.
+ */
+.page--resorts main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-80);
+}
+
+@media (min-width: 1024px) {
+  .page--resorts main {
+    gap: 0;
+  }
+}
+
+/**
  * Minimal stack utility — vertical rhythm with token gap.
  * Prefer component-specific layouts when building sections.
  */

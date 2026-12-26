@@ -1,0 +1,544 @@
+/**
+ * Section/Stay — Resorts hub explorer (Figma 1161:22619).
+ * Desktop: state list + detail panel over full-bleed image.
+ * Mobile: heading + picker field + detail over image.
+ * Interactive property swap via stay.js (data-stay).
+ */
+
+/* Mobile Section/Stay — Figma 1161:21399 */
+.stay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 876px;
+  padding: 0 var(--space-24) var(--space-40);
+  /* Clip media only via .stay__media; keep copy from being cropped on resize */
+  overflow: visible;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+}
+
+/* Background image — absolute bottom, h=800 (1161:22706) */
+.stay__media {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  height: 800px;
+  overflow: hidden;
+}
+
+.stay__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.stay__media img.is-visible {
+  opacity: 1;
+}
+
+.stay.is-fading-copy .stay__detail {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stay__media img,
+  .stay__detail {
+    transition: none;
+  }
+}
+
+/*
+ * Top fade — 1161:22707
+ * Figma: absolute bottom, h=430, scaleY(-1) of
+ *   linear-gradient(to bottom, #000a1e → transparent)
+ */
+.stay__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 430px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page),
+    transparent
+  );
+  transform: scaleY(-1);
+}
+
+/*
+ * Scrim — 1161:22708
+ * Figma: bottom: 459px, h=341, rotate(180) scaleX(-1) of
+ *   linear-gradient(to bottom, transparent from 30% → #000a1e)
+ */
+.stay__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 459px;
+  z-index: 1;
+  height: 341px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 30%,
+    var(--color-surface-page) 100%
+  );
+  transform: rotate(180deg) scaleX(-1);
+  transform-origin: center;
+}
+
+.stay__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: 100%;
+  max-width: var(--content-max);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.stay__heading {
+  margin: 0;
+  max-width: 22ch;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.stay__eyebrow {
+  margin: 0 0 var(--space-xxs);
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+/* Mobile picker (replaces full list below lg) */
+.stay__picker {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stay__picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xxs);
+  width: 100%;
+  min-height: 44px;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-warm-sand) 40%, transparent);
+}
+
+.stay__picker-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  min-width: 0;
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-teal);
+}
+
+.stay__picker-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.stay__picker-chevron {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-warm-sand);
+}
+
+/* Desktop list — hidden on mobile */
+.stay__list {
+  display: none;
+}
+
+.stay__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stay__group + .stay__group {
+  margin-top: var(--space-m);
+}
+
+.stay__group-label {
+  margin: 0;
+  padding: 0 0 var(--space-xxxs);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-warm-sand) 35%, transparent);
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+/* Figma tab items 1161:22645 — column gap 8px; row hugs 16/1.2 type */
+.stay__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs); /* 8px */
+  margin: 0;
+  padding: var(--space-xxs) 0 0; /* 8px under group label (panel py) */
+  list-style: none;
+  opacity: 0.8;
+}
+
+.stay__item {
+  margin: 0;
+  padding: 0;
+}
+
+.stay__item-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Keep 8px visual stack; expand hit area to ≥44px */
+.stay__item-btn::before {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
+.stay__item-btn.is-active {
+  color: var(--color-teal);
+}
+
+.stay__item-icon {
+  display: none;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.stay__item-btn.is-active .stay__item-icon {
+  display: block;
+}
+
+/* Active row: icon + 8px pad on label (Figma 1161:22649) */
+.stay__item-btn.is-active {
+  gap: 0;
+}
+
+.stay__item-btn.is-active > span {
+  padding-inline: var(--space-xxs);
+}
+
+.stay__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: var(--content-stack-max);
+  min-width: 0;
+  transition: opacity 0.28s ease;
+}
+
+.stay__title {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  overflow-wrap: break-word;
+}
+
+.stay__body {
+  margin: 0;
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  overflow-wrap: break-word;
+}
+
+.stay__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  min-height: 44px;
+  color: var(--color-teal);
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.stay__explore-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Mobile resort menu panel (opened from picker) */
+.stay__menu {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-m) var(--space-24);
+  overflow-y: auto;
+  background-color: var(--color-surface-page);
+  color: var(--color-text-primary);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.28s ease, visibility 0.28s;
+}
+
+.stay__menu.is-open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.stay__menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-bottom: var(--space-m);
+}
+
+.stay__menu-title {
+  margin: 0;
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.stay__menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-warm-sand);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stay__menu .stay__list {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stay__menu {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .stay {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  /* State list from --bp-md; single dropdown only below 768 */
+  .stay__picker-wrap .stay__eyebrow {
+    display: none; /* Eyebrow sits above the list column */
+  }
+
+  .stay__picker {
+    display: none;
+  }
+
+  .stay__body-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-m);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stay__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    width: 269px;
+    flex: 0 1 269px;
+    min-width: 0;
+  }
+
+  .stay__list::before {
+    content: "Explore our resorts";
+    display: block;
+    margin-bottom: var(--space-s);
+    font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .stay__menu {
+    display: none;
+  }
+
+  /* Fluid detail — Figma caps at 507px; shrink/wrap below that on mid viewports */
+  .stay__detail {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 507px;
+    min-width: 0;
+    gap: var(--space-m);
+  }
+
+  .stay__detail-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stay {
+    height: 900px;
+    min-height: 900px;
+    max-height: 900px;
+    padding: 96px calc(var(--space-m) * 3);
+    overflow: hidden;
+  }
+
+  /* Web film — full-bleed 1440×900 (1161:22626) */
+  .stay__media {
+    inset: 0;
+    height: auto;
+  }
+
+  /* Mobile bottom Top-fade not used on web */
+  .stay__fade {
+    display: none;
+  }
+
+  /*
+   * Web film overlays (Cape Schanck 1161:22626) — exact Figma stops:
+   * linear-gradient(178.8deg, rgba(0,10,30,0.6) 17.35%, transparent 45.694%),
+   * linear-gradient(180deg, transparent 24.5%, rgba(0,10,30,0.6) 74.611%)
+   */
+  .stay__scrim {
+    inset: 0;
+    bottom: auto;
+    height: auto;
+    background:
+      linear-gradient(
+        178.8deg,
+        color-mix(in srgb, var(--color-surface-page) 60%, transparent) 17.35%,
+        transparent 45.694%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 24.5%,
+        color-mix(in srgb, var(--color-surface-page) 60%, transparent) 74.611%
+      );
+  }
+
+  .stay__inner {
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 1248px;
+    min-height: 100%;
+  }
+
+  .stay__top {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 506px;
+  }
+
+  .stay__heading {
+    font-size: 48px;
+    max-width: 506px;
+  }
+
+  .stay__title {
+    font-size: 32px;
+  }
+
+  .stay__body {
+    font-size: 18px;
+  }
+
+  .stay__explore {
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (min-width: 1440px) {
+  .stay {
+    padding-inline: 96px;
+  }
+}
