@@ -1,0 +1,8 @@
+{
+  "base": "/leisure-website-redesign/",
+  "outDir": "docs",
+  "remote": "github",
+  "branch": "main",
+  "repoName": "leisure-website-redesign",
+  "description": "RACV Travel & Experiences prototype (GitHub Pages preview)"
+}

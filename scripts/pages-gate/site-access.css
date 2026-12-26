@@ -1,0 +1,112 @@
+.site-access {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: #f6f5f1;
+  color: #001657;
+  font-family: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.site-access[hidden] {
+  display: none;
+}
+
+.site-access__card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  border: 1px solid rgba(0, 22, 87, 0.15);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 22, 87, 0.08);
+}
+
+.site-access__title {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #001657;
+}
+
+.site-access__intro {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 300;
+  text-align: center;
+  color: #4b5577;
+}
+
+.site-access__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.site-access__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #001657;
+}
+
+.site-access__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid rgba(0, 22, 87, 0.25);
+  border-radius: 8px;
+  background: #fff;
+  color: #001657;
+  font: inherit;
+  font-size: 16px;
+}
+
+.site-access__input:focus {
+  outline: 2px solid #00828c;
+  outline-offset: 0;
+  border-color: #00828c;
+}
+
+.site-access__error {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #c40000;
+}
+
+.site-access__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #00828c;
+  color: #f6f5f1;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.site-access__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+body.site-access-locked {
+  overflow: hidden;
+}

@@ -7,6 +7,12 @@
 node_modules/
 dist/
 
+# GitHub Pages secrets / local env (hash or password)
+.env.pages
+
+# Local Figma comparison screenshots
+assets/images/_*.png
+
 # Compiled Java class files
 *.class
 

@@ -1,0 +1,11 @@
+{
+  "name": "leisure-website-redesign",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pages": "node scripts/build-pages.mjs",
+    "deploy": "node scripts/deploy-pages.mjs",
+    "setup:github": "node scripts/setup-github.mjs",
+    "password:hash": "node scripts/hash-password.mjs"
+  }
+}
