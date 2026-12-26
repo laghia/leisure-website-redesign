@@ -41,7 +41,8 @@
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  /* Figma tiles use object-bottom; override per image via --dining-focus */
+  object-position: var(--dining-focus, center bottom);
 }
 
 .dining-tiles__fade,
@@ -376,7 +377,7 @@
     gap: 0;
     min-height: 536px;
     padding: 0;
-    overflow: visible;
+    overflow: hidden;
     scroll-snap-type: none;
   }
 
@@ -388,6 +389,9 @@
     padding: var(--space-40);
     border-radius: 0;
     scroll-snap-align: none;
+    /* Keep media clipped — adjacent tile photos must not bleed across */
+    overflow: hidden;
+    isolation: isolate;
   }
 
   /* Venue tile fade — web lower-half style */

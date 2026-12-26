@@ -516,3 +516,83 @@
     margin-top: calc(60px - var(--space-80));
   }
 }
+
+/*
+ * Type=Cards — Cobram caravan / site cards (Figma 1161:24868)
+ * Same rooms shell; gallery replaced by two site cards.
+ */
+.rooms--cards .rooms__features {
+  display: none;
+}
+
+.rooms__site-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms__site-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.rooms__site-media {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.rooms__site-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rooms__site-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.rooms__site-title {
+  margin: 0;
+  font-family: var(--text-body-1-family);
+  font-weight: var(--text-label-weight, 500);
+  font-size: var(--text-label-size, 18px);
+  line-height: var(--text-label-line-height, 1.4);
+  color: var(--color-text-primary);
+}
+
+.rooms__site-body {
+  margin: 0;
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  color: var(--color-text-primary);
+}
+
+.rooms__site-card .text-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .rooms__site-cards {
+    flex-direction: row;
+    gap: var(--space-xs);
+  }
+
+  .rooms__site-card {
+    flex: 1 1 0;
+  }
+}
