@@ -718,12 +718,12 @@
     display: grid;
     grid-template-columns: minmax(0, 496px) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
+    /* Figma 1161:24841 Body — 32px between Text and Media; do not reset with gap: 0 */
     column-gap: var(--space-m);
     row-gap: 0;
     align-items: end;
     min-height: 900px;
     padding: 184px 0 0 calc(var(--space-m) * 3);
-    gap: 0;
   }
 
   .hero--venue .hero__breadcrumb {

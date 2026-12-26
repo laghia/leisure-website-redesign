@@ -97,12 +97,22 @@
 .story--quote .story__quote {
   margin: 0;
   max-width: 396px;
-  font-family: var(--text-h2-family);
+  color: var(--color-text-primary);
+}
+
+/* Nested p — override base.css Poppins body; Figma Web/H2 Suisse Regular (1161:24843/24844) */
+.story--quote .story__quote p {
+  margin: 0;
+  font-family: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: var(--text-h2-weight);
   font-size: var(--text-h2-size);
   line-height: var(--text-h2-line-height);
   letter-spacing: var(--text-h2-letter-spacing);
-  color: var(--color-text-primary);
+  color: inherit;
+}
+
+.story--quote .story__quote p + p {
+  margin-top: var(--space-xxs); /* Figma 1161:24844 — 8px between quote lines */
 }
 
 .story--quote .story__media {

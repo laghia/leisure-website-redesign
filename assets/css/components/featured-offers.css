@@ -74,8 +74,7 @@
 .featured-offers__list {
   display: flex;
   align-items: stretch;
-  /* Match Latest offers track gap (24px) */
-  gap: calc(var(--space-s) + var(--space-xxs));
+  gap: var(--space-24); /* Figma Cards row — 24px */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -92,15 +91,16 @@
 .featured-offers__card {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--space-s) + var(--space-xxs)); /* 20px */
+  gap: var(--space-24); /* Photo → copy / title → body → meta */
   flex: 0 0 280px;
   width: 280px;
   scroll-snap-align: start;
   min-width: 0;
 }
 
+/* Figma Copy gap 32px before link = column gap 24 + 8 */
 .featured-offers__card > .text-link {
-  margin-top: auto;
+  margin-top: var(--space-xxs);
 }
 
 .featured-offers__image {
@@ -234,28 +234,34 @@
   .featured-offers {
     justify-content: center;
     align-items: center;
-    gap: 60px;
-    min-height: 900px;
-    padding-block: 0;
-    padding-inline: calc(var(--space-m) * 3); /* 96px — Default web */
+    gap: var(--space-48);
+    min-height: 0;
+    padding-block: var(--space-80); /* Figma 1161:24848 py-80 */
+    padding-inline: calc(var(--space-m) * 3); /* 96px */
     overflow: visible;
   }
 
   /* Holidays: side padding from Figma; vertical rhythm matches Latest offers (180px) */
   .featured-offers--holidays {
+    gap: 60px;
     padding-inline: 40px 32px;
     padding-block: 180px;
     min-height: 0;
   }
 
   .featured-offers__inner {
-    gap: 60px;
+    gap: var(--space-48); /* Figma 1161:24848 — header stack → pagination */
     width: 100%;
-    max-width: 1224px;
+    max-width: 1248px;
   }
 
   .featured-offers__cluster {
-    gap: 60px; /* Default: title → cards */
+    gap: var(--space-48); /* Heading → cards */
+  }
+
+  .featured-offers--holidays .featured-offers__inner {
+    gap: 60px;
+    max-width: 1224px;
   }
 
   .featured-offers--holidays .featured-offers__cluster {
@@ -268,7 +274,7 @@
     align-items: center;
     column-gap: var(--space-s);
     width: 100%;
-    max-width: 1224px;
+    max-width: 1248px;
     margin-inline: auto;
     margin-inline-end: auto;
     padding-inline-end: 0;
@@ -291,26 +297,37 @@
   }
 
   .featured-offers__list {
-    gap: calc(var(--space-s) + var(--space-xxs)); /* 24px — same as Latest offers */
+    gap: var(--space-24);
     width: 100%;
-    max-width: 1224px;
+    max-width: 1248px;
     margin-inline: auto;
   }
 
   .featured-offers__card {
-    /* Match Latest offers card width (294px) + gap */
-    flex: 0 0 294px;
-    width: 294px;
+    /* Figma 1161:24848 Offer card — 392 × photo 294 */
+    flex: 0 0 392px;
+    width: 392px;
     max-width: none;
-    gap: calc(var(--space-s) + var(--space-xxs));
+    gap: var(--space-24);
   }
 
   .featured-offers__image {
-    height: 294px; /* Default web — square like Latest offers */
+    height: 294px; /* Figma Photo */
+  }
+
+  .featured-offers--holidays .featured-offers__list,
+  .featured-offers--holidays .featured-offers__header,
+  .featured-offers--holidays .featured-offers__dots {
+    max-width: 1224px;
+  }
+
+  .featured-offers--holidays .featured-offers__card {
+    flex: 0 0 294px;
+    width: 294px;
   }
 
   .featured-offers--holidays .featured-offers__image {
-    height: 400px; /* Holidays web — taller crop, same card width */
+    height: 400px; /* Holidays web — taller crop */
   }
 
   .featured-offers__card-title {
@@ -330,7 +347,7 @@
 
   .featured-offers__dots {
     justify-content: center;
-    max-width: 1224px;
+    max-width: 1248px;
     width: 100%;
     margin-inline: auto;
   }
