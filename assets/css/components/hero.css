@@ -26,11 +26,25 @@
   z-index: 0;
 }
 
-.hero__media img {
+.hero__media img,
+.hero__media .hero__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center;
+}
+
+.hero__video {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
 }
 
 .hero__overlay,
@@ -234,16 +248,22 @@
    * Film (1161:22027): starts at y=144 — not under the nav band.
    * Top 144px stays solid midnight (page surface) behind the absolute nav.
    */
-  .hero__media img {
+  .hero__media img,
+  .hero__media .hero__video {
     position: absolute;
     left: 0;
     right: 0;
     top: 144px;
+    bottom: auto;
     z-index: 0;
     width: 100%;
     height: calc(100% - 144px);
     object-fit: cover;
     object-position: center bottom; /* Figma object-bottom */
+  }
+
+  .hero__media .hero__video {
+    z-index: 1;
   }
 
   /*
@@ -373,6 +393,11 @@
  * Mobile: stacked fields (1161:21398). Desktop: horizontal bar (1161:21385).
  */
 .hero--resorts {
+  /*
+   * Top-pin only while booking is stacked (below). Horizontal strip
+   * mid-widths bottom-align so the short form doesn’t leave a void.
+   */
+  justify-content: flex-start;
   min-height: 874px;
   padding: 0 var(--page-gutter-sm) 60px;
 }
@@ -418,8 +443,15 @@
     );
 }
 
+/*
+ * Stacked booking — Figma mobile Header y=254 (~171px under nav).
+ * Content gap 24 — text → booking (1161:24808).
+ */
 .hero--resorts .hero__content {
-  gap: var(--space-m);
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  padding-top: 254px;
+  gap: var(--space-24);
 }
 
 .hero--resorts .hero__text,
@@ -442,28 +474,58 @@
 }
 
 
-@media (min-width: 768px) {
-  .hero--resorts {
-    padding-inline: var(--page-gutter-lg);
-  }
-
-  /* Stretch with content once past the mobile stack width */
+/*
+ * Booking stretch once the strip can go horizontal. Keep hero gutters at
+ * --page-gutter-sm until 784 so content width doesn’t jump at 768:
+ * previously 32px gutters at 768 shrank the cta-form container below 720
+ * (stacked), then below 768 the 16px gutters widened it again (horizontal)
+ * — three flips while resizing. With sm gutters, stack↔strip crosses 720
+ * once at ~752 (720 + 2×16).
+ */
+@media (min-width: 752px) {
   .hero__booking {
     max-width: none;
     align-self: stretch;
   }
 }
 
+/* Larger gutters only once content stays ≥720 after the padding increase */
+@media (min-width: 784px) {
+  .hero--resorts {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+/*
+ * Horizontal booking strip (@container cta-form ≥720) before desktop hero.
+ * Same ~752 threshold as the container query with sm gutters. Bottom-align
+ * so nav→h1 top-pin doesn’t leave empty space under Search.
+ */
+@media (min-width: 752px) and (max-width: 1023.98px) {
+  .hero--resorts {
+    justify-content: flex-end;
+  }
+
+  .hero--resorts .hero__content {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    padding-top: 0;
+    gap: 48px;
+  }
+}
+
 @media (min-width: 1024px) {
   /* Web/RACV Resorts hero — 1440×900; film from y≈166 under nav */
   .hero--resorts {
+    justify-content: flex-start;
     height: 900px;
     min-height: 900px;
     max-height: 900px;
     padding: 0 calc(var(--space-m) * 3) 80px;
   }
 
-  .hero--resorts .hero__media img {
+  .hero--resorts .hero__media img,
+  .hero--resorts .hero__media .hero__video {
     top: 166px;
     height: calc(100% - 166px);
     object-position: center;
@@ -495,7 +557,15 @@
     );
   }
 
+  /*
+   * Web Offset y=487 (nav overlays; ~321px under 166px nav).
+   * Row gap 48 — text → booking (1161:24731). Horizontal strip is tall
+   * enough here that top-pin matches Figma without a void under Search.
+   */
   .hero--resorts .hero__content {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    padding-top: 487px;
     gap: 48px;
     max-width: 1344px;
   }

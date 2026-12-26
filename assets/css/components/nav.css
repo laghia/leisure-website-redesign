@@ -12,27 +12,21 @@
 }
 
 /*
- * Desktop: nav overlays the hero (Figma Hero frame 900px includes nav).
- * Hero supplies the midnight band + Top fade (1161:22026 / 22079);
- * nav chrome stays transparent so that fade isn’t cut by a solid bar.
+ * Dark nav overlays the hero at all widths (Figma: Nav + Hero both y=0).
+ * Hero supplies the midnight band + Top fade; nav chrome stays transparent
+ * so that fade isn’t cut by a solid bar.
  */
-@media (min-width: 1024px) {
-  .nav.nav--theme-dark {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    background-color: transparent;
-  }
-
-  .nav.nav--theme-dark .nav__drawer {
-    background-color: var(--color-surface-page);
-  }
+.nav.nav--theme-dark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
 }
 
-.nav--theme-dark {
+.nav.nav--theme-dark .nav__drawer {
   background-color: var(--color-surface-page);
-  color: var(--color-text-primary);
 }
 
 .nav__inner {
@@ -458,6 +452,90 @@
   display: none;
 }
 
+/*
+ * Resort nav — Figma Torquay 1161:24743
+ * Resorts logo + switcher; in-resort links; Book stays on desktop.
+ */
+.nav--resort .nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-width: 0;
+}
+
+.nav--resort .nav__logo--resorts {
+  width: 120px;
+  height: 32px;
+}
+
+.nav--resort .nav__switcher {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--text-header-family);
+  font-weight: var(--text-header-weight);
+  font-size: var(--text-header-size);
+  line-height: var(--text-header-line-height);
+  letter-spacing: var(--text-header-letter-spacing);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.nav--resort .nav__switcher-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.nav--resort .nav__link--icon {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xxs);
+}
+
+.nav--resort .nav__link-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.nav--resort.nav--expanded .nav__book {
+  display: inline-flex;
+}
+
+.nav--resort.nav--expanded .nav__switcher {
+  display: inline-flex;
+}
+
+.nav--resort.nav--expanded .nav__links .nav__link--active {
+  color: var(--color-teal);
+}
+
+.nav--resort.nav--expanded .nav__links .nav__link--active::after {
+  background-color: var(--color-teal);
+}
+
+.nav--resort.nav--expanded .nav__links .nav__link--icon {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xxs);
+}
+
+.nav--resort.nav--expanded .nav__utility--wide {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.nav--resort .nav__drawer-logo {
+  width: 120px;
+  height: 32px;
+}
+
 /* Avoid compact→expanded flash before fit check runs */
 .nav:not(.nav--ready) .nav__row--links {
   visibility: hidden;
@@ -474,8 +552,14 @@
 }
 
 @media (min-width: 1024px) {
+  /*
+   * Keep --page-gutter-lg (32) here — jumping to 96px at 1024 shrank the
+   * links row so JS fit-check went compact, then below 1024 the 32px gutters
+   * made links fit again (expanded) until ~994. One clean switch only.
+   */
   .nav__inner {
-    padding: var(--space-m) calc(var(--space-m) * 3);
+    padding-block: var(--space-m);
+    padding-inline: var(--page-gutter-lg);
     max-width: none;
   }
 
@@ -485,7 +569,7 @@
   }
 
   .nav__drawer-top {
-    padding-inline: calc(var(--space-m) * 3);
+    padding-inline: var(--page-gutter-lg);
   }
 
   .nav__drawer-logo {
@@ -499,9 +583,15 @@
 }
 
 @media (min-width: 1440px) {
+  /* Figma web 96px side padding — only once the links row can absorb it */
   .nav__inner {
+    padding-inline: calc(var(--space-m) * 3);
     max-width: var(--content-max);
     margin-inline: auto;
+  }
+
+  .nav__drawer-top {
+    padding-inline: calc(var(--space-m) * 3);
   }
 }
 

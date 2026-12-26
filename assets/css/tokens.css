@@ -37,6 +37,7 @@
   --space-m: 32px;
   --space-40: 40px; /* Holiday types panel / mobile grid gap */
   --space-48: 48px; /* Mobile drawer header offset (Figma 1311:23900) */
+  --space-60: 60px; /* Editorial web row gap (Figma 1161:24732) */
   --space-68: 68px; /* Holiday types heading → grid (web) */
   --space-80: 80px; /* Holiday types desktop grid row gap */
   --space-8: 8px; /* Spacing/8 alias; prefer --space-xxs */

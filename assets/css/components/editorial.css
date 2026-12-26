@@ -52,6 +52,14 @@
   height: 557px;
   margin-inline: 0;
   aspect-ratio: auto;
+  /* Midnight under the photo so the foot never shows a grey/photo fringe */
+  background-color: var(--color-surface-page);
+}
+
+/* Pull the photo 1px short of the media foot — avoids a hairline seam in the body copy */
+.editorial__intro ~ .editorial__media img {
+  bottom: 1px;
+  height: calc(100% - 1px);
 }
 
 .editorial__intro ~ .editorial__media::after {
@@ -66,6 +74,7 @@
   background: linear-gradient(
     to bottom,
     transparent 30%,
+    var(--color-surface-page) 90%,
     var(--color-surface-page) 100%
   );
 }
@@ -90,11 +99,12 @@
   color: var(--color-text-primary);
 }
 
+/* Match awards card title size (Web/H2), not Display/H1 */
 .editorial__title {
-  font-weight: var(--text-h1-weight);
-  font-size: var(--text-h1-size);
-  line-height: var(--text-h1-line-height);
-  letter-spacing: var(--text-h1-letter-spacing);
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
 }
 
 /* Works as a single <p> or a wrapper around several paragraphs */
@@ -149,9 +159,9 @@
 }
 
 @media (min-width: 1024px) {
+  /* Figma 1161:24732 — 460 + 60 + 380 = 900 */
   .editorial {
-    justify-content: space-between;
-    gap: var(--space-m);
+    gap: var(--space-60);
     min-height: 900px;
   }
 
@@ -192,11 +202,31 @@
     flex: 0 0 min(503px, 40%);
   }
 
+  /*
+   * Awards row — Figma 1161:24732 / 1161:22215
+   * Image is 380px, flush to the bottom-left of the section; card top-aligned beside it.
+   */
   .editorial__row:has(.editorial__card) {
-    align-items: center;
+    align-items: flex-start;
+    align-self: stretch;
+    width: 100%;
+    max-width: 1344px;
+    min-height: 380px;
+    margin-inline: 0;
     column-gap: 17.86%; /* 240px of the 1344px content box */
     box-sizing: border-box;
     padding-inline-end: calc(var(--space-m) * 3);
+  }
+
+  .editorial__row:has(.editorial__card) .editorial__media {
+    flex: 1 1 0;
+    align-self: flex-end;
+    height: 380px;
+    margin: 0;
+  }
+
+  .editorial__row:has(.editorial__card) .editorial__media img {
+    object-position: left bottom;
   }
 
   .editorial__card {
@@ -215,4 +245,95 @@
     font-size: var(--text-body-1-size);
     line-height: var(--text-body-1-line-height);
   }
+}
+
+/*
+ * Awards card — Figma Card 1161:22218
+ * Text (gap 24) → Images row 329×89 (80 + 40 + 89 + 40 + 80).
+ */
+.editorial__card--awards {
+  gap: var(--space-48);
+}
+
+.editorial__card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.editorial__card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.editorial__card--awards .editorial__card-body {
+  max-width: none;
+}
+
+.editorial__awards {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: var(--space-40);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 329px;
+  margin: 0;
+  padding: 0;
+}
+
+.editorial__award {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.editorial__award img {
+  display: block;
+  max-width: none;
+}
+
+/* image 51 — full badge in 80×89 */
+.editorial__award--choice {
+  width: 80px;
+  height: 89px;
+}
+
+.editorial__award--choice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* image 49 — 89×89 with Figma crop */
+.editorial__award--best {
+  width: 89px;
+  height: 89px;
+}
+
+.editorial__award--best img {
+  position: absolute;
+  top: -13.99%;
+  left: -35.39%;
+  width: 172.84%;
+  height: 129.63%;
+}
+
+/* image 50 — 80×89 with Figma crop */
+.editorial__award--best-alt {
+  width: 80px;
+  height: 89px;
+}
+
+.editorial__award--best-alt img {
+  position: absolute;
+  top: 0;
+  left: -24.38%;
+  width: 148.41%;
+  height: 100%;
 }

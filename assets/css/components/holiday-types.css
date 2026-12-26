@@ -1,7 +1,8 @@
 /**
  * Section/Holiday types — Figma 1161:24380
- * Web instance 1161:21387 / Mobile 1161:21400
- * Left (web) / top (mobile) media + intro; right / below holiday-type grid.
+ * Web 1161:21387 / Tablet 1325:21370 / Mobile 1161:21400
+ * Left (web) / top (mobile+tablet) media + intro; right / below holiday-type grid.
+ * Grid: 2×3 mobile → 3×2 tablet (768–1023) → 2×3 web.
  */
 
 .holiday-types {
@@ -164,6 +165,27 @@
   .holiday-types__panel {
     padding-inline: var(--page-gutter-lg);
   }
+}
+
+/*
+ * Tablet — Platform=Tablet 1325:21370 (768×900)
+ * 3×2 grid, 150px tiles, 40px gaps; tile order differs from web/mobile.
+ */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .holiday-types__grid {
+    grid-template-columns: repeat(3, minmax(0, 150px));
+    max-width: 530px; /* 3×150 + 2×40 */
+    column-gap: var(--space-40);
+    row-gap: var(--space-40);
+  }
+
+  /* DOM order is web/mobile 2×3; reorder to Figma tablet 3×2 */
+  .holiday-types__grid > :nth-child(1) { order: 1; } /* Pet */
+  .holiday-types__grid > :nth-child(2) { order: 2; } /* Family */
+  .holiday-types__grid > :nth-child(3) { order: 5; } /* Spa */
+  .holiday-types__grid > :nth-child(4) { order: 6; } /* Golf */
+  .holiday-types__grid > :nth-child(5) { order: 3; } /* Food & wine */
+  .holiday-types__grid > :nth-child(6) { order: 4; } /* Outdoor */
 }
 
 @media (min-width: 1024px) {

@@ -365,3 +365,204 @@
     padding: calc(var(--space-m) * 3);
   }
 }
+
+/*
+ * Overlay — Torquay One Spa
+ * Mobile 1161:24815 — intro above; Media 718 (image 550 + fades + panel)
+ * Web 1161:24737 — full-bleed media; intro left, panel right
+ */
+.feature-list--overlay {
+  gap: 0;
+}
+
+.feature-list--overlay .feature-list__intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--space-24);
+}
+
+.feature-list--overlay .feature-list__stage {
+  height: 718px;
+  padding: 0 var(--space-24) var(--space-40);
+}
+
+/* Figma mobile logo 120 × 26.67 */
+.feature-list--overlay .feature-list__logo {
+  width: 120px;
+  height: 26.67px;
+}
+
+.feature-list--overlay .feature-list__brand .feature-list__body {
+  font-family: var(--text-body-2-family);
+  font-weight: var(--text-body-2-weight);
+  font-size: var(--text-body-2-size);
+  line-height: var(--text-body-2-line-height);
+  letter-spacing: var(--text-body-2-letter-spacing);
+  color: var(--color-text-on-media);
+}
+
+.feature-list--overlay .feature-list__list-label,
+.feature-list--overlay .feature-list__item {
+  color: var(--color-text-on-media);
+}
+
+.feature-list--overlay .feature-list__item {
+  font-weight: 400; /* Mobile/Detail */
+}
+
+.feature-list--overlay .feature-list__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.feature-list--overlay .feature-list__actions {
+  align-items: center;
+}
+
+.feature-list--overlay .feature-list__panel {
+  width: 100%;
+  max-width: none;
+  gap: var(--space-24);
+}
+
+@media (min-width: 768px) {
+  .feature-list--overlay .feature-list__intro {
+    padding-inline: var(--page-gutter-lg);
+  }
+
+  .feature-list--overlay .feature-list__stage {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .feature-list--overlay {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+    min-height: 900px;
+    height: auto;
+    padding: calc(var(--space-m) * 3);
+  }
+
+  .feature-list--overlay .feature-list__stage {
+    display: contents;
+  }
+
+  .feature-list--overlay .feature-list__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .feature-list--overlay .feature-list__media picture {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .feature-list--overlay .feature-list__media picture img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: center center;
+  }
+
+  .feature-list--overlay .feature-list__image-scrim {
+    inset: 0;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      transparent 43.461%,
+      color-mix(in srgb, var(--color-midnight) 40%, transparent) 98.481%
+    );
+  }
+
+  .feature-list--overlay .feature-list__fade-top {
+    display: block;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 464px;
+    max-height: 52%;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-midnight) 80%, transparent) 2.151%,
+      transparent 100%
+    );
+  }
+
+  .feature-list--overlay .feature-list__fade-bottom,
+  .feature-list--overlay .feature-list__scrim {
+    display: none;
+  }
+
+  .feature-list--overlay .feature-list__intro {
+    z-index: 2;
+    gap: var(--space-s);
+    width: min(100%, 438px);
+    max-width: 438px;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .feature-list--overlay .feature-list__panel {
+    z-index: 2;
+    justify-content: flex-end;
+    align-self: stretch;
+    gap: var(--space-40);
+    width: 344px;
+    max-width: 344px;
+    margin-inline-end: 0;
+  }
+
+  .feature-list--overlay .feature-list__logo {
+    width: 216px;
+    height: 48px;
+  }
+
+  .feature-list--overlay .feature-list__brand {
+    gap: var(--space-s);
+  }
+
+  .feature-list--overlay .feature-list__brand .feature-list__body {
+    font-family: var(--text-body-1-family);
+    font-weight: var(--text-body-1-weight);
+    font-size: var(--text-body-1-size);
+    line-height: var(--text-body-1-line-height);
+    color: var(--color-text-primary);
+  }
+
+  .feature-list--overlay .feature-list__list-label,
+  .feature-list--overlay .feature-list__item {
+    color: var(--color-text-primary);
+  }
+
+  .feature-list--overlay .feature-list__item {
+    font-weight: var(--text-body-2-weight);
+    font-size: var(--text-body-2-size);
+  }
+
+  .feature-list--overlay .feature-list__item + .feature-list__item {
+    padding-top: var(--space-s);
+  }
+
+  .feature-list--overlay .feature-list__details {
+    gap: var(--space-xxs);
+  }
+
+  .feature-list--overlay .feature-list__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .feature-list--overlay .feature-list__actions .button {
+    width: auto;
+  }
+}

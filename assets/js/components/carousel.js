@@ -13,19 +13,24 @@ export function init(root = document) {
     const arrows = prev?.closest("[data-carousel-arrows]")
       ?? prev?.closest(".latest-offers__arrows")
       ?? prev?.closest(".featured-offers__controls")
+      ?? prev?.closest(".rooms__arrows")
       ?? null;
     const dotsNav = carousel.querySelector("[data-carousel-dots]")
       ?? carousel.querySelector(".latest-offers__dots")
       ?? carousel.querySelector(".featured-offers__dots")
+      ?? carousel.querySelector(".rooms__dots")
       ?? null;
     if (!track) return;
 
     const slides = [...track.children];
     if (!slides.length) return;
 
-    /** Dot BEM class from the nav that owns them. */
-    const dotClass = dotsNav?.classList.contains("featured-offers__dots")
-      ? "featured-offers__dot"
+    /** Dot BEM class from the nav that owns them (`foo__dots` → `foo__dot`). */
+    const dotsBlock = dotsNav
+      ? [...dotsNav.classList].find((c) => c.endsWith("__dots"))
+      : null;
+    const dotClass = dotsBlock
+      ? `${dotsBlock.slice(0, -1)}`
       : "latest-offers__dot";
 
     /** Rebuild dots to match slide count (capped). */

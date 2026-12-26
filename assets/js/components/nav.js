@@ -61,16 +61,29 @@ export function init(root = document) {
       return;
     }
 
+    /* Hysteresis so sub-pixel / font reflow doesn’t flip compact↔expanded */
+    const FIT_SLACK = 1;
+    const COLLAPSE_SLACK = 24;
+    let expanded = false;
+
     const syncLayout = () => {
       // Probe desktop layout: nowrap links overflow when they don’t fit
       nav.classList.add("nav--expanded");
       void links.offsetWidth;
 
-      const fits = links.scrollWidth <= links.clientWidth + 1;
-      nav.classList.toggle("nav--expanded", fits);
+      const overflow = links.scrollWidth - links.clientWidth;
+      if (expanded) {
+        // Stay expanded until clearly overflowing
+        expanded = overflow <= COLLAPSE_SLACK;
+      } else {
+        // Stay compact until clearly fitting
+        expanded = overflow <= FIT_SLACK;
+      }
+
+      nav.classList.toggle("nav--expanded", expanded);
       nav.classList.add("nav--ready");
 
-      if (fits && drawer?.classList.contains("is-open")) {
+      if (expanded && drawer?.classList.contains("is-open")) {
         setOpen(false);
       }
     };
