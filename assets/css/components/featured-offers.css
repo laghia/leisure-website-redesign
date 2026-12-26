@@ -261,7 +261,7 @@
 
   .featured-offers--holidays .featured-offers__inner {
     gap: 60px;
-    max-width: 1224px;
+    max-width: 1248px; /* Match default offers — fill content column */
   }
 
   .featured-offers--holidays .featured-offers__cluster {
@@ -318,12 +318,13 @@
   .featured-offers--holidays .featured-offers__list,
   .featured-offers--holidays .featured-offers__header,
   .featured-offers--holidays .featured-offers__dots {
-    max-width: 1224px;
+    max-width: 1248px;
   }
 
+  /* Same 392px cards as default offers so the row fills the cluster */
   .featured-offers--holidays .featured-offers__card {
-    flex: 0 0 294px;
-    width: 294px;
+    flex: 0 0 392px;
+    width: 392px;
   }
 
   .featured-offers--holidays .featured-offers__image {
